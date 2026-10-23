@@ -11,7 +11,3 @@ shape = SubResource("CircleShape2D_panel")
 [node name="PanelVisual" type="Polygon2D" parent="."]
 color = Color(0.4, 0.4, 0.4, 1)
 polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
-
-[node name="PanelVisual" type="Polygon2D" parent="."]
-color = Color(0.4, 0.4, 0.4, 1)
-polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
