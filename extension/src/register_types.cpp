@@ -8,19 +8,51 @@
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
+#include <godot_cpp/classes/input_map.hpp>
+#include <godot_cpp/classes/input_event_key.hpp>
 
 using namespace godot;
+
+// Registers an action and its key bindings only if not already present.
+// Godot 4.7.x reformats project.godot with multiline arrays that its own
+// config parser fails to read back, silently dropping all custom actions.
+// Defining them here guarantees they exist regardless of project.godot state.
+static void ensure_input_action(InputMap *imap, const char *name,
+                                 std::initializer_list<int> physical_keycodes)
+{
+    if (imap->has_action(name)) return;
+    imap->add_action(name, 0.5f);
+    for (int kc : physical_keycodes) {
+        Ref<InputEventKey> ev;
+        ev.instantiate();
+        ev->set_physical_keycode((Key)kc);
+        imap->action_add_event(name, ev);
+    }
+}
 
 void initialize_echoes_module(ModuleInitializationLevel p_level) {
     if (p_level != MODULE_INITIALIZATION_LEVEL_SCENE) {
         return;
     }
+
     ClassDB::register_abstract_class<Interactable>();
     ClassDB::register_class<Player>();
     ClassDB::register_class<Terminal>();
     ClassDB::register_class<TimelineController>();
     ClassDB::register_abstract_class<TemporalObject>();
     ClassDB::register_class<AccessPanel>();
+
+    // Physical keycodes: A=65 D=68 W=87 S=83 E=69 T=84
+    // Arrow keys: Left=16777231 Right=16777233 Up=16777232 Down=16777234
+    InputMap *imap = InputMap::get_singleton();
+    if (imap) {
+        ensure_input_action(imap, "move_left",       {65, 16777231});
+        ensure_input_action(imap, "move_right",      {68, 16777233});
+        ensure_input_action(imap, "move_up",         {87, 16777232});
+        ensure_input_action(imap, "move_down",       {83, 16777234});
+        ensure_input_action(imap, "interact",        {69});
+        ensure_input_action(imap, "cycle_timeline",  {84});
+    }
 }
 
 void uninitialize_echoes_module(ModuleInitializationLevel p_level) {
