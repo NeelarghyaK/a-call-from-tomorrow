@@ -1,4 +1,5 @@
 #include "player.h"
+#include "timeline_controller.h"
 #include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
@@ -14,6 +15,7 @@ void Player::_bind_methods() {
 
     ClassDB::bind_method(D_METHOD("_on_area_entered", "area"), &Player::_on_area_entered);
     ClassDB::bind_method(D_METHOD("_on_area_exited", "area"), &Player::_on_area_exited);
+    ClassDB::bind_method(D_METHOD("_on_timeline_changed", "timeline"), &Player::_on_timeline_changed);
 }
 
 void Player::_ready() {
@@ -26,6 +28,11 @@ void Player::_ready() {
     interaction_label = get_node<Label>("InteractionLabel");
     if (interaction_label) {
         interaction_label->hide();
+    }
+
+    TimelineController *tc = TimelineController::get_singleton();
+    if (tc) {
+        tc->connect("timeline_changed", Callable(this, "_on_timeline_changed"));
     }
 }
 
@@ -62,6 +69,12 @@ void Player::_on_area_exited(Area2D *area) {
         if (interaction_label) {
             interaction_label->hide();
         }
+    }
+}
+
+void Player::_on_timeline_changed(int timeline) {
+    if (current_interactable && interaction_label) {
+        interaction_label->set_text("[E]  " + current_interactable->get_prompt_text());
     }
 }
 

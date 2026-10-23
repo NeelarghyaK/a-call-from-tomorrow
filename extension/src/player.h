@@ -30,6 +30,7 @@ public:
 
     void _on_area_entered(Area2D *area);
     void _on_area_exited(Area2D *area);
+    void _on_timeline_changed(int timeline);
 };
 
 } // namespace godot
