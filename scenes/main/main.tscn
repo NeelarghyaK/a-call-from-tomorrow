@@ -8,7 +8,10 @@
 [node name="TimelineController" type="TimelineController" parent="." unique_id=1100000001]
 
 [node name="TimelineLabel" type="Label" parent="TimelineController" unique_id=1100000002]
-position = Vector2(10, 10)
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 10.0
+offset_bottom = 10.0
 theme_override_font_sizes/font_size = 24
 text = "PRESENT"
 
