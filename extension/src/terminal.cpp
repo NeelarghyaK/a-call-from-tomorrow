@@ -30,8 +30,8 @@ void Terminal::interact() {
                 "All systems nominal. Temporal calibration begins tomorrow.");
             break;
         case TIMELINE_PRESENT:
-            UtilityFunctions::print("[Terminal / PRESENT] SYSTEM FAULT — "
-                "Temporal anomaly detected. Station integrity compromised. Evacuation recommended.");
+            UtilityFunctions::print("[Terminal / PRESENT] SYSTEM FAULT -- Lockdown engaged. "
+                "Emergency access panel is offline. May be functional in an earlier temporal state.");
             break;
         case TIMELINE_FUTURE:
             UtilityFunctions::print("[Terminal / FUTURE] ... static ... ... only echoes remain ...");

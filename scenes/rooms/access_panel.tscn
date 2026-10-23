@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://ccspanel001"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_panel"]
+radius = 48.0
+
+[node name="AccessPanel" type="AccessPanel"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_panel")
+
+[node name="PanelVisual" type="Polygon2D" parent="."]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="PanelVisual" type="Polygon2D" parent="."]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)

@@ -4,6 +4,7 @@
 #include "terminal.h"
 #include "timeline_controller.h"
 #include "temporal_object.h"
+#include "access_panel.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -19,6 +20,7 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<Terminal>();
     ClassDB::register_class<TimelineController>();
     ClassDB::register_abstract_class<TemporalObject>();
+    ClassDB::register_class<AccessPanel>();
 }
 
 void uninitialize_echoes_module(ModuleInitializationLevel p_level) {

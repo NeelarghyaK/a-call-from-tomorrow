@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cb8ys6ehfepds"]
 
 [ext_resource type="PackedScene" uid="uid://bterm1nalsc3n" path="res://scenes/rooms/terminal.tscn" id="1_terminal"]
+[ext_resource type="PackedScene" uid="uid://ccspanel001" path="res://scenes/rooms/access_panel.tscn" id="2_panel"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
 size = Vector2(800, 24)
@@ -60,3 +61,6 @@ polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
 
 [node name="Terminal" parent="." instance=ExtResource("1_terminal")]
 position = Vector2(120, 0)
+
+[node name="AccessPanel" parent="." instance=ExtResource("2_panel")]
+position = Vector2(-200, 0)
