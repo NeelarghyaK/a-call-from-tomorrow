@@ -75,7 +75,28 @@ Commit: `d753c76`
 
 ---
 
-## Phase 3 — Timeline Controller (NEXT)
+## Phase 3 — Timeline Controller ✅
+Commits: `37b8e0b`, `20b3145`
+
+- `extension/src/timeline.h` — `Timeline` enum (PAST=0, PRESENT=1, FUTURE=2)
+- `extension/src/timeline_controller.h/cpp` — `TimelineController : CanvasLayer`
+  - Registers as Engine singleton in `_enter_tree()` (before room nodes are ready)
+  - Unregisters cleanly in `_exit_tree()`
+  - Handles `cycle_timeline` input (T key) in `_process()`
+  - Emits `timeline_changed(int)` signal on every state change
+  - Updates `TimelineLabel` child Label with current state name
+  - Static `get_singleton()` for cross-class access
+- `extension/src/temporal_object.h/cpp` — `TemporalObject : Node2D` abstract base
+  - Auto-connects to `timeline_changed` in `_ready()`
+  - Virtual `_on_timeline_changed(int)` for subclasses
+- Terminal updated: different prompt text and log output per timeline state
+- Player updated: refreshes prompt label immediately when timeline changes while near an interactable
+- `cycle_timeline` input action added (T key)
+- `main.tscn`: TimelineController as first child (CanvasLayer) + TimelineLabel
+
+---
+
+## Phase 4 — First Complete Temporal Puzzle (NEXT)
 
 **Goal:** Implement the central PAST / PRESENT / FUTURE mechanic.
 
