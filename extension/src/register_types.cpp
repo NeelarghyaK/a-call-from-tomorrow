@@ -2,6 +2,8 @@
 #include "interactable.h"
 #include "player.h"
 #include "terminal.h"
+#include "timeline_controller.h"
+#include "temporal_object.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -15,6 +17,8 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_abstract_class<Interactable>();
     ClassDB::register_class<Player>();
     ClassDB::register_class<Terminal>();
+    ClassDB::register_class<TimelineController>();
+    ClassDB::register_abstract_class<TemporalObject>();
 }
 
 void uninitialize_echoes_module(ModuleInitializationLevel p_level) {
