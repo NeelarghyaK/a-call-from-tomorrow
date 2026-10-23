@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://cb8ys6ehfepds"]
+
+[ext_resource type="PackedScene" uid="uid://bterm1nalsc3n" path="res://scenes/rooms/terminal.tscn" id="1_terminal"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(24, 500)
+
+[node name="Room" type="Node2D" unique_id=611268359]
+
+[node name="Floor" type="Polygon2D" parent="." unique_id=218441222]
+color = Color(0.25108752, 0.32455102, 0.38488433, 1)
+polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="NorthWall" type="StaticBody2D" parent="." unique_id=1021475872]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NorthWall" unique_id=76173546]
+position = Vector2(0, -250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="NorthWall"]
+position = Vector2(0, -250)
+color = Color(0.55, 0.65, 0.75, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="SouthWall" type="StaticBody2D" parent="." unique_id=401510927]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SouthWall" unique_id=1329416847]
+position = Vector2(0, 250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="SouthWall"]
+position = Vector2(0, 250)
+color = Color(0.55, 0.65, 0.75, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="EastWall" type="StaticBody2D" parent="." unique_id=768221593]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastWall" unique_id=466630118]
+position = Vector2(400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="EastWall"]
+position = Vector2(400, 0)
+color = Color(0.55, 0.65, 0.75, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="WestWall" type="StaticBody2D" parent="." unique_id=2108625844]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestWall" unique_id=1682791792]
+position = Vector2(-400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="WestWall"]
+position = Vector2(-400, 0)
+color = Color(0.55, 0.65, 0.75, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="Terminal" parent="." instance=ExtResource("1_terminal")]
+position = Vector2(120, 0)

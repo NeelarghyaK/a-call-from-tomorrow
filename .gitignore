@@ -1,3 +1,13 @@
+# Godot cache
 .godot/
-*.tmp
-export.cfg
+
+# Compiled extension output
+bin/
+
+# C++ build artifacts
+extension/.sconsign.dblite
+extension/src/*.o
+extension/godot-cpp/
+
+# Generated from Godot binary — regenerate with: godot --headless --dump-extension-api --quit
+extension/extension_api.json

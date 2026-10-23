@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bterm1nalsc3n"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_terminal"]
+radius = 60.0
+
+[node name="Terminal" type="Terminal"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_terminal")
+
+[node name="TerminalVisual" type="Polygon2D" parent="."]
+color = Color(0, 1, 1, 1)
+polygon = PackedVector2Array(0, -10, 16, 0, 0, 10, -16, 0)
