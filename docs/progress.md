@@ -6,11 +6,12 @@ Last updated: 2026-11-13
 
 ## Current status
 
-**Completed through Phase 4; Phase 5 in progress.** Room 01's lockdown puzzle unseals a door
-to Room 02 (Operations Hub); progress persists across room transitions.
+**Phases 0–5 built; Phase 6 in progress.** Three of five rooms are playable end to end
+(Entry Chamber → Operations Hub → Power and Maintenance). Each teaches one use of the
+shift: act, read, cause. Progress persists across room transitions.
 
 Active branch: `feature/phase5-room-progression`  
-Next goal: playtest Phase 5 by hand, then Phase 6 — Room 03 (Power and Maintenance)
+Next goal: Room 04 (Research Laboratory) — shift to carry
 
 ---
 
@@ -69,7 +70,8 @@ Commit: `d753c76`
 - **Interactable is Area2D, not Node2D.** The collision shape is on the object itself;
   the player's `InteractionZone` detects it with a separate Area2D. No raycast needed.
 - **Input uses abstract actions, not key codes.** `InputMap` actions decouple gameplay
-  from physical keys, required for Android support later.
+  from physical keys. Actions are registered from C++ (`register_types.cpp`) using `Key`
+  enum constants, and mirrored in `project.godot`.
 - **No GDScript gameplay.** All gameplay logic is C++; `.tscn` files are layout/config only.
 - **godot-cpp master pinned to Godot 4.7.2 API.** Do not change the `godot-cpp` branch
   without regenerating bindings against the installed Godot version.
@@ -158,40 +160,62 @@ Done (step 3 — Room 02 puzzle and first mystery clues):
   display flow 20/20.
 
 Remaining for Phase 5: manual playtest of both rooms; decide whether the story draft stands.
-Known greybox gaps: the two Room 02 terminals look identical until approached; no touch
-control for closing logs.
+Known greybox gap: the two Room 02 terminals look identical until approached.
 
 ---
 
-## Phase 4 plan (historical)
+## Phase 6 — Complete gameplay (IN PROGRESS)
+Branch: `feature/phase5-room-progression` (not yet split off)
 
-**Goal:** Implement the central PAST / PRESENT / FUTURE mechanic.
+Done (Room 03 — Power and Maintenance, puzzle 3 of 5):
+- `GameState` now also stores named values: `set_value`, `get_value(key, fallback)`,
+  `has_value`, signal `value_changed`. `clear_flags()` clears both.
+- `TemporalVisual : TemporalObject` — shows/hides itself per timeline
+  (`visible_in_past/present/future`). Visual only. Used for intact vs ruptured conduits.
+- `PowerJunction : Interactable` — route selector, movable only in PAST; the route is kept
+  in GameState (`state_key`), so the PAST choice persists into PRESENT/FUTURE. Refuses to
+  move once `lock_flag` is set.
+- `Generator : Interactable` — starts only in PRESENT and only if the GameState value at
+  `state_key` equals `required_value`; otherwise shows the matching `fail_messages` entry.
+- `scenes/rooms/inspectable.tscn` — a Terminal with a small radius and no art, for
+  examinable props (the conduits).
+- Room 03 "Restore power" puzzle (`room03_power`, route value `room03_route`): answer is
+  CONDUIT B. A is visibly ruptured in PRESENT; C looks intact in PRESENT but carries a
+  "seam flagged" tag in PAST and is burst in FUTURE. Each wrong route fails differently.
+- Maintenance Log continues the mystery (director shut the generator down "so that it
+  cannot be answered"; FUTURE log records Rin restarting it). **Draft text, edit freely.**
+- Room 02's bulkhead now leads to Room 03; Room 03's lab door is in place, Room 04 is not.
+- Verified 2026-11-13 with a scripted playthrough of rooms 01 → 02 → 03: 35/35 checks.
 
-### What to build
-1. `TimelineController` singleton (C++) — holds the authoritative `Timeline` enum value,
-   exposes `get_timeline()`, `set_timeline()`, emits `timeline_changed(Timeline)` signal.
-2. `Timeline` enum — `PAST = 0, PRESENT = 1, FUTURE = 2` — defined once, used everywhere.
-3. `TemporalObject` interface or mixin — objects that care about timeline changes connect
-   to the signal and update their visible/active state.
-4. Input action `cycle_timeline` → T key (desktop); UI button for Android later.
-5. HUD label showing current timeline state.
-6. Wire up at least one object in Room 01 that visually changes between states (e.g.
-   the Terminal shows different text, or a wall segment appears/disappears).
+Done (shift as the game's verb):
+- Input action `cycle_timeline` renamed to `shift`, bound to the Shift key and Space.
+  (Two keys on purpose: five quick Shift presses open Sticky Keys on Windows.)
+- `TimelineController::shift()` replaces `cycle_timeline()`. Player shifts are limited by
+  `shift_cooldown` (0.25 s); `set_timeline()` itself is not, and now rejects invalid values.
+- `ShiftTint : CanvasModulate` in main.tscn tints the world per time (amber Past, neutral
+  Present, violet Future) with a short fade. HUD label takes the matching colour, and a
+  hint line under it shows the keys.
+- `Player` nudges its camera sideways on every shift and lets it settle back.
+- All room text reworded as shift handover notes; prompts and feedback say "shift".
+- Fixed: arrow keys were bound with Godot 3 key codes and never worked. Now `KEY_LEFT` etc.
+- Verified 2026-11-13 with scripted runs of main.tscn: shift behaviour 20/20 (including a
+  real Shift key event, the cooldown, tint and camera), Room 02 29/29, Room 03 35/35.
 
-### Acceptance criteria
-- Timeline cycles PRESENT → PAST → FUTURE → PRESENT deterministically.
-- One authoritative value; no room duplicates it.
-- Switching timeline does not reset puzzle progress.
-- Timeline label updates immediately on switch.
-- Build still compiles and Godot loads the extension cleanly.
+Remaining for Phase 6:
+- Room 04 (Research Laboratory): carry rule — the player holds one object and it shifts
+  with them.
+- Room 05 (Core Chamber): shift limit, final choice, both endings.
 
 ---
 
-## Deferred / not started
+## Not started
 
-- Phase 4: First complete temporal puzzle
-- Phase 5: Room 2, narrative logs, room transitions
-- Phase 6–9: Remaining rooms, save/load, polish, Android export
+- Phase 6: Room 04, Room 05, endings
+- Phase 7: title and ending screens
+- Phase 8: art, audio, polish
+- Phase 9: QA and exported Windows build
+
+Out of scope: save/load, settings menus, touch controls.
 
 ---
 

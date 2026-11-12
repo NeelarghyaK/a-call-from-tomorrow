@@ -58,7 +58,7 @@ void AccessPanel::interact() {
         case TIMELINE_PRESENT:
             LogDisplay::present("ACCESS PANEL",
                 "System offline.\nThis panel was functional before the incident. "
-                "Try an earlier temporal state.");
+                "Shift to an earlier time.");
             break;
         case TIMELINE_FUTURE:
             LogDisplay::present("ACCESS PANEL", "Panel destroyed beyond recovery.");

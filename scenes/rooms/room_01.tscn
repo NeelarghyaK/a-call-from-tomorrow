@@ -62,14 +62,19 @@ polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
 
 [node name="Terminal" parent="." instance=ExtResource("1_terminal")]
 position = Vector2(120, 0)
-past_log_title = "MERIDIAN RESEARCH LOG — DAY 1"
-past_log_body = "All systems nominal.
-Temporal calibration begins tomorrow."
-present_log_title = "SYSTEM FAULT"
-present_log_body = "Lockdown engaged. Emergency access panel is offline.
-It may be functional in an earlier temporal state."
-future_log_title = "TERMINAL"
-future_log_body = "... static ...
+past_prompt = "Read Handover Note"
+past_log_title = "SHIFT HANDOVER — FIRST TO SECOND"
+past_log_body = "All systems nominal. Calibration begins tomorrow.
+The lockdown panel by the west wall is live, if you ever need it.
+Nothing else to report. Enjoy the quiet."
+present_prompt = "Read Handover Note"
+present_log_title = "SHIFT HANDOVER — UNSIGNED"
+present_log_body = "Lockdown engaged. The access panel is dead.
+Third shift ended. The relief never came.
+If you are the relief: the panel worked once. Shift back to when it did."
+future_prompt = "Read Handover Note"
+future_log_title = "SHIFT HANDOVER"
+future_log_body = "There is no one left to hand over to.
 ... only echoes remain ..."
 
 [node name="AccessPanel" parent="." instance=ExtResource("2_panel")]

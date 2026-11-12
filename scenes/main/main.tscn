@@ -16,6 +16,17 @@ offset_bottom = 10.0
 theme_override_font_sizes/font_size = 24
 text = "PRESENT"
 
+[node name="ShiftHint" type="Label" parent="TimelineController"]
+offset_left = 10.0
+offset_top = 44.0
+offset_right = 10.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0.7, 0.76, 0.8, 1)
+theme_override_font_sizes/font_size = 14
+text = "[Shift] or [Space]  Shift"
+
+[node name="ShiftTint" type="ShiftTint" parent="."]
+
 [node name="GameState" type="GameState" parent="."]
 
 [node name="LogDisplay" parent="." instance=ExtResource("3_logdisplay")]

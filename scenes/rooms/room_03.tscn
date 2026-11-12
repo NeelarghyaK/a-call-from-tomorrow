@@ -75,17 +75,18 @@ position = Vector2(-300, 0)
 position = Vector2(-150, -160)
 past_prompt = "Read Maintenance Log"
 past_log_title = "MAINTENANCE LOG — DAY 42"
-past_log_body = "The director wants the core fed at 140 percent by tomorrow night. She means to answer the call.
-I have told her the conduits were never rated for it. All output goes down whichever one the junction selects, and only one of the three is sound.  — Chief Engineer Okoro"
+past_log_body = "Third shift wants the core fed at 140 percent by tomorrow night. They mean to answer the call.
+The conduits were never rated for it. All output goes down whichever one the junction selects, and only one of the three is sound.  — Okoro, first shift, handing over"
 present_prompt = "Read Maintenance Log"
 present_log_title = "MAINTENANCE LOG — FINAL ENTRY"
 present_log_body = "Generator shut down by hand. Day 43, 03:10.
-Authorised by: Director.
-Reason entered: \"So that it cannot be answered.\""
+Authorised by: third shift.
+Reason entered: \"So that it cannot be answered.\"
+Handed over to: no one."
 future_prompt = "Read Maintenance Log"
 future_log_title = "MAINTENANCE LOG — LIVE"
 future_log_body = "Generator online. Load: CORE CHAMBER, 140 percent.
-Restarted by: INVESTIGATOR R.
+Restarted by: INVESTIGATOR R., relief shift.
 Restarted: today."
 
 [node name="Generator" parent="." instance=ExtResource("5_generator")]

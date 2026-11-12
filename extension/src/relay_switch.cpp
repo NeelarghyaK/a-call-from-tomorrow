@@ -62,7 +62,7 @@ void RelaySwitch::interact() {
         return;
     }
     if (current_timeline == TIMELINE_PAST) {
-        LogDisplay::present(title, "Staffed and under crew control.\nManual input is locked.");
+        LogDisplay::present(title, "Staffed by the second shift.\nManual input is locked.");
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {

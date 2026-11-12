@@ -82,17 +82,17 @@ past_prompt = "Read Operations Log"
 past_log_title = "OPERATIONS LOG — DAY 41"
 past_log_body = "Calibration holds. The array is listening forward now, not back.
 At 03:12 it caught a distress call on our own beacon frequency. It is dated thirty years and three days from today. The voice is no one on this crew.
-The director wants the hub sealed until we know who sends it.  — Duty Officer Hale"
+Third shift has sealed the hub until we know who sends it.  — Hale, handing over"
 present_prompt = "Read Operations Log"
 present_log_title = "OPERATIONS LOG — RECORD ENDS"
 present_log_body = "Final entry: Day 43, 03:11.
-No evacuation logged. No casualties logged. Crew accounted for: 0 of 34.
-The entry for 03:12 was opened and never written."
+Third shift signed off. No relief signed on.
+Crew accounted for: 0 of 34."
 future_prompt = "Examine Beacon Console"
 future_log_title = "BEACON CONSOLE — TRANSMITTING"
 future_log_body = "DISTRESS CALL — MERIDIAN STATION — REPEATING
 Origin: this console.
-Operator credential: INVESTIGATOR R. Issued thirty years after station loss.
+Operator: INVESTIGATOR R., relief shift.
 Message body: corrupted."
 
 [node name="DutyConsole" parent="." instance=ExtResource("2_terminal")]

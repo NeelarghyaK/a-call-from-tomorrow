@@ -2,9 +2,15 @@
 #include "log_display.h"
 #include "timeline_controller.h"
 #include <godot_cpp/classes/input.hpp>
+#include <godot_cpp/classes/property_tweener.hpp>
+#include <godot_cpp/classes/tween.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
 using namespace godot;
+
+// How far (pixels) and how long (seconds) the view slides on a shift.
+static const float SHIFT_NUDGE_PIXELS = 18.0f;
+static const double SHIFT_NUDGE_SECONDS = 0.18;
 
 Player::Player() : speed(200.0f), current_interactable(nullptr), interaction_label(nullptr) {}
 Player::~Player() {}
@@ -27,6 +33,7 @@ void Player::_ready() {
         zone->connect("area_exited", Callable(this, "_on_area_exited"));
     }
 
+    camera = Object::cast_to<Camera2D>(get_node_or_null("Camera2D"));
     interaction_label = get_node<Label>("InteractionLabel");
     if (interaction_label) {
         interaction_label->hide();
@@ -97,6 +104,14 @@ void Player::_on_timeline_changed(int timeline) {
     // loaded after the Player connected later than it did. Refreshing right
     // away would read their prompt before they have seen the new timeline.
     call_deferred("_on_log_visibility_changed");
+
+    // The view jumps sideways and settles back, so the shift is felt as a
+    // physical displacement and not only as a colour change.
+    if (camera) {
+        camera->set_offset(Vector2(SHIFT_NUDGE_PIXELS, 0.0f));
+        Ref<Tween> tween = create_tween();
+        tween->tween_property(camera, NodePath("offset"), Vector2(), SHIFT_NUDGE_SECONDS);
+    }
 }
 
 void Player::_on_log_visibility_changed() {

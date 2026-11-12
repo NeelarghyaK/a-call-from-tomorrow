@@ -2,12 +2,11 @@
 # ECHOES OF TOMORROW
 ## High-Level Design Document (HLD)
 
-**Document version:** 1.0  
-**Project type:** Small, single-player, narrative-driven sci-fi puzzle adventure  
+**Document version:** 1.1  
+**Project type:** Small, single-player, narrative-driven sci-fi puzzle game about shifting time  
 **Engine:** Godot 4.x  
 **Gameplay language:** C++ using Godot GDExtension (`godot-cpp`)  
-**Initial target:** Android  
-**Secondary target:** Windows/Linux desktop, with a potential Steam release  
+**Target platform:** Windows desktop  
 **Development approach:** AI-assisted, incremental, test-driven where practical  
 **Primary implementation assistant:** Claude Code / Claude
 
@@ -21,7 +20,13 @@
 
 The player must investigate environmental clues, solve logical puzzles, reconstruct what happened to the station, and make a final decision that determines the outcome of the story.
 
-The game's defining feature is its **temporal-state mechanic**: the same physical location can exist in the Past, Present, or Future, and changing the timeline reveals different objects, clues, and puzzle conditions.
+The game's defining feature, and its only special verb, is the **shift**: the same physical location exists in the Past, the Present and the Future, and the player shifts between them. Shifting reveals different objects, clues and puzzle conditions.
+
+The word carries three meanings that reinforce each other, and no more:
+
+1. **The verb.** Changing time is called *shifting* everywhere the player can read it, and it is done with the Shift key.
+2. **The work shift.** The station's crew worked in shifts. The player arrives as the relief for a shift that was never handed over.
+3. **The colour shift.** The Past is red-shifted (amber), the Future blue-shifted (violet), and every shift visibly slides and tints the room.
 
 The experience should prioritize:
 - An intriguing mystery with a coherent, layered storyline.
@@ -36,46 +41,46 @@ The game should feel intellectually engaging rather than mechanically complicate
 ## 1.2 Design principles
 
 1. **Clarity before complexity:** Every puzzle must have a logical solution that can be inferred from available evidence.
-2. **One central mechanic:** Temporal manipulation should drive most gameplay rather than becoming one feature among dozens.
+2. **One central mechanic:** Shifting drives all gameplay. Each room teaches one new thing a shift can do; nothing else is added.
 3. **Small, polished experience:** Prefer five memorable rooms over a large, empty station.
 4. **Data and logic separated:** Story content, puzzle conditions, and visual presentation should not be tangled into a single script.
 5. **Deterministic gameplay:** The same puzzle state and player actions should produce predictable results.
-6. **Mobile-first usability:** Interactions must be comfortable on a touchscreen without compromising desktop controls.
+6. **Keyboard-first usability:** The whole game is playable with movement keys, one interact key and one shift key.
 7. **Understandable implementation:** AI-generated code must remain modular, documented, testable, and understandable to the developer.
 
 ---
 
 # 2. Scope and Deliverables
 
-## 2.1 Minimum viable game
-
-The first complete release should target the following scope:
+## 2.1 Target scope
 
 | Feature | Target |
 |---|---|
-| Playtime | Approximately 30–60 minutes |
-| Main locations | 5 distinct rooms |
-| Core puzzles | 6–8 |
+| Playtime | Approximately 20–40 minutes, in one sitting |
+| Main locations | 5 short rooms |
+| Core puzzles | 5, one per room, each adding one rule |
 | Temporal states | Past, Present, Future |
 | Endings | 2 |
 | Player mode | Single-player |
 | Combat | None |
-| Inventory | No complex inventory; lightweight evidence tracking only if needed |
+| Inventory | None. The player can carry one object at a time (Room 4 onward) |
 | Online features | None |
-| Initial platform | Android |
-| Later platform | Desktop / potential Steam release |
+| Platform | Windows desktop |
 
 These are scope targets, not reasons to add unnecessary systems. A smaller complete game is preferable to an unfinished larger game.
 
-## 2.2 Explicit exclusions for the first release
+## 2.2 Explicit exclusions
 
 Do not implement the following unless the developer explicitly approves a scope change:
 
+- Save/load. The game is played in one sitting; progress lives in memory.
+- Settings menus and key rebinding.
+- Touch controls and mobile export.
 - Open-world exploration.
 - Combat, enemies, weapons, or elaborate stealth.
 - Multiplayer, networking, or online services.
 - Procedural level generation.
-- Crafting, equipment progression, or complex inventory management.
+- Crafting, equipment progression, or inventory management.
 - A general-purpose physics simulation.
 - A complex NPC relationship system.
 - A full voice-acting pipeline.
@@ -90,53 +95,46 @@ Keep the architecture extensible where inexpensive, but implement only what the 
 
 ## 3.1 Premise
 
-In 2089, Meridian, an experimental research station studying temporal phenomena, disappears from official records.
+In 2089 Meridian, a research station studying temporal phenomena, vanishes from the record.
 
-Thirty years later, a reconnaissance drone discovers the station apparently intact. It also detects a distress signal timestamped three days in the future.
+Its crew worked in three shifts. On the station's last night the third shift caught a distress call from the future on the station's own beacon, and shut the station down so that the call could never be answered. Then the shift ended, and nobody came to relieve it.
 
-The player assumes the role of **Rin**, an investigator sent to investigate the anomaly and reconstruct the station's final events.
+Thirty years later the player, **Rin**, arrives as that relief. Inside, the station does not sit in one time: Rin can **shift** between its Past, its Present and its Future. Room by room, the handover notes the crew left behind reveal that the distress call was sent by Rin.
 
-Upon entering Meridian, Rin discovers that its rooms do not share a consistent temporal state. Some appear preserved from the past, others reflect the station's abandoned present, and others reveal possible or actual future conditions.
-
-Logs, environmental changes, contradictory records, and puzzle outcomes gradually reveal that the station's disappearance is connected to its temporal experiments.
-
-The central mystery is not merely what destroyed or erased Meridian. It is whether the station's apparent disaster was an accident, an intentional intervention, or a consequence of an event that has not yet occurred.
+The story is deliberately small. It asks who sent the call, and whether it should be sent.
 
 ## 3.2 Narrative objectives
 
 The story should answer the following questions through gameplay:
 
-- What was Meridian researching?
-- Why did it disappear from the historical record?
-- Why is its distress signal dated in the future?
-- What relationship exists between the three temporal states?
-- What caused the station's final crisis?
-- What decision must Rin make to determine the outcome?
+- What did the third shift hear?
+- Why did they shut the station down?
+- Who sends the call?
+- What must Rin decide?
 
-Do not reveal all answers in exposition. Let players infer important facts by comparing clues across timelines.
+Do not reveal the answers in exposition. Let players infer them by comparing what a room says in different times.
 
 ## 3.3 Narrative delivery
 
+Almost all text is a **shift handover note**: a few lines left by one crew shift for the next. Players already understand the format, so it needs no explanation, and it keeps every log short.
+
 Use a combination of:
 
-- Environmental storytelling.
-- Short text logs and research notes.
-- Terminal interactions.
-- Changes in room appearance across timelines.
-- Puzzle solutions that reveal new information.
-- A small number of explicit choices.
+- Handover notes and terminal readouts that differ in each time.
+- Changes in a room's appearance across times.
+- Puzzle feedback that reveals something.
+- One explicit choice, at the end.
 
-Dialogue and documents should be concise. Avoid long text dumps that interrupt exploration.
+Avoid text dumps. A note should fit on screen without scrolling.
 
 ## 3.4 Ending design
 
-The game has two endings determined by a final consequential decision.
+The game has two endings, decided in the Core Chamber by the mechanic itself and not by a menu:
 
-The endings should represent different interpretations or responses to the station's discovery, rather than a simplistic good-versus-evil choice.
+- **Take the shift.** The player shifts one last time. The call is sent, and the loop closes.
+- **End the shift.** The player refuses to shift. The call is never sent.
 
-Both endings should be supported by evidence encountered during the game. The player should understand the stakes before choosing.
-
-The precise ending scenes and their implications can be finalized during narrative implementation, but the two-ending requirement must remain part of the release scope.
+Both endings must be supported by what the player has read. The player should understand the stakes before choosing.
 
 ---
 
@@ -149,7 +147,7 @@ The main loop is:
 1. Explore the current room.
 2. Inspect objects and collect information.
 3. Identify a mystery or obstacle.
-4. Switch temporal states.
+4. Shift to another time.
 5. Compare changes and test hypotheses.
 6. Activate objects or solve a logical puzzle.
 7. Unlock a route or reveal new narrative information.
@@ -159,24 +157,13 @@ The game should reward careful observation, not reflexes or repeated random inte
 
 ## 4.2 Player controls
 
-### Desktop
-
 - Movement: WASD or arrow keys.
-- Interact: E or an equivalent configurable action.
-- Switch temporal state: dedicated key or cycling action.
-- Pause/menu: Escape.
-- UI navigation: mouse and keyboard.
+- Interact: E.
+- Shift: the Shift key, or Space.
 
-### Android
+Shift must never be the only binding for shifting. On Windows, five quick presses of the Shift key open the Sticky Keys dialog. For the same reason, and so each shift's visual feedback has time to read, a short cooldown separates consecutive shifts.
 
-- Movement: a suitable touch control, such as a virtual joystick or contextual directional control.
-- Interaction: contextual on-screen button.
-- Temporal switching: dedicated visible UI control.
-- Menus and choices: touch-friendly buttons.
-
-The implementation must not assume keyboard availability. Gameplay logic should receive abstract actions rather than directly depend on physical keys.
-
-Exact key bindings and touch-control layout can be refined after the first playable build.
+Gameplay logic receives abstract input actions (`move_*`, `interact`, `shift`) and never reads physical keys directly.
 
 ## 4.3 Exploration and interaction
 
@@ -194,9 +181,9 @@ Interactions should be contextual. Do not require the player to activate objects
 
 For the initial implementation, use a simple interaction range and an interaction interface. Avoid building an elaborate generic interaction framework.
 
-## 4.4 Temporal-state system
+## 4.4 Shifting (the temporal-state system)
 
-The game has exactly three primary timeline states:
+The game has exactly three times:
 
 - **PAST**
 - **PRESENT**
@@ -204,7 +191,7 @@ The game has exactly three primary timeline states:
 
 The initial state is PRESENT.
 
-The player can switch between these states using a dedicated action or UI control.
+The player moves between them with the `shift` action, always in the same order: PRESENT, FUTURE, PAST, and back to PRESENT.
 
 ### Expected behavior
 
@@ -232,6 +219,9 @@ These are examples of possible puzzle elements, not mandatory implementations fo
 8. Invalid transitions or unavailable interactions must fail predictably.
 9. Timeline switching should provide immediate visual feedback.
 10. Temporal state must be represented using an enum or equivalent strongly defined type, not arbitrary strings throughout the codebase.
+11. A short cooldown separates consecutive player shifts.
+12. Every shift is visible: the world tint changes (amber Past, neutral Present, violet Future) and the view nudges sideways.
+13. Anything the player is carrying shifts with them. Everything else stays in its own time.
 
 ### Persistence and causality
 
@@ -264,39 +254,21 @@ Do not create puzzles whose solutions depend on guessing an arbitrary sequence w
 
 Puzzles should gradually introduce mechanics, then combine previously learned ideas.
 
-## 5.2 Candidate puzzle patterns
+## 5.2 Puzzle progression
 
-The game may use combinations of the following patterns:
+There is one puzzle per room. Each room adds one rule about what a shift can do and keeps all the earlier ones, so difficulty rises through combination, not obscurity.
 
-**A. Temporal access**
+| Room | What shifting does | The puzzle |
+|---|---|---|
+| 1. Entry Chamber | Shift to **act**: a thing only works in one time | A dead access panel is live in the Past |
+| 2. Operations Hub | Shift to **read**: the answer is split across times | A relay order pieced together from notes in three times |
+| 3. Power and Maintenance | Shift to **cause**: what is set in the Past stays set | A power route chosen in the Past decides whether the generator starts in the Present |
+| 4. Research Laboratory | Shift to **carry**: what you hold shifts with you | An object that exists in one time is needed in another |
+| 5. Core Chamber | Shift under a **limit**: only a few shifts, so order matters | All four earlier rules, planned within a shift budget |
 
-A door or passage can be accessed only in one state. The player discovers information in another state that explains how to proceed.
+**Carry (Room 4).** The player can hold one object. A held object travels across shifts; everything else stays in its own time.
 
-**B. Information reconstruction**
-
-Different timelines contain fragments of a sequence, code, or event. Comparing evidence reveals the correct solution.
-
-**C. Power restoration**
-
-A power source, conduit, or mechanism differs across temporal states. The player must determine which state permits the required action.
-
-**D. Cause and consequence**
-
-A clue in one timeline reveals the consequence of an event in another. The player uses this information to infer a required action.
-
-**E. Environmental transformation**
-
-A physical obstacle changes between states, revealing a path, mechanism, or previously inaccessible area.
-
-**F. Contradictory records**
-
-Two logs disagree about an event. Other evidence across the station reveals which interpretation is consistent.
-
-**G. Multi-room deduction**
-
-Information discovered in one room is required to solve a later puzzle, encouraging players to connect narrative clues.
-
-These are puzzle design patterns. Select approximately 6–8 actual puzzles, ensure they differ meaningfully, and avoid making every puzzle a simple sequence of timeline switches.
+**Limit (Room 5).** The room grants a small number of shifts. Running out resets the room, never the game.
 
 ## 5.3 Puzzle state
 
@@ -346,47 +318,35 @@ Each room should have:
 
 Avoid large empty spaces and unnecessary corridors.
 
-## 6.2 Proposed room progression
+## 6.2 Room progression
 
-The following is an initial structural proposal. Room names and puzzle details can be refined as the story develops.
+### Room 1 — Entry Chamber
 
-### Room 1 — Arrival / Entry Chamber
-
-Purpose:
-- Introduce movement and interaction.
-- Establish the atmosphere of the abandoned station.
-- Teach timeline switching safely.
-- Present the first simple temporal puzzle.
+- Introduce movement, interaction and the shift.
+- First handover note: the relief never came.
+- Rule taught: shift to act.
 
 ### Room 2 — Operations Hub
 
-Purpose:
-- Introduce terminals and research logs.
-- Establish the first major narrative clues.
-- Require the player to compare information across timelines.
+- The third shift heard a call from the future and sealed the hub.
+- Rule taught: shift to read.
 
 ### Room 3 — Power and Maintenance
 
-Purpose:
-- Introduce more complex environmental dependencies.
-- Require the player to reason about mechanisms that differ between states.
-- Unlock access to deeper sections of the station.
+- The generator was shut down "so that it cannot be answered". The Future records Rin restarting it.
+- Rule taught: shift to cause.
 
-### Room 4 — Temporal Research Laboratory
+### Room 4 — Research Laboratory
 
-Purpose:
-- Reveal the most important discoveries about Meridian's experiments.
-- Combine multiple temporal mechanics.
-- Present evidence that changes the player's understanding of the mystery.
+- What the station was built to do, and why the call can only come from someone who was never on the crew.
+- Rule taught: shift to carry.
 
 ### Room 5 — Core Chamber
 
-Purpose:
-- Bring together the narrative and gameplay threads.
-- Present the final puzzle and consequential decision.
-- Lead to one of the two endings.
+- The beacon. Everything the player has learned, under a shift limit.
+- The final choice: take the shift, or end it.
 
-This structure is a starting point, not a requirement to implement all five rooms immediately. Build and validate one room at a time.
+Build and validate one room at a time.
 
 ## 6.3 Room transitions
 
@@ -412,8 +372,8 @@ Suggested visual characteristics:
 - Restrained sci-fi colour palettes.
 - Cool blue-grey environmental surfaces.
 - Cyan or teal for active technology.
-- Amber for historical or past-state clues.
-- Violet for future-state anomalies.
+- Amber for the Past: the whole room is red-shifted.
+- Violet for the Future: the whole room is blue-shifted.
 - Selective lighting, glow, particles, and environmental animation.
 - Readable silhouettes and clear interaction indicators.
 
@@ -489,7 +449,7 @@ Responsibilities:
 - Move the character using Godot's physics APIs.
 - Respect collision boundaries.
 - Expose a consistent interaction origin or range.
-- Work with keyboard and touch-based controls.
+- Work through abstract input actions only.
 
 Movement, input mapping, and interaction logic should remain separable.
 
@@ -508,7 +468,7 @@ Start with a simple nearby-object model. Avoid unnecessary global registries or 
 Responsibilities:
 - Store the authoritative active timeline.
 - Expose the current timeline through a defined API.
-- Validate timeline changes.
+- Validate timeline changes and enforce the cooldown between shifts.
 - Notify interested systems when the timeline changes.
 - Coordinate room-level temporal updates.
 
@@ -550,20 +510,18 @@ Responsibilities:
 - Display interaction prompts.
 - Display the current timeline.
 - Present logs, choices, and puzzle feedback.
-- Provide pause and settings menus.
-- Support mobile and desktop layouts.
+- Provide a title screen and an ending screen.
 
 UI should request gameplay actions through defined interfaces rather than directly modifying unrelated internal variables.
 
-### Save / Progress System
+### Progress State
 
 Responsibilities:
-- Save relevant progression and settings.
-- Restore the player's current progression.
-- Preserve puzzle completion and important narrative choices.
-- Handle versioning or missing save fields gracefully.
+- Hold solved-puzzle flags and named values for the current sitting.
+- Survive room changes, so rooms can restore themselves when re-entered.
+- Reset cleanly when a new game starts.
 
-Implement this after the core gameplay loop is validated, not before.
+Nothing is written to disk.
 
 ## 8.3 Communication between components
 
@@ -705,63 +663,35 @@ Use a practical testing pyramid:
 2. **Focused logic tests:** Timeline cycling, puzzle conditions, and progression rules.
 3. **Scene integration tests:** Player, room, interactions, and temporal objects work together.
 4. **Manual gameplay tests:** The game remains understandable and playable.
-5. **Platform tests:** Android input, performance, and export behavior are validated before release.
+5. **Export tests:** The exported Windows build runs on a machine that does not have the editor.
 
 Do not introduce a large testing framework unless it provides clear value. Small focused tests and repeatable manual test procedures are sufficient initially.
 
 ---
 
-# 11. Save and Progression Design
+# 11. Progression Design
 
-Save data should represent meaningful game progress rather than duplicate every runtime variable.
+The game is played in one sitting, so progress is kept in memory and never saved to disk.
 
-Potential saved information:
+Progress consists of:
 
-- Current room identifier.
-- Player position or checkpoint.
 - Solved puzzle identifiers.
-- Discovered evidence identifiers.
-- Important narrative choices.
-- Ending state, if appropriate.
-- Relevant gameplay settings.
+- Named values that puzzles depend on (for example, which route a selector was left on).
+- What the player is carrying, if anything.
 
-The active timeline should only be persisted if the chosen save/checkpoint design requires it.
+Use stable identifiers for puzzles and values, not scene-tree paths. Rooms are rebuilt every time they are entered and must restore themselves from this state.
 
-Use stable identifiers for puzzles, evidence, and progression flags rather than depending on fragile scene-tree paths.
-
-Define a simple recovery behavior if the save file is missing, invalid, or from an older version.
-
-Save/load is not part of the initial room prototype. Implement it after the room progression and puzzle-state model are stable.
+The active time is not part of progress. A new game always starts in the Present.
 
 ---
 
 # 12. Performance and Platform Requirements
 
-## 12.1 Android-first requirements
-
-- Support touch-based movement and interaction.
-- Keep text readable on small screens.
-- Ensure controls do not obscure puzzle-critical objects.
-- Avoid unnecessary high-resolution textures.
-- Avoid expensive per-frame operations and unnecessary scene processing.
-- Test on a real Android device before release.
-- Ensure pausing and resuming the app do not corrupt gameplay state.
-
-## 12.2 Desktop compatibility
-
-Maintain a clean separation between input, gameplay, and presentation so that keyboard/mouse controls can coexist with mobile controls.
-
-Avoid hard-coded assumptions about screen resolution or orientation.
-
-Keep desktop play functional throughout development where practical.
-
-## 12.3 Performance targets
-
-The initial goal is stable, responsive gameplay rather than advanced rendering.
-
-Avoid adding complex 3D rendering, elaborate post-processing, or heavy simulation unless it materially improves the experience.
-
-Validate actual performance before optimizing. Do not sacrifice code clarity for speculative performance gains.
+- The game targets Windows desktop and is played with a keyboard.
+- Avoid hard-coded assumptions about screen resolution.
+- Keep text readable at the default window size.
+- The goal is stable, responsive gameplay, not advanced rendering. Avoid expensive per-frame work.
+- Validate actual performance before optimizing. Do not sacrifice clarity for speculative gains.
 
 ---
 
@@ -859,60 +789,50 @@ Acceptance criteria:
 ## Phase 6 — Complete gameplay
 
 Goals:
-- Build the remaining rooms.
-- Implement approximately 6–8 puzzles.
-- Complete the main story.
-- Implement the final choice and two endings.
+- Make shifting the game's verb: Shift key, cooldown, world tint, handover-note text.
+- Build Room 3 (shift to cause), Room 4 (shift to carry) and Room 5 (shift under a limit).
+- Implement the final choice and both endings.
 
 Acceptance criteria:
 - The complete game can be played from beginning to end.
-- No required puzzle is impossible to solve.
-- Both endings can be reached through intended choices.
-- There are no major progression blockers.
+- Each room teaches exactly one new rule.
+- Both endings can be reached, and are chosen by shifting or not shifting.
+- There are no progression blockers.
 
-## Phase 7 — Save/load, UI, and accessibility
+## Phase 7 — Title and ending screens
 
 Goals:
-- Implement saving and restoring progression.
-- Add pause, settings, and necessary menus.
-- Improve control feedback.
-- Support mobile and desktop layouts.
+- A title screen that shows the controls.
+- An ending screen for each ending, with a way to play again.
 
 Acceptance criteria:
-- Progress survives a restart.
-- UI remains readable at target resolutions.
-- Keyboard and touch input use the same gameplay actions.
-- Invalid saves fail gracefully.
+- A new player can start, finish and restart without the editor.
+- Restarting clears all progress.
 
 ## Phase 8 — Art, audio, and polish
 
 Goals:
 - Replace essential placeholders.
-- Add animation, environmental details, and audio.
-- Improve transitions and puzzle feedback.
+- Add a sound for the shift, for interaction and for puzzle completion.
+- Improve the shift transition and puzzle feedback.
 - Refine pacing and reduce confusion.
 
 Acceptance criteria:
-- The game has a consistent visual identity.
 - Interactable objects are distinguishable.
-- Timeline transitions are clear.
-- The experience feels cohesive rather than like a collection of prototypes.
+- A shift is unmistakable, with or without colour.
+- The experience feels cohesive, not like a collection of prototypes.
 
 ## Phase 9 — QA and release
 
 Goals:
-- Test the entire game repeatedly.
-- Fix crashes, blockers, and save issues.
-- Test Android exports and physical devices.
-- Prepare the store assets and release builds.
-- Produce a desktop build for later distribution.
+- Play the entire game repeatedly, and have someone else play it.
+- Fix crashes and blockers.
+- Produce and test an exported Windows build.
 
 Acceptance criteria:
 - A fresh player can complete the game.
 - Both endings work.
-- Critical bugs are resolved.
-- Android controls and app lifecycle are tested.
-- Release and build instructions are documented.
+- The exported build runs on a machine without the editor.
 
 ---
 
@@ -930,7 +850,6 @@ Create commits at meaningful milestones, including:
 - Functional timeline controller.
 - First completed puzzle.
 - Each complete room.
-- Save/load implementation.
 - Release candidates.
 
 Do not combine unrelated features into one enormous change.
@@ -1000,18 +919,15 @@ If an architectural decision is unclear, Claude should explain the alternatives 
 
 The game is complete when:
 
-- The five-room story is playable from beginning to end.
-- Approximately 6–8 logical puzzles are implemented.
-- The three timeline states are meaningful to gameplay.
-- The story resolves through two distinct endings.
+- The five-room story is playable from beginning to end in one sitting.
+- Each room has one puzzle, and each puzzle teaches one new use of the shift.
+- The three times are meaningful to gameplay.
+- The story resolves through two distinct endings, chosen with the shift itself.
 - Interactions, puzzle progression, and room transitions work reliably.
-- Save/load preserves the intended progression.
-- Android controls and UI are usable.
-- The game has a consistent visual and audio identity.
-- Critical gameplay and save bugs have been resolved.
+- A shift is always obvious on screen.
 - The C++ GDExtension builds reproducibly.
+- An exported Windows build runs without the editor.
 - The project remains understandable and maintainable.
-- A new developer can follow the documented build and run instructions.
 
 The objective is a **small, complete, polished game**, not a technically elaborate prototype that never reaches release.
 
@@ -1034,3 +950,4 @@ The immediate task is to establish the C++ GDExtension foundation while preservi
 Only after this foundation is stable should development proceed to interaction, timeline switching, and the first complete temporal puzzle.
 
 **Guiding principle:** Build the smallest working version of each system, validate it, understand it, and then extend it. Every system must serve the actual game described in this document.
+

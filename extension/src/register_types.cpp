@@ -14,6 +14,7 @@
 #include "temporal_visual.h"
 #include "power_junction.h"
 #include "generator.h"
+#include "shift_tint.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -27,14 +28,14 @@ using namespace godot;
 // config parser fails to read back, silently dropping all custom actions.
 // Defining them here guarantees they exist regardless of project.godot state.
 static void ensure_input_action(InputMap *imap, const char *name,
-                                 std::initializer_list<int> physical_keycodes)
+                                 std::initializer_list<Key> physical_keycodes)
 {
     if (imap->has_action(name)) return;
     imap->add_action(name, 0.5f);
-    for (int kc : physical_keycodes) {
+    for (Key kc : physical_keycodes) {
         Ref<InputEventKey> ev;
         ev.instantiate();
-        ev->set_physical_keycode((Key)kc);
+        ev->set_physical_keycode(kc);
         imap->action_add_event(name, ev);
     }
 }
@@ -59,17 +60,18 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<TemporalVisual>();
     ClassDB::register_class<PowerJunction>();
     ClassDB::register_class<Generator>();
+    ClassDB::register_class<ShiftTint>();
 
-    // Physical keycodes: A=65 D=68 W=87 S=83 E=69 T=84
-    // Arrow keys: Left=16777231 Right=16777233 Up=16777232 Down=16777234
+    // "shift" has two keys on purpose: on Windows, five quick presses of the
+    // Shift key open the Sticky Keys dialog, so it must never be the only way.
     InputMap *imap = InputMap::get_singleton();
     if (imap) {
-        ensure_input_action(imap, "move_left",       {65, 16777231});
-        ensure_input_action(imap, "move_right",      {68, 16777233});
-        ensure_input_action(imap, "move_up",         {87, 16777232});
-        ensure_input_action(imap, "move_down",       {83, 16777234});
-        ensure_input_action(imap, "interact",        {69});
-        ensure_input_action(imap, "cycle_timeline",  {84});
+        ensure_input_action(imap, "move_left",  {KEY_A, KEY_LEFT});
+        ensure_input_action(imap, "move_right", {KEY_D, KEY_RIGHT});
+        ensure_input_action(imap, "move_up",    {KEY_W, KEY_UP});
+        ensure_input_action(imap, "move_down",  {KEY_S, KEY_DOWN});
+        ensure_input_action(imap, "interact",   {KEY_E});
+        ensure_input_action(imap, "shift",      {KEY_SHIFT, KEY_SPACE});
     }
 }
 

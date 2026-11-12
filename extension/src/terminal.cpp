@@ -63,7 +63,7 @@ void Terminal::interact() {
         title = "TERMINAL";
     }
     if (body.is_empty()) {
-        body = "No readable data in this temporal state.";
+        body = "Nothing readable in this time.";
     }
     LogDisplay::present(title, body);
 }

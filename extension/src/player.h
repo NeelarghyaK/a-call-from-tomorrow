@@ -1,6 +1,7 @@
 #pragma once
 #include <godot_cpp/classes/character_body2d.hpp>
 #include <godot_cpp/classes/area2d.hpp>
+#include <godot_cpp/classes/camera2d.hpp>
 #include <godot_cpp/classes/label.hpp>
 #include "interactable.h"
 
@@ -13,6 +14,7 @@ private:
     float speed = 200.0f;
     Interactable *current_interactable = nullptr;
     Label *interaction_label = nullptr;
+    Camera2D *camera = nullptr;
 
     // Shows the prompt for the current interactable, or hides it when there
     // is none or a log is covering the screen.

@@ -53,7 +53,7 @@ void Generator::interact() {
     const String title = "GENERATOR";
 
     if (current_timeline == TIMELINE_PAST) {
-        LogDisplay::present(title, "Running under crew control. The start panel accepts no input.");
+        LogDisplay::present(title, "Running, with the first shift on watch. The start panel accepts no input.");
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {
