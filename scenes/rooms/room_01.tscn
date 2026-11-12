@@ -12,10 +12,15 @@ size = Vector2(24, 500)
 
 [node name="Room" type="Node2D" unique_id=611268359]
 metadata/display_name = "Entry Chamber"
+metadata/goal = "Goal: unlock the door on the right"
+metadata/goal_flag = "room01_lockdown"
+metadata/goal_done = "Door unlocked. Go right."
 
 [node name="Floor" type="Polygon2D" parent="." unique_id=218441222]
 color = Color(0.25108752, 0.32455102, 0.38488433, 1)
 polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="FloorGrid" type="FloorGrid" parent="."]
 
 [node name="NorthWall" type="StaticBody2D" parent="." unique_id=1021475872]
 
@@ -62,6 +67,7 @@ color = Color(0.55, 0.65, 0.75, 1)
 polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
 
 [node name="Terminal" parent="." instance=ExtResource("1_terminal")]
+display_name = "Handover Note"
 position = Vector2(120, 0)
 past_prompt = "Read Handover Note"
 past_log_title = "SHIFT HANDOVER — DAY TO EVENING"

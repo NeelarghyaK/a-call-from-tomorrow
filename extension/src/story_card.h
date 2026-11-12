@@ -2,6 +2,7 @@
 #include <godot_cpp/classes/canvas_layer.hpp>
 #include <godot_cpp/classes/control.hpp>
 #include <godot_cpp/classes/label.hpp>
+#include <godot_cpp/variant/packed_string_array.hpp>
 
 namespace godot {
 
@@ -21,6 +22,9 @@ private:
     Label *body_label = nullptr;
     bool open = false;
     bool restart_on_dismiss = false;
+    // Pages still to show after the current one. `intro_body` is split into
+    // pages on lines that contain only "---".
+    PackedStringArray pending_pages;
 
 protected:
     static void _bind_methods();

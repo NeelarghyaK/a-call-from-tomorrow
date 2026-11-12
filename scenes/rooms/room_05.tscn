@@ -15,6 +15,9 @@ size = Vector2(24, 500)
 
 [node name="Room" type="Node2D"]
 metadata/display_name = "Core Chamber"
+metadata/goal = "Goal: turn on the transmitter"
+metadata/goal_flag = "room05_core"
+metadata/goal_done = "The transmitter is on."
 
 [node name="ShiftLimit" type="ShiftLimit" parent="."]
 budget = 6
@@ -23,7 +26,7 @@ reset_spawn = &"SpawnFromLab"
 reset_flags = PackedStringArray("room05_breaker", "room05_cradle_open", "room05_key")
 reset_items = PackedStringArray("fuse", "badge", "key")
 zero_hint = "No shifts left. Shift again to snap the chamber back."
-final_hint = "The transmitter is ready. Shift to send the call."
+final_hint = "Shift to send the call, or sign off at the shift log."
 reset_title = "CORE CHAMBER"
 reset_message = "The chamber snaps back to the moment you walked in.
 Everything is as you found it. You have six shifts again."
@@ -38,6 +41,8 @@ ENDING 1 OF 2"
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.12, 0.13, 0.17, 1)
 polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="FloorGrid" type="FloorGrid" parent="."]
 
 [node name="NorthWall" type="StaticBody2D" parent="."]
 
@@ -93,6 +98,7 @@ destination_name = "Research Laboratory"
 position = Vector2(-300, 0)
 
 [node name="CoreNote" parent="." instance=ExtResource("2_terminal")]
+display_name = "Handover Note"
 position = Vector2(-150, -160)
 past_prompt = "Read Handover Note"
 past_log_title = "SHIFT HANDOVER — NIGHT SHIFT, LAST ENTRY"

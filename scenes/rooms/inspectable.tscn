@@ -7,3 +7,10 @@ radius = 36.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_inspectable")
+
+[node name="Highlight" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(-14, -36, 14, -36, 14, 36, -14, 36)
+closed = true
+width = 2.0
+default_color = Color(1, 1, 1, 0.95)

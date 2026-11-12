@@ -20,3 +20,10 @@ offset_bottom = 42.0
 theme_override_font_sizes/font_size = 12
 text = "GENERATOR: OFFLINE"
 horizontal_alignment = 1
+
+[node name="Highlight" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(33.3, 13.8, 13.8, 33.3, -13.8, 33.3, -33.3, 13.8, -33.3, -13.8, -13.8, -33.3, 13.8, -33.3, 33.3, -13.8)
+closed = true
+width = 2.0
+default_color = Color(1, 1, 1, 0.95)

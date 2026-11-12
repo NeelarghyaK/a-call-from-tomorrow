@@ -48,7 +48,10 @@ void StoryCard::_ready() {
 
     // The game opens on the intro card, if one is set.
     if (!intro_body.is_empty()) {
-        show_card(intro_title, intro_body, false);
+        PackedStringArray pages = intro_body.split("\n---\n");
+        show_card(intro_title, pages[0], false);
+        pages.remove_at(0);
+        pending_pages = pages;
     }
 }
 
@@ -80,6 +83,14 @@ void StoryCard::show_ending(const String &title, const String &body) {
 
 void StoryCard::dismiss() {
     if (!open) return;
+
+    // More pages queued: turn the page instead of closing.
+    if (!pending_pages.is_empty()) {
+        String next = pending_pages[0];
+        pending_pages.remove_at(0);
+        show_card(String(), next, false);
+        return;
+    }
     open = false;
     if (root) {
         root->hide();

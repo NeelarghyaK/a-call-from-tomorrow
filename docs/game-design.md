@@ -181,10 +181,14 @@ Shift must never be the only binding for shifting. On Windows, five quick presse
 The screen always shows:
 
 - The current time and when it is: `PAST · 2089`, `PRESENT · 2119`, `FUTURE · 2119, three days on`. The dates confirm, without comment, that the call "thirty years and three days" ahead comes from the Future the player can stand in.
-- The name of the current room.
+- The name of the current room, and under it the room's goal in one plain line ("Goal: unlock the door on the right"), which changes once the goal is met.
 - The keys for shifting.
 - What the player is carrying, when they are carrying something.
 - Shifts left, in a room that limits them.
+
+In the room itself, every object has its name written under it, doors show where they lead and whether they are locked, and the object the player can use right now is outlined. State is always written in words as well as shown in colour.
+
+The camera does not follow the player. Each room fits on one screen and is always shown whole.
 
 There is no clock. Nothing depends on the time of day, and a running clock would suggest a time limit that does not exist.
 

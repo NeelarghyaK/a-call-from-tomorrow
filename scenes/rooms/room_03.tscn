@@ -14,10 +14,15 @@ size = Vector2(24, 500)
 
 [node name="Room" type="Node2D"]
 metadata/display_name = "Power and Maintenance"
+metadata/goal = "Goal: get power to the door on the right"
+metadata/goal_flag = "room03_power"
+metadata/goal_done = "Door has power. Go right."
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.27, 0.24, 0.22, 1)
 polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="FloorGrid" type="FloorGrid" parent="."]
 
 [node name="NorthWall" type="StaticBody2D" parent="."]
 
@@ -76,6 +81,7 @@ position = Vector2(-300, 0)
 position = Vector2(300, 0)
 
 [node name="MaintenanceLog" parent="." instance=ExtResource("2_terminal")]
+display_name = "Maintenance Log"
 position = Vector2(-150, -160)
 past_prompt = "Read Maintenance Log"
 past_log_title = "MAINTENANCE LOG — DAY 42"

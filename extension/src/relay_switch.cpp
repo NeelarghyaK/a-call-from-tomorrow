@@ -27,9 +27,6 @@ void RelaySwitch::_bind_methods() {
 void RelaySwitch::_ready() {
     relay_visual = Object::cast_to<Polygon2D>(get_node_or_null("RelayVisual"));
     name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
-    if (name_label) {
-        name_label->set_text(display_name);
-    }
 
     puzzle = Object::cast_to<SequencePuzzle>(get_node_or_null(puzzle_path));
     if (puzzle) {
@@ -114,6 +111,20 @@ void RelaySwitch::_on_puzzle_state_changed() {
 }
 
 void RelaySwitch::_update_visual() {
+    if (name_label) {
+        String state;
+        if (puzzle && puzzle->is_solved()) {
+            state = "ON";
+        } else if (current_timeline == TIMELINE_PAST) {
+            state = "IN USE";
+        } else if (current_timeline == TIMELINE_FUTURE) {
+            state = "NO POWER";
+        } else {
+            state = _is_active() ? "ON" : "OFF";
+        }
+        name_label->set_text(display_name + String(": ") + state);
+    }
+
     if (!relay_visual) return;
 
     if (puzzle && puzzle->is_solved()) {

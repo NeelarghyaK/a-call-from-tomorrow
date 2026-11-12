@@ -23,6 +23,9 @@
 #include "shift_limit.h"
 #include "ending_trigger.h"
 #include "room_label.h"
+#include "goal_label.h"
+#include "floor_grid.h"
+#include "sound_board.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -77,6 +80,9 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<ShiftLimit>();
     ClassDB::register_class<EndingTrigger>();
     ClassDB::register_class<RoomLabel>();
+    ClassDB::register_class<GoalLabel>();
+    ClassDB::register_class<FloorGrid>();
+    ClassDB::register_class<SoundBoard>();
 
     // "shift" has two keys on purpose: on Windows, five quick presses of the
     // Shift key open the Sticky Keys dialog, so it must never be the only way.

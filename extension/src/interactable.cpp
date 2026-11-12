@@ -1,4 +1,5 @@
 #include "interactable.h"
+#include <godot_cpp/classes/canvas_item.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
 using namespace godot;
@@ -15,4 +16,11 @@ void Interactable::interact() {}
 
 String Interactable::get_prompt_text() const {
     return "Interact";
+}
+
+void Interactable::set_highlighted(bool p_on) {
+    CanvasItem *highlight = Object::cast_to<CanvasItem>(get_node_or_null("Highlight"));
+    if (highlight) {
+        highlight->set_visible(p_on);
+    }
 }

@@ -6,13 +6,12 @@ Last updated: 2026-11-13
 
 ## Current status
 
-**Phases 0–6 built.** All five rooms are playable from the opening card to either ending
-(Entry Chamber → Operations Hub → Power and Maintenance → Research Laboratory → Core
-Chamber). Each room teaches one use of the shift: act, read, cause, carry, limit.
-Verified by scripted playthroughs only; not yet played by hand.
+**Phases 0–8 built; Phase 9 (export) is prepared but blocked.** All five rooms are
+playable from the title page to either ending, with a fixed camera, a HUD bar, labelled
+objects and sound. Verified by scripted playthroughs; a first hand playtest reached Room 02.
 
 Active branch: `feature/phase5-room-progression`  
-Next goal: manual playtest, then Phase 7 (title screen) and Phase 8 (UI and visual overhaul)
+Next goal: full hand playtest and review; then install export templates and export
 
 ---
 
@@ -292,25 +291,70 @@ Done (plain names, after the first hand playtest found the object names unclear)
 Playtest notes still open:
 - Room 02 does not make its goal obvious on entry, and its two terminals look identical.
 
-**Phase 6 is complete in code. A first hand playtest is in progress.**
+---
+
+## Phase 7 — Title, opening and ending screens ✅
+
+- `StoryCard` shows several pages: `intro_body` is split on lines containing only `---`.
+  Page 1 is the title with the controls; page 2 is the premise. `interact` turns the page.
+- Ending cards and restart were built with Room 05 (see Phase 6).
+
+## Phase 8 — UI, visuals and audio ✅ (simple vector look, no image files)
+
+Playtest fixes:
+- Every room states its goal on the HUD (`GoalLabel`, reading `goal`, `goal_flag` and
+  `goal_done` metadata from the room scene) and changes the line once it is met.
+- Terminals have a name under them (`display_name`), so Room 02's "Station Log" and
+  "Door Instructions" can be told apart. Doors are labelled with their destination and
+  LOCKED / OPEN. Switches read "COMMS: OFF / ON / IN USE / NO POWER".
+- The object the player can currently use is outlined (`Interactable::set_highlighted`
+  toggles a child named `Highlight`; every interactable scene has one).
+
+Screen:
+- Camera is fixed on the room (the player's Camera2D is `top_level`), so the whole room is
+  always visible. All rooms are the same size and centred on the origin.
+- HUD is a bar across the top: time and date and key hints on the left, carried item and
+  shifts left in the middle, room name and goal on the right.
+- Every shift flashes the screen in the colour of the time entered (`ShiftFlash`), on top
+  of the world tint and camera nudge.
+- `FloorGrid : Node2D` draws faint floor tiles in each room. Darker backdrop colour.
+- Interaction prompt is centred over the player with an outline. Player has an outline.
+
+Audio:
+- `SoundBoard : Node` in main.tscn plays every sound by listening to existing signals
+  (shift, refused shift, log opened, flag set, item picked up or put down, room changed).
+  No gameplay class refers to audio. A looping low hum plays throughout.
+- Sounds are `.wav` files in `assets/audio/`, synthesised by `tools/make_sounds.py` (sine waves and
+  noise; no third-party assets). They load as imported resources, or straight from the
+  `.wav` if the editor has not imported them yet. A missing file is skipped silently.
+
+Still simple shapes: floors, walls and objects are flat polygons. This is a consistent
+placeholder style, not final art.
+
+- Verified 2026-11-13: full playthrough to both endings 73/73 (also with un-imported
+  audio), shift 20/20, Room 02 32/32, Room 03 33/33, Room 04 45/45.
+
+## Phase 9 — QA and release (PREPARED, BLOCKED)
+
+- `export_presets.cfg` has a "Windows Desktop" preset writing to `build/EchoesOfTomorrow.exe`
+  (`build/` is git-ignored). Source, docs and data folders are excluded from the export.
+- The release build of the extension is `bin/echoes.windows.template_release.x86_64.dll`
+  (build with `target=template_release`).
+- **Blocked:** Godot's export templates for 4.7.2 are not installed on this machine, so
+  the export itself has not been run. Install them from the editor (Editor → Manage Export
+  Templates → Download and Install), then Project → Export → Windows Desktop → Export
+  Project.
+- Not done: testing the exported build on a machine without the editor.
 
 ---
 
-## Not started
+## Open items
 
-- Manual playtest of the whole game (rooms 01–05, both endings)
-- Phase 7: title screen with the controls. The opening text card and both ending cards
-  exist already, as plain text on black; they need a proper look.
-- Phase 8: UI and visual overhaul, audio, polish. The current look is greybox and is to be
-  replaced. To do:
-  - HUD: time indicator, key hints, carried-item display, shifts-left counter (the HUD
-    currently overlaps the room when the player stands near the top-left)
-  - Log panel and interaction prompts (layout, font, colours)
-  - Room art: floors, walls, doors, and a distinct shape for every kind of object
-  - Camera: the whole room should be visible at once (objects at the far side are
-    currently off screen when the player stands near a wall)
-  - Shift transition: stronger than the current tint and nudge
-- Phase 9: QA and exported Windows build
+- Full hand playtest of rooms 01–05 and both endings, and a review of names, text,
+  difficulty (Room 05 allows exactly six shifts), look and sound.
+- Install export templates and run the export (see Phase 9).
+- The game's title is still open.
+- Real art, if wanted: everything is flat shapes.
 
 Out of scope: save/load, settings menus, touch controls.
 

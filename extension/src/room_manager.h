@@ -34,6 +34,8 @@ public:
 
     // The current room's display name: metadata "display_name" on its root node.
     String get_room_name() const;
+    // Any other text stored as metadata on the room's root; empty if absent.
+    String get_room_meta(const StringName &key) const;
 
     void set_player_path(const NodePath &p_path);
     NodePath get_player_path() const;

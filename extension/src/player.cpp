@@ -100,13 +100,18 @@ void Player::_on_area_entered(Area2D *area) {
     Interactable *interactable = Object::cast_to<Interactable>(area);
     if (!interactable) return;
 
+    if (current_interactable) {
+        current_interactable->set_highlighted(false);
+    }
     current_interactable = interactable;
+    current_interactable->set_highlighted(true);
     _refresh_prompt();
 }
 
 void Player::_on_area_exited(Area2D *area) {
     Interactable *interactable = Object::cast_to<Interactable>(area);
     if (interactable && interactable == current_interactable) {
+        current_interactable->set_highlighted(false);
         current_interactable = nullptr;
         _refresh_prompt();
     }
@@ -146,6 +151,9 @@ void Player::_refresh_prompt() {
 }
 
 void Player::clear_interaction() {
+    if (current_interactable) {
+        current_interactable->set_highlighted(false);
+    }
     current_interactable = nullptr;
     _refresh_prompt();
 }

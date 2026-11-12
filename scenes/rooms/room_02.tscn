@@ -12,10 +12,15 @@ size = Vector2(24, 500)
 
 [node name="Room" type="Node2D"]
 metadata/display_name = "Operations Hub"
+metadata/goal = "Goal: unlock the door on the right"
+metadata/goal_flag = "room02_bulkhead"
+metadata/goal_done = "Door unlocked. Go right."
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.18, 0.28, 0.3, 1)
 polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="FloorGrid" type="FloorGrid" parent="."]
 
 [node name="NorthWall" type="StaticBody2D" parent="."]
 
@@ -78,6 +83,7 @@ puzzle_id = &"room02_bulkhead"
 sequence = PackedStringArray("archive", "comms", "beacon")
 
 [node name="OperationsLog" parent="." instance=ExtResource("2_terminal")]
+display_name = "Station Log"
 position = Vector2(-60, -160)
 past_prompt = "Read Operations Log"
 past_log_title = "OPERATIONS LOG — DAY 41"
@@ -97,6 +103,7 @@ Operator: INVESTIGATOR R., replacement.
 Message: unreadable."
 
 [node name="DutyConsole" parent="." instance=ExtResource("2_terminal")]
+display_name = "Door Instructions"
 position = Vector2(-150, 150)
 past_prompt = "Read Door Instructions"
 past_log_title = "DOOR INSTRUCTIONS"

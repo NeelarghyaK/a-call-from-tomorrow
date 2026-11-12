@@ -14,10 +14,15 @@ size = Vector2(24, 500)
 
 [node name="Room" type="Node2D"]
 metadata/display_name = "Research Laboratory"
+metadata/goal = "Goal: get the receiver working"
+metadata/goal_flag = "room04_array"
+metadata/goal_done = "Receiver working. Door on the right is open."
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.2, 0.22, 0.3, 1)
 polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="FloorGrid" type="FloorGrid" parent="."]
 
 [node name="NorthWall" type="StaticBody2D" parent="."]
 
@@ -76,6 +81,7 @@ position = Vector2(-300, 0)
 position = Vector2(300, 0)
 
 [node name="LabNote" parent="." instance=ExtResource("2_terminal")]
+display_name = "Handover Note"
 position = Vector2(-150, -160)
 past_prompt = "Read Handover Note"
 past_log_title = "SHIFT HANDOVER — EVENING TO NIGHT"

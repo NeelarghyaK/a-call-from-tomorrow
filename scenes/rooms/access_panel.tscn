@@ -11,3 +11,19 @@ shape = SubResource("CircleShape2D_panel")
 [node name="PanelVisual" type="Polygon2D" parent="."]
 color = Color(0.4, 0.4, 0.4, 1)
 polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+
+[node name="Highlight" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(22.2, 9.2, 9.2, 22.2, -9.2, 22.2, -22.2, 9.2, -22.2, -9.2, -9.2, -22.2, 9.2, -22.2, 22.2, -9.2)
+closed = true
+width = 2.0
+default_color = Color(1, 1, 1, 0.95)
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -90.0
+offset_top = 16.0
+offset_right = 90.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 12
+text = "ACCESS PANEL"
+horizontal_alignment = 1

@@ -2,6 +2,7 @@
 #include "game_state.h"
 #include "log_display.h"
 #include "room_manager.h"
+#include <godot_cpp/classes/label.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -79,6 +80,12 @@ void Door::_on_flag_set(const StringName &flag) {
 }
 
 void Door::_update_visual() {
+    // State is written out as well as coloured, so it never depends on colour alone.
+    Label *name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
+    if (name_label) {
+        name_label->set_text(destination_name.to_upper() + String(_is_locked() ? "\nLOCKED" : "\nOPEN"));
+    }
+
     if (!door_visual) return;
     if (_is_locked()) {
         door_visual->set_color(Color(0.6f, 0.15f, 0.15f, 1.0f));  // red — sealed

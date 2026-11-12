@@ -11,3 +11,6 @@ extension/godot-cpp/
 
 # Generated from Godot binary — regenerate with: godot --headless --dump-extension-api --quit
 extension/extension_api.json
+
+# Exported game builds
+build/

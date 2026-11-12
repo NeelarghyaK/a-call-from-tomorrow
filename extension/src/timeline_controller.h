@@ -1,5 +1,6 @@
 #pragma once
 #include <godot_cpp/classes/canvas_layer.hpp>
+#include <godot_cpp/classes/color_rect.hpp>
 #include <godot_cpp/classes/label.hpp>
 #include "timeline.h"
 
@@ -29,6 +30,7 @@ private:
     int shift_budget = -1;
     String budget_zero_hint;
     Label *budget_label = nullptr;
+    ColorRect *shift_flash = nullptr;  // optional child "ShiftFlash"
     int total_shifts = 0;  // player shifts over the whole game
 
     void _update_budget_label();

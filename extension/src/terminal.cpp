@@ -1,6 +1,7 @@
 #include "terminal.h"
 #include "log_display.h"
 #include "timeline_controller.h"
+#include <godot_cpp/classes/label.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
 using namespace godot;
@@ -20,6 +21,10 @@ void Terminal::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_log_title", "timeline"), &Terminal::get_log_title);
     ClassDB::bind_method(D_METHOD("set_log_body", "timeline", "text"), &Terminal::set_log_body);
     ClassDB::bind_method(D_METHOD("get_log_body", "timeline"), &Terminal::get_log_body);
+
+    ClassDB::bind_method(D_METHOD("set_display_name", "name"), &Terminal::set_display_name);
+    ClassDB::bind_method(D_METHOD("get_display_name"), &Terminal::get_display_name);
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "display_name"), "set_display_name", "get_display_name");
 
     ClassDB::bind_method(D_METHOD("set_prompt", "timeline", "text"), &Terminal::set_prompt);
     ClassDB::bind_method(D_METHOD("get_prompt", "timeline"), &Terminal::get_prompt);
@@ -47,6 +52,11 @@ void Terminal::_bind_methods() {
 }
 
 void Terminal::_ready() {
+    Label *name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
+    if (name_label) {
+        name_label->set_text(display_name.to_upper());
+    }
+
     // TimelineController._enter_tree() runs before this node's _ready(),
     // so the singleton is guaranteed to exist by the time we arrive here.
     TimelineController *tc = TimelineController::get_singleton();
@@ -82,6 +92,9 @@ String Terminal::get_prompt_text() const {
 void Terminal::_on_timeline_changed(int timeline) {
     current_timeline = (Timeline)timeline;
 }
+
+void Terminal::set_display_name(const String &p_name) { display_name = p_name; }
+String Terminal::get_display_name() const { return display_name; }
 
 void Terminal::set_prompt(int timeline, const String &text) {
     if (is_valid_timeline(timeline)) prompts[timeline] = text;

@@ -17,6 +17,10 @@ public:
 
     virtual void interact();
     virtual String get_prompt_text() const;
+
+    // Shows or hides the child node named "Highlight", if the scene has one.
+    // The Player turns it on for the object it would currently interact with.
+    void set_highlighted(bool p_on);
 };
 
 } // namespace godot

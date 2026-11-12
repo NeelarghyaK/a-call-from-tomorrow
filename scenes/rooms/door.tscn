@@ -11,3 +11,20 @@ shape = SubResource("CircleShape2D_door")
 [node name="DoorVisual" type="Polygon2D" parent="."]
 color = Color(0.6, 0.15, 0.15, 1)
 polygon = PackedVector2Array(-8, -32, 8, -32, 8, 32, -8, 32)
+
+[node name="Highlight" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(-14, -38, 14, -38, 14, 38, -14, 38)
+closed = true
+width = 2.0
+default_color = Color(1, 1, 1, 0.95)
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -110.0
+offset_top = 38.0
+offset_right = 110.0
+offset_bottom = 74.0
+theme_override_constants/line_spacing = -2
+theme_override_font_sizes/font_size = 11
+text = "DOOR"
+horizontal_alignment = 1

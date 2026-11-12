@@ -2,6 +2,8 @@
 #include "story_card.h"
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/input.hpp>
+#include <godot_cpp/classes/property_tweener.hpp>
+#include <godot_cpp/classes/tween.hpp>
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -61,6 +63,7 @@ void TimelineController::_exit_tree() {
 void TimelineController::_ready() {
     timeline_label = get_node<Label>("TimelineLabel");
     budget_label = Object::cast_to<Label>(get_node_or_null("ShiftBudgetLabel"));
+    shift_flash = Object::cast_to<ColorRect>(get_node_or_null("ShiftFlash"));
     _update_label();
     _update_budget_label();
     UtilityFunctions::print("[TimelineController] Ready. Active timeline: PRESENT");
@@ -103,6 +106,15 @@ void TimelineController::set_timeline(int p_timeline) {
     current_timeline = t;
     _update_label();
     emit_signal("timeline_changed", (int)current_timeline);
+
+    // The whole screen flashes in the colour of the time just entered.
+    if (shift_flash) {
+        Color flash = timeline_label_color(current_timeline);
+        flash.a = 0.3f;
+        shift_flash->set_color(flash);
+        Ref<Tween> tween = create_tween();
+        tween->tween_property(shift_flash, NodePath("color:a"), 0.0, 0.35);
+    }
     UtilityFunctions::print("[TimelineController] Shift -> ", String(TIMELINE_NAMES[(int)current_timeline]));
 }
 

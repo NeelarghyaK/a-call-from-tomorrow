@@ -20,3 +20,10 @@ offset_bottom = 38.0
 theme_override_font_sizes/font_size = 12
 text = "RELAY"
 horizontal_alignment = 1
+
+[node name="Highlight" type="Line2D" parent="."]
+visible = false
+points = PackedVector2Array(21.2, 8.8, 8.8, 21.2, -8.8, 21.2, -21.2, 8.8, -21.2, -8.8, -8.8, -21.2, 8.8, -21.2, 21.2, -8.8)
+closed = true
+width = 2.0
+default_color = Color(1, 1, 1, 0.95)
