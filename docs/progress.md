@@ -1,16 +1,16 @@
 # Development Progress — Echoes of Tomorrow
 
-Last updated: 2026-10-23
+Last updated: 2026-11-13
 
 ---
 
 ## Current status
 
-**Completed through Phase 2.** The GDExtension foundation is built, the C++ player moves
-through Room 01, and the interaction system is wired up with a Terminal object.
+**Completed through Phase 4; Phase 5 in progress.** Room 01's lockdown puzzle unseals a door
+to Room 02 (Operations Hub); progress persists across room transitions.
 
-Active branch: `feature/phase3-timeline-controller`  
-Next goal: Phase 3 — Timeline Controller
+Active branch: `feature/phase5-room-progression`  
+Next goal: Phase 5 — Room 02 content/puzzle and central mystery clues
 
 ---
 
@@ -52,8 +52,9 @@ Commit: `d753c76`
 |---|---|
 | `extension/src/player.cpp` | Player movement + interaction detection |
 | `extension/src/interactable.h` | Base class for all interactable objects |
-| `extension/src/terminal.cpp` | Stub terminal (prints on interact) |
-| `extension/src/register_types.cpp` | Registers Player, Interactable, Terminal with GDExtension |
+| `extension/src/terminal.cpp` | Terminal showing per-timeline log text set in the room scene |
+| `extension/src/log_display.cpp` | On-screen log / feedback reader (singleton) |
+| `extension/src/register_types.cpp` | Registers all C++ classes and input actions with GDExtension |
 | `extension/SConstruct` | Build script — run `scons` from `extension/` |
 | `echoes.gdextension` | Tells Godot where to find the compiled library |
 | `scenes/rooms/room_01.tscn` | Only room so far: walls, floor, one Terminal |
@@ -96,7 +97,50 @@ Commits: `37b8e0b`, `20b3145`
 
 ---
 
-## Phase 4 — First Complete Temporal Puzzle (NEXT)
+## Phase 4 — First Complete Temporal Puzzle ✅
+Commits: `2a4a740`, `c60312d`
+
+- `AccessPanel : Interactable` — solvable only in PAST, hints in PRESENT/FUTURE, color per state.
+
+---
+
+## Phase 5 — Room Progression (IN PROGRESS)
+Branch: `feature/phase5-room-progression`
+
+Done (step 1 — door + room transition):
+- `GameState : Node` — Engine singleton holding progression flags (`set_flag`, `has_flag`,
+  `clear_flags`, signal `flag_set`). Lives in main.tscn so flags survive room unloads.
+- `RoomManager : Node2D` — Engine singleton; its single child is the current room.
+  `change_room(scene_path, spawn_name)` is deferred, frees the old room, instances the new one,
+  moves the Player to the named Marker2D.
+- `Door : Interactable` — properties `required_flag`, `target_room`, `spawn_point`,
+  `destination_name`. Sealed (red) until GameState has `required_flag`, then cyan.
+- `AccessPanel` now has `puzzle_id` (default `room01_lockdown`), sets it in GameState on solve,
+  restores `is_solved` from GameState on `_ready()`.
+- `Player::clear_interaction()` — called by RoomManager before freeing a room.
+- `scenes/rooms/door.tscn`, `scenes/rooms/room_02.tscn` (Operations Hub greybox).
+- Fixed: C++ prompt strings containing "—" must use `String::utf8()` (const char* is Latin-1).
+
+Done (step 2 — narrative log display):
+- `LogDisplay : CanvasLayer` — Engine singleton in main.tscn (`scenes/ui/log_display.tscn`).
+  `show_log(title, body)`, `close_log()`, `is_open()`, signals `log_opened` / `log_closed`.
+  Static `LogDisplay::present(title, body)` falls back to the console if no display exists.
+  Closes itself on `timeline_changed` (the text on screen belongs to the old state).
+- `Terminal` is now data-driven: `past_/present_/future_` `log_title` + `log_body` properties
+  set per instance in the room `.tscn` (indexed properties, one setter/getter pair each).
+  Room 01's terminal text moved out of C++ into `room_01.tscn`.
+- `Player`: while a log is open, `interact` closes it and movement is paused; the prompt is
+  hidden while reading. Prompt handling centralised in `_refresh_prompt()`, which also runs
+  after every interaction (fixes the panel prompt staying "Disable Lockdown" after solving).
+- `AccessPanel` and `Door` feedback now appears on screen instead of only in the console.
+- Verified 2026-11-13 with a scripted run of main.tscn (open/close, movement lock, all three
+  timeline texts, sealed door, panel solve, transition to Room 02): 20/20 checks passed.
+
+Remaining for Phase 5: Room 02 content/puzzle, central mystery clues.
+
+---
+
+## Phase 4 plan (historical)
 
 **Goal:** Implement the central PAST / PRESENT / FUTURE mechanic.
 

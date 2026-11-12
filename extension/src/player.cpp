@@ -1,4 +1,5 @@
 #include "player.h"
+#include "log_display.h"
 #include "timeline_controller.h"
 #include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/core/class_db.hpp>
@@ -16,6 +17,7 @@ void Player::_bind_methods() {
     ClassDB::bind_method(D_METHOD("_on_area_entered", "area"), &Player::_on_area_entered);
     ClassDB::bind_method(D_METHOD("_on_area_exited", "area"), &Player::_on_area_exited);
     ClassDB::bind_method(D_METHOD("_on_timeline_changed", "timeline"), &Player::_on_timeline_changed);
+    ClassDB::bind_method(D_METHOD("_on_log_visibility_changed"), &Player::_on_log_visibility_changed);
 }
 
 void Player::_ready() {
@@ -34,9 +36,22 @@ void Player::_ready() {
     if (tc) {
         tc->connect("timeline_changed", Callable(this, "_on_timeline_changed"));
     }
+
+    LogDisplay *log = LogDisplay::get_singleton();
+    if (log) {
+        log->connect("log_opened", Callable(this, "_on_log_visibility_changed"));
+        log->connect("log_closed", Callable(this, "_on_log_visibility_changed"));
+    }
 }
 
 void Player::_physics_process(double delta) {
+    // Reading a log pauses movement so the player cannot wander off mid-text.
+    LogDisplay *log = LogDisplay::get_singleton();
+    if (log && log->is_open()) {
+        set_velocity(Vector2());
+        return;
+    }
+
     Input *input = Input::get_singleton();
     Vector2 direction = input->get_vector("move_left", "move_right", "move_up", "move_down");
     set_velocity(direction * speed);
@@ -44,10 +59,20 @@ void Player::_physics_process(double delta) {
 }
 
 void Player::_process(double delta) {
-    if (current_interactable == nullptr) return;
+    if (!Input::get_singleton()->is_action_just_pressed("interact")) return;
 
-    if (Input::get_singleton()->is_action_just_pressed("interact")) {
+    // One press does one thing: while a log is open, "interact" closes it
+    // instead of re-triggering the object behind it.
+    LogDisplay *log = LogDisplay::get_singleton();
+    if (log && log->is_open()) {
+        log->close_log();
+        return;
+    }
+
+    if (current_interactable) {
         current_interactable->interact();
+        // The interaction may have changed the object's state (e.g. solved).
+        _refresh_prompt();
     }
 }
 
@@ -56,26 +81,41 @@ void Player::_on_area_entered(Area2D *area) {
     if (!interactable) return;
 
     current_interactable = interactable;
-    if (interaction_label) {
-        interaction_label->set_text("[E]  " + interactable->get_prompt_text());
-        interaction_label->show();
-    }
+    _refresh_prompt();
 }
 
 void Player::_on_area_exited(Area2D *area) {
     Interactable *interactable = Object::cast_to<Interactable>(area);
     if (interactable && interactable == current_interactable) {
         current_interactable = nullptr;
-        if (interaction_label) {
-            interaction_label->hide();
-        }
+        _refresh_prompt();
     }
 }
 
 void Player::_on_timeline_changed(int timeline) {
-    if (current_interactable && interaction_label) {
-        interaction_label->set_text("[E]  " + current_interactable->get_prompt_text());
+    _refresh_prompt();
+}
+
+void Player::_on_log_visibility_changed() {
+    _refresh_prompt();
+}
+
+void Player::_refresh_prompt() {
+    if (!interaction_label) return;
+
+    LogDisplay *log = LogDisplay::get_singleton();
+    bool log_open = log && log->is_open();
+    if (!current_interactable || log_open) {
+        interaction_label->hide();
+        return;
     }
+    interaction_label->set_text("[E]  " + current_interactable->get_prompt_text());
+    interaction_label->show();
+}
+
+void Player::clear_interaction() {
+    current_interactable = nullptr;
+    _refresh_prompt();
 }
 
 void Player::set_speed(float p_speed) {

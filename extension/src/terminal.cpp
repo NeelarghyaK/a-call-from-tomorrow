@@ -1,9 +1,13 @@
 #include "terminal.h"
+#include "log_display.h"
 #include "timeline_controller.h"
 #include <godot_cpp/core/class_db.hpp>
-#include <godot_cpp/variant/utility_functions.hpp>
 
 using namespace godot;
+
+static bool is_valid_timeline(int timeline) {
+    return timeline >= 0 && timeline < (int)TIMELINE_COUNT;
+}
 
 Terminal::Terminal() : current_timeline(TIMELINE_PRESENT) {}
 Terminal::~Terminal() {}
@@ -11,6 +15,29 @@ Terminal::~Terminal() {}
 void Terminal::_bind_methods() {
     ClassDB::bind_method(D_METHOD("_on_timeline_changed", "timeline"),
         &Terminal::_on_timeline_changed);
+
+    ClassDB::bind_method(D_METHOD("set_log_title", "timeline", "text"), &Terminal::set_log_title);
+    ClassDB::bind_method(D_METHOD("get_log_title", "timeline"), &Terminal::get_log_title);
+    ClassDB::bind_method(D_METHOD("set_log_body", "timeline", "text"), &Terminal::set_log_body);
+    ClassDB::bind_method(D_METHOD("get_log_body", "timeline"), &Terminal::get_log_body);
+
+    ADD_GROUP("Past", "past_");
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "past_log_title"),
+        "set_log_title", "get_log_title", TIMELINE_PAST);
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "past_log_body", PROPERTY_HINT_MULTILINE_TEXT),
+        "set_log_body", "get_log_body", TIMELINE_PAST);
+
+    ADD_GROUP("Present", "present_");
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_log_title"),
+        "set_log_title", "get_log_title", TIMELINE_PRESENT);
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_log_body", PROPERTY_HINT_MULTILINE_TEXT),
+        "set_log_body", "get_log_body", TIMELINE_PRESENT);
+
+    ADD_GROUP("Future", "future_");
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_log_title"),
+        "set_log_title", "get_log_title", TIMELINE_FUTURE);
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_log_body", PROPERTY_HINT_MULTILINE_TEXT),
+        "set_log_body", "get_log_body", TIMELINE_FUTURE);
 }
 
 void Terminal::_ready() {
@@ -24,21 +51,15 @@ void Terminal::_ready() {
 }
 
 void Terminal::interact() {
-    switch (current_timeline) {
-        case TIMELINE_PAST:
-            UtilityFunctions::print("[Terminal / PAST] Meridian Research Log — Day 1. "
-                "All systems nominal. Temporal calibration begins tomorrow.");
-            break;
-        case TIMELINE_PRESENT:
-            UtilityFunctions::print("[Terminal / PRESENT] SYSTEM FAULT -- Lockdown engaged. "
-                "Emergency access panel is offline. May be functional in an earlier temporal state.");
-            break;
-        case TIMELINE_FUTURE:
-            UtilityFunctions::print("[Terminal / FUTURE] ... static ... ... only echoes remain ...");
-            break;
-        default:
-            break;
+    String title = log_titles[current_timeline];
+    String body = log_bodies[current_timeline];
+    if (title.is_empty()) {
+        title = "TERMINAL";
     }
+    if (body.is_empty()) {
+        body = "No readable data in this temporal state.";
+    }
+    LogDisplay::present(title, body);
 }
 
 String Terminal::get_prompt_text() const {
@@ -52,4 +73,20 @@ String Terminal::get_prompt_text() const {
 
 void Terminal::_on_timeline_changed(int timeline) {
     current_timeline = (Timeline)timeline;
+}
+
+void Terminal::set_log_title(int timeline, const String &text) {
+    if (is_valid_timeline(timeline)) log_titles[timeline] = text;
+}
+
+String Terminal::get_log_title(int timeline) const {
+    return is_valid_timeline(timeline) ? log_titles[timeline] : String();
+}
+
+void Terminal::set_log_body(int timeline, const String &text) {
+    if (is_valid_timeline(timeline)) log_bodies[timeline] = text;
+}
+
+String Terminal::get_log_body(int timeline) const {
+    return is_valid_timeline(timeline) ? log_bodies[timeline] : String();
 }

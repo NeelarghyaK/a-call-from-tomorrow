@@ -2,6 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://cb8ys6ehfepds" path="res://scenes/rooms/room_01.tscn" id="1_room01"]
 [ext_resource type="PackedScene" uid="uid://dp4xq7r2m1n8c" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/ui/log_display.tscn" id="3_logdisplay"]
 
 [node name="Main" type="Node2D" unique_id=575080660]
 
@@ -15,6 +16,13 @@ offset_bottom = 10.0
 theme_override_font_sizes/font_size = 24
 text = "PRESENT"
 
-[node name="Room01" parent="." unique_id=931988267 instance=ExtResource("1_room01")]
+[node name="GameState" type="GameState" parent="."]
+
+[node name="LogDisplay" parent="." instance=ExtResource("3_logdisplay")]
+
+[node name="RoomManager" type="RoomManager" parent="."]
+player_path = NodePath("../Player")
+
+[node name="Room01" parent="RoomManager" unique_id=931988267 instance=ExtResource("1_room01")]
 
 [node name="Player" parent="." unique_id=1043576419 instance=ExtResource("2_player")]

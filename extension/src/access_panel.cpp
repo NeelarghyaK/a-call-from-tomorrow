@@ -1,5 +1,7 @@
 #include "access_panel.h"
 #include "timeline_controller.h"
+#include "game_state.h"
+#include "log_display.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/variant/utility_functions.hpp>
 
@@ -11,11 +13,20 @@ AccessPanel::~AccessPanel() {}
 void AccessPanel::_bind_methods() {
     ClassDB::bind_method(D_METHOD("_on_timeline_changed", "timeline"), &AccessPanel::_on_timeline_changed);
     ClassDB::bind_method(D_METHOD("get_is_solved"), &AccessPanel::get_is_solved);
+    ClassDB::bind_method(D_METHOD("set_puzzle_id", "id"), &AccessPanel::set_puzzle_id);
+    ClassDB::bind_method(D_METHOD("get_puzzle_id"), &AccessPanel::get_puzzle_id);
+    ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "puzzle_id"), "set_puzzle_id", "get_puzzle_id");
     ADD_SIGNAL(MethodInfo("puzzle_solved"));
 }
 
 void AccessPanel::_ready() {
     panel_visual = get_node<Polygon2D>("PanelVisual");
+
+    // The room is re-instantiated on every visit, so restore from global state.
+    GameState *gs = GameState::get_singleton();
+    if (gs && gs->has_flag(puzzle_id)) {
+        is_solved = true;
+    }
 
     TimelineController *tc = TimelineController::get_singleton();
     if (tc) {
@@ -28,24 +39,29 @@ void AccessPanel::_ready() {
 
 void AccessPanel::interact() {
     if (is_solved) {
-        UtilityFunctions::print("[AccessPanel] Lockdown already disabled.");
+        LogDisplay::present("ACCESS PANEL", "Lockdown already disabled.");
         return;
     }
 
     switch (current_timeline) {
         case TIMELINE_PAST:
-            UtilityFunctions::print("[AccessPanel / PAST] Emergency lockdown disabled. "
-                "Route to the Research Lab is now accessible.");
+            UtilityFunctions::print("[AccessPanel] Puzzle solved: ", puzzle_id);
+            LogDisplay::present("ACCESS PANEL",
+                "Emergency lockdown disabled.\nDoor to the Operations Hub unsealed.");
             is_solved = true;
+            if (GameState *gs = GameState::get_singleton()) {
+                gs->set_flag(puzzle_id);
+            }
             _update_visual();
             emit_signal("puzzle_solved");
             break;
         case TIMELINE_PRESENT:
-            UtilityFunctions::print("[AccessPanel / PRESENT] System offline. "
-                "Panel was functional before the incident. Try an earlier temporal state.");
+            LogDisplay::present("ACCESS PANEL",
+                "System offline.\nThis panel was functional before the incident. "
+                "Try an earlier temporal state.");
             break;
         case TIMELINE_FUTURE:
-            UtilityFunctions::print("[AccessPanel / FUTURE] Panel destroyed beyond recovery.");
+            LogDisplay::present("ACCESS PANEL", "Panel destroyed beyond recovery.");
             break;
         default:
             break;
@@ -53,12 +69,13 @@ void AccessPanel::interact() {
 }
 
 String AccessPanel::get_prompt_text() const {
-    if (is_solved) return "Panel — Lockdown Disabled";
+    // String::utf8: the const char* constructor decodes as Latin-1 and mangles "—".
+    if (is_solved) return String::utf8("Panel — Lockdown Disabled");
 
     switch (current_timeline) {
         case TIMELINE_PAST:    return "Disable Lockdown";
-        case TIMELINE_PRESENT: return "Panel — Offline";
-        case TIMELINE_FUTURE:  return "Panel — Destroyed";
+        case TIMELINE_PRESENT: return String::utf8("Panel — Offline");
+        case TIMELINE_FUTURE:  return String::utf8("Panel — Destroyed");
         default:               return "Panel";
     }
 }
@@ -71,6 +88,9 @@ void AccessPanel::_on_timeline_changed(int timeline) {
 bool AccessPanel::get_is_solved() const {
     return is_solved;
 }
+
+void AccessPanel::set_puzzle_id(const StringName &p_id) { puzzle_id = p_id; }
+StringName AccessPanel::get_puzzle_id() const { return puzzle_id; }
 
 void AccessPanel::_update_visual() {
     if (!panel_visual) return;

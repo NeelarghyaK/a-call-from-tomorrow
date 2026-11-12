@@ -1,0 +1,30 @@
+#pragma once
+#include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/variant/dictionary.hpp>
+#include <godot_cpp/variant/string_name.hpp>
+
+namespace godot {
+
+// Global puzzle/progression flags. Lives in main.tscn (outside any room) so
+// progress survives room unloads. Rooms query it on _ready() to restore state.
+class GameState : public Node {
+    GDCLASS(GameState, Node)
+
+private:
+    Dictionary flags;
+
+protected:
+    static void _bind_methods();
+
+public:
+    void _enter_tree() override;
+    void _exit_tree() override;
+
+    void set_flag(const StringName &flag);
+    bool has_flag(const StringName &flag) const;
+    void clear_flags();
+
+    static GameState *get_singleton();
+};
+
+} // namespace godot

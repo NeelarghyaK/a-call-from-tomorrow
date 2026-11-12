@@ -1,0 +1,46 @@
+#include "game_state.h"
+#include <godot_cpp/classes/engine.hpp>
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+void GameState::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("set_flag", "flag"), &GameState::set_flag);
+    ClassDB::bind_method(D_METHOD("has_flag", "flag"), &GameState::has_flag);
+    ClassDB::bind_method(D_METHOD("clear_flags"), &GameState::clear_flags);
+
+    ADD_SIGNAL(MethodInfo("flag_set", PropertyInfo(Variant::STRING_NAME, "flag")));
+}
+
+void GameState::_enter_tree() {
+    Engine::get_singleton()->register_singleton("GameState", this);
+}
+
+void GameState::_exit_tree() {
+    if (Engine::get_singleton()->has_singleton("GameState")) {
+        Engine::get_singleton()->unregister_singleton("GameState");
+    }
+}
+
+void GameState::set_flag(const StringName &flag) {
+    if (flags.has(flag)) return;
+    flags[flag] = true;
+    UtilityFunctions::print("[GameState] Flag set: ", flag);
+    emit_signal("flag_set", flag);
+}
+
+bool GameState::has_flag(const StringName &flag) const {
+    return flags.has(flag);
+}
+
+void GameState::clear_flags() {
+    flags.clear();
+    UtilityFunctions::print("[GameState] All flags cleared.");
+}
+
+GameState *GameState::get_singleton() {
+    Engine *engine = Engine::get_singleton();
+    if (!engine->has_singleton("GameState")) return nullptr;
+    return Object::cast_to<GameState>(engine->get_singleton("GameState"));
+}

@@ -14,6 +14,10 @@ private:
     Interactable *current_interactable = nullptr;
     Label *interaction_label = nullptr;
 
+    // Shows the prompt for the current interactable, or hides it when there
+    // is none or a log is covering the screen.
+    void _refresh_prompt();
+
 protected:
     static void _bind_methods();
 
@@ -28,9 +32,14 @@ public:
     void set_speed(float p_speed);
     float get_speed() const;
 
+    // Drops the current interactable without waiting for area_exited, which
+    // may arrive after the interactable's room has already been freed.
+    void clear_interaction();
+
     void _on_area_entered(Area2D *area);
     void _on_area_exited(Area2D *area);
     void _on_timeline_changed(int timeline);
+    void _on_log_visibility_changed();
 };
 
 } // namespace godot

@@ -1,0 +1,86 @@
+#include "door.h"
+#include "game_state.h"
+#include "log_display.h"
+#include "room_manager.h"
+#include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/variant/utility_functions.hpp>
+
+using namespace godot;
+
+void Door::_bind_methods() {
+    ClassDB::bind_method(D_METHOD("_on_flag_set", "flag"), &Door::_on_flag_set);
+
+    ClassDB::bind_method(D_METHOD("set_required_flag", "flag"), &Door::set_required_flag);
+    ClassDB::bind_method(D_METHOD("get_required_flag"), &Door::get_required_flag);
+    ClassDB::bind_method(D_METHOD("set_target_room", "path"), &Door::set_target_room);
+    ClassDB::bind_method(D_METHOD("get_target_room"), &Door::get_target_room);
+    ClassDB::bind_method(D_METHOD("set_spawn_point", "name"), &Door::set_spawn_point);
+    ClassDB::bind_method(D_METHOD("get_spawn_point"), &Door::get_spawn_point);
+    ClassDB::bind_method(D_METHOD("set_destination_name", "name"), &Door::set_destination_name);
+    ClassDB::bind_method(D_METHOD("get_destination_name"), &Door::get_destination_name);
+
+    ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "required_flag"), "set_required_flag", "get_required_flag");
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "target_room", PROPERTY_HINT_FILE, "*.tscn"),
+        "set_target_room", "get_target_room");
+    ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "spawn_point"), "set_spawn_point", "get_spawn_point");
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "destination_name"), "set_destination_name", "get_destination_name");
+}
+
+void Door::_ready() {
+    door_visual = Object::cast_to<Polygon2D>(get_node_or_null("DoorVisual"));
+
+    GameState *gs = GameState::get_singleton();
+    if (gs) {
+        gs->connect("flag_set", Callable(this, "_on_flag_set"));
+    }
+    _update_visual();
+}
+
+bool Door::_is_locked() const {
+    if (required_flag.is_empty()) return false;
+    GameState *gs = GameState::get_singleton();
+    return !(gs && gs->has_flag(required_flag));
+}
+
+void Door::interact() {
+    if (_is_locked()) {
+        LogDisplay::present("DOOR", "Sealed. Emergency lockdown is still active.");
+        return;
+    }
+
+    RoomManager *rm = RoomManager::get_singleton();
+    if (!rm) {
+        UtilityFunctions::push_error("[Door] No RoomManager in scene; cannot travel to ", target_room);
+        return;
+    }
+    rm->change_room(target_room, spawn_point);
+}
+
+String Door::get_prompt_text() const {
+    if (_is_locked()) return String::utf8("Door — Sealed");
+    return "Enter " + destination_name;
+}
+
+void Door::_on_flag_set(const StringName &flag) {
+    if (flag == required_flag) {
+        _update_visual();
+    }
+}
+
+void Door::_update_visual() {
+    if (!door_visual) return;
+    if (_is_locked()) {
+        door_visual->set_color(Color(0.6f, 0.15f, 0.15f, 1.0f));  // red — sealed
+    } else {
+        door_visual->set_color(Color(0.0f, 0.8f, 0.8f, 1.0f));    // cyan — open
+    }
+}
+
+void Door::set_required_flag(const StringName &p_flag) { required_flag = p_flag; }
+StringName Door::get_required_flag() const { return required_flag; }
+void Door::set_target_room(const String &p_path) { target_room = p_path; }
+String Door::get_target_room() const { return target_room; }
+void Door::set_spawn_point(const StringName &p_name) { spawn_point = p_name; }
+StringName Door::get_spawn_point() const { return spawn_point; }
+void Door::set_destination_name(const String &p_name) { destination_name = p_name; }
+String Door::get_destination_name() const { return destination_name; }

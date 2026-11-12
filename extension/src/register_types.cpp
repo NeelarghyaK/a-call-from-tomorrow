@@ -5,6 +5,10 @@
 #include "timeline_controller.h"
 #include "temporal_object.h"
 #include "access_panel.h"
+#include "game_state.h"
+#include "room_manager.h"
+#include "door.h"
+#include "log_display.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -41,6 +45,10 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<TimelineController>();
     ClassDB::register_abstract_class<TemporalObject>();
     ClassDB::register_class<AccessPanel>();
+    ClassDB::register_class<GameState>();
+    ClassDB::register_class<RoomManager>();
+    ClassDB::register_class<Door>();
+    ClassDB::register_class<LogDisplay>();
 
     // Physical keycodes: A=65 D=68 W=87 S=83 E=69 T=84
     // Arrow keys: Left=16777231 Right=16777233 Up=16777232 Down=16777234

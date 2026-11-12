@@ -4,11 +4,16 @@
 
 namespace godot {
 
+// A readable terminal. Its text is content, not logic: each instance sets a
+// title and body per timeline state in the Inspector (stored in the room's
+// .tscn), and the terminal shows whichever matches the active timeline.
 class Terminal : public Interactable {
     GDCLASS(Terminal, Interactable)
 
 private:
     Timeline current_timeline = TIMELINE_PRESENT;
+    String log_titles[TIMELINE_COUNT];
+    String log_bodies[TIMELINE_COUNT];
 
 protected:
     static void _bind_methods();
@@ -22,6 +27,12 @@ public:
     String get_prompt_text() const override;
 
     void _on_timeline_changed(int timeline);
+
+    // Indexed by Timeline; one setter/getter pair backs three properties each.
+    void set_log_title(int timeline, const String &text);
+    String get_log_title(int timeline) const;
+    void set_log_body(int timeline, const String &text);
+    String get_log_body(int timeline) const;
 };
 
 } // namespace godot

@@ -13,6 +13,7 @@ class AccessPanel : public Interactable {
 private:
     Timeline current_timeline = TIMELINE_PRESENT;
     bool is_solved = false;
+    StringName puzzle_id = "room01_lockdown";
     Polygon2D *panel_visual = nullptr;
 
     void _update_visual();
@@ -30,6 +31,8 @@ public:
 
     void _on_timeline_changed(int timeline);
     bool get_is_solved() const;
+    void set_puzzle_id(const StringName &p_id);
+    StringName get_puzzle_id() const;
 };
 
 } // namespace godot
