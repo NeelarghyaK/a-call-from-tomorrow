@@ -71,6 +71,9 @@ destination_name = "Operations Hub"
 [node name="SpawnFromHub" type="Marker2D" parent="."]
 position = Vector2(-300, 0)
 
+[node name="SpawnFromLab" type="Marker2D" parent="."]
+position = Vector2(300, 0)
+
 [node name="MaintenanceLog" parent="." instance=ExtResource("2_terminal")]
 position = Vector2(-150, -160)
 past_prompt = "Read Maintenance Log"
@@ -218,5 +221,7 @@ horizontal_alignment = 1
 [node name="DoorToLab" parent="." instance=ExtResource("1_door")]
 position = Vector2(380, 0)
 required_flag = &"room03_power"
-destination_name = "Temporal Research Laboratory"
+target_room = "res://scenes/rooms/room_04.tscn"
+spawn_point = &"SpawnFromMaintenance"
+destination_name = "Research Laboratory"
 locked_message = "The laboratory lock is dead. It needs power."

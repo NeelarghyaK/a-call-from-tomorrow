@@ -25,6 +25,16 @@ theme_override_colors/font_color = Color(0.7, 0.76, 0.8, 1)
 theme_override_font_sizes/font_size = 14
 text = "[Shift] or [Space]  Shift"
 
+[node name="CarryLabel" type="CarryLabel" parent="TimelineController"]
+visible = false
+offset_left = 10.0
+offset_top = 70.0
+offset_right = 10.0
+offset_bottom = 70.0
+theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
+theme_override_font_sizes/font_size = 18
+text = "Carrying: ?"
+
 [node name="ShiftTint" type="ShiftTint" parent="."]
 
 [node name="GameState" type="GameState" parent="."]

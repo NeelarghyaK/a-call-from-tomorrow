@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_activator"]
+radius = 40.0
+
+[node name="Activator" type="Activator"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_activator")
+
+[node name="MachineVisual" type="Polygon2D" parent="."]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-22, -8, -10, -20, 10, -20, 22, -8, 22, 14, -22, 14)
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -70.0
+offset_top = 18.0
+offset_right = 70.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 12
+text = "MACHINE"
+horizontal_alignment = 1

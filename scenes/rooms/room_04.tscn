@@ -1,0 +1,178 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://bterm1nalsc3n" path="res://scenes/rooms/terminal.tscn" id="2_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pickup.tscn" id="3_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/item_socket.tscn" id="4_socket"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/activator.tscn" id="5_activator"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(24, 500)
+
+[node name="Room" type="Node2D"]
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.2, 0.22, 0.3, 1)
+polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="NorthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NorthWall"]
+position = Vector2(0, -250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="NorthWall"]
+position = Vector2(0, -250)
+color = Color(0.5, 0.54, 0.68, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="SouthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SouthWall"]
+position = Vector2(0, 250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="SouthWall"]
+position = Vector2(0, 250)
+color = Color(0.5, 0.54, 0.68, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="EastWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastWall"]
+position = Vector2(400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="EastWall"]
+position = Vector2(400, 0)
+color = Color(0.5, 0.54, 0.68, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="WestWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestWall"]
+position = Vector2(-400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="WestWall"]
+position = Vector2(-400, 0)
+color = Color(0.5, 0.54, 0.68, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="DoorToMaintenance" parent="." instance=ExtResource("1_door")]
+position = Vector2(-380, 0)
+target_room = "res://scenes/rooms/room_03.tscn"
+spawn_point = &"SpawnFromLab"
+destination_name = "Power and Maintenance"
+
+[node name="SpawnFromMaintenance" type="Marker2D" parent="."]
+position = Vector2(-300, 0)
+
+[node name="LabNote" parent="." instance=ExtResource("2_terminal")]
+position = Vector2(-150, -160)
+past_prompt = "Read Handover Note"
+past_log_title = "SHIFT HANDOVER — SECOND TO THIRD"
+past_log_body = "The array is calibrated and listening. The spare lens is in its case. Leave it there.
+My card is on the desk if you need the cell locker. Put it back when you are done.  — Ito, second shift"
+present_prompt = "Read Handover Note"
+present_log_title = "SHIFT HANDOVER — NEVER COLLECTED"
+present_log_body = "Third shift pulled the array apart before they went. Its lens is gone, the spare is broken in its case, and every cell is flat.
+They did not want it to listen again."
+future_prompt = "Read Handover Note"
+future_log_title = "SHIFT HANDOVER"
+future_log_body = "Someone has restored power to this deck. The locker's reader is live again, and one cell inside has taken a full charge.
+The reader still wants a crew card."
+
+[node name="Desk" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(-200, 150)
+item_id = "keycard"
+display_name = "Keycard"
+spot_name = "Desk"
+taken_message = "The desk is bare where the keycard was."
+past_available = true
+present_absent_message = "A crew keycard, its strip corroded blank. No reader would take it now."
+future_absent_message = "The desk has collapsed. Nothing on it survived."
+
+[node name="LensCase" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(0, 150)
+item_id = "lens"
+display_name = "Lens"
+spot_name = "Lens Case"
+taken_message = "The case is empty. The lens is in the array now."
+past_available = true
+present_absent_message = "The spare lens lies in its case in pieces."
+future_absent_message = "An empty case, and dust."
+
+[node name="CardReader" parent="." instance=ExtResource("4_socket")]
+position = Vector2(130, -170)
+accepts_item = "keycard"
+slot_name = "Card Reader"
+fill_flag = &"room04_locker_open"
+empty_message = "The reader is live. It wants a crew keycard."
+fill_message = "The reader takes the card and keeps it.
+Beside it, the cell locker unlatches."
+filled_message = "The reader shows a steady green. The locker is unlatched."
+past_inactive_message = "The locker already stands open. The reader has nothing to do."
+present_inactive_message = "Dead. No power reaches the reader."
+future_active = true
+
+[node name="CellLocker" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(270, -170)
+item_id = "cell"
+display_name = "Power Cell"
+spot_name = "Cell Locker"
+required_flag = &"room04_locker_open"
+locked_message = "Locked. Through the slats: one cell, its charge light steady."
+taken_message = "The locker is empty. The cell is in the array now."
+past_absent_message = "Open and empty. Every cell is out in the array."
+present_absent_message = "Locked, and the reader beside it is dead. Inside, a row of flat cells."
+future_available = true
+
+[node name="LensMount" parent="." instance=ExtResource("4_socket")]
+position = Vector2(150, 150)
+accepts_item = "lens"
+slot_name = "Lens Mount"
+fill_flag = &"room04_lens"
+empty_message = "Empty. The mount wants a focusing lens."
+fill_message = "The lens seats with a click."
+filled_message = "A lens is seated here, clean and whole."
+past_inactive_message = "Occupied. The array is running, and second shift is watching it."
+present_active = true
+future_inactive_message = "The mount is bent out of true. Nothing will seat here."
+
+[node name="CellBay" parent="." instance=ExtResource("4_socket")]
+position = Vector2(290, 150)
+accepts_item = "cell"
+slot_name = "Cell Bay"
+fill_flag = &"room04_cell"
+empty_message = "Empty. The bay wants a charged cell."
+fill_message = "The cell locks in. Its light holds steady."
+filled_message = "A charged cell sits in the bay."
+past_inactive_message = "Occupied. Every bay holds a cell."
+present_active = true
+future_inactive_message = "The bay contacts have burned away."
+
+[node name="Array" parent="." instance=ExtResource("5_activator")]
+position = Vector2(220, 20)
+display_name = "Array"
+puzzle_id = &"room04_array"
+required_flags = PackedStringArray("room04_lens", "room04_cell")
+missing_messages = PackedStringArray("No focusing lens in the mount.", "No charged cell in the bay.")
+success_title = "ARRAY — REPLAY"
+success_body = "Last capture: the distress call.
+The signal is present in the Past, the Present and the Future at once. Only someone who has stood in all three could have sent it.
+No one on this crew ever left their own time.
+Core Chamber lock released."
+done_body = "Replay complete. The Core Chamber is open."
+past_inactive_message = "Running. Second shift is listening forward, and the console is locked to them."
+present_active = true
+future_inactive_message = "Dark. Whatever it was built to hear, it has finished hearing."
+
+[node name="DoorToCore" parent="." instance=ExtResource("1_door")]
+position = Vector2(380, 0)
+required_flag = &"room04_array"
+destination_name = "Core Chamber"
+locked_message = "Sealed. The lock answers only to the array."

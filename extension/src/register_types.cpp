@@ -15,6 +15,10 @@
 #include "power_junction.h"
 #include "generator.h"
 #include "shift_tint.h"
+#include "pickup.h"
+#include "item_socket.h"
+#include "activator.h"
+#include "carry_label.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -61,6 +65,10 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<PowerJunction>();
     ClassDB::register_class<Generator>();
     ClassDB::register_class<ShiftTint>();
+    ClassDB::register_class<Pickup>();
+    ClassDB::register_class<ItemSocket>();
+    ClassDB::register_class<Activator>();
+    ClassDB::register_class<CarryLabel>();
 
     // "shift" has two keys on purpose: on Windows, five quick presses of the
     // Shift key open the Sticky Keys dialog, so it must never be the only way.

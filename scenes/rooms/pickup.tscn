@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pickup"]
+radius = 36.0
+
+[node name="Pickup" type="Pickup"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pickup")
+
+[node name="SpotVisual" type="Polygon2D" parent="."]
+color = Color(0.32, 0.34, 0.38, 1)
+polygon = PackedVector2Array(-20, -12, 20, -12, 20, 12, -20, 12)
+
+[node name="ItemVisual" type="Polygon2D" parent="."]
+color = Color(1, 0.86, 0.3, 1)
+polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -70.0
+offset_top = 16.0
+offset_right = 70.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 12
+text = "SPOT"
+horizontal_alignment = 1
