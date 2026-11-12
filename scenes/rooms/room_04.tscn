@@ -13,6 +13,7 @@ size = Vector2(800, 24)
 size = Vector2(24, 500)
 
 [node name="Room" type="Node2D"]
+metadata/display_name = "Research Laboratory"
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.2, 0.22, 0.3, 1)
@@ -71,20 +72,23 @@ destination_name = "Power and Maintenance"
 [node name="SpawnFromMaintenance" type="Marker2D" parent="."]
 position = Vector2(-300, 0)
 
+[node name="SpawnFromCore" type="Marker2D" parent="."]
+position = Vector2(300, 0)
+
 [node name="LabNote" parent="." instance=ExtResource("2_terminal")]
 position = Vector2(-150, -160)
 past_prompt = "Read Handover Note"
-past_log_title = "SHIFT HANDOVER — SECOND TO THIRD"
-past_log_body = "The array is calibrated and listening. The spare lens is in its case. Leave it there.
-My card is on the desk if you need the cell locker. Put it back when you are done.  — Ito, second shift"
+past_log_title = "SHIFT HANDOVER — EVENING TO NIGHT"
+past_log_body = "The receiver is tuned and listening. The spare crystal is in its case. Leave it there.
+My keycard is on the desk if you need the battery locker. Put it back when you are done.  — Ito, evening shift"
 present_prompt = "Read Handover Note"
 present_log_title = "SHIFT HANDOVER — NEVER COLLECTED"
-present_log_body = "Third shift pulled the array apart before they went. Its lens is gone, the spare is broken in its case, and every cell is flat.
+present_log_body = "The night shift pulled the receiver apart before they went. Its crystal is gone, the spare is broken in its case, and every battery is flat.
 They did not want it to listen again."
 future_prompt = "Read Handover Note"
 future_log_title = "SHIFT HANDOVER"
-future_log_body = "Someone has restored power to this deck. The locker's reader is live again, and one cell inside has taken a full charge.
-The reader still wants a crew card."
+future_log_body = "Someone has brought the power back. The battery locker's card reader works again, and one battery inside is fully charged.
+The reader still wants a crew keycard."
 
 [node name="Desk" parent="." instance=ExtResource("3_pickup")]
 position = Vector2(-200, 150)
@@ -93,17 +97,17 @@ display_name = "Keycard"
 spot_name = "Desk"
 taken_message = "The desk is bare where the keycard was."
 past_available = true
-present_absent_message = "A crew keycard, its strip corroded blank. No reader would take it now."
+present_absent_message = "A crew keycard, rusted and blank. No reader would accept it now."
 future_absent_message = "The desk has collapsed. Nothing on it survived."
 
 [node name="LensCase" parent="." instance=ExtResource("3_pickup")]
 position = Vector2(0, 150)
 item_id = "lens"
-display_name = "Lens"
-spot_name = "Lens Case"
-taken_message = "The case is empty. The lens is in the array now."
+display_name = "Crystal"
+spot_name = "Crystal Case"
+taken_message = "The case is empty. The crystal is in the receiver now."
 past_available = true
-present_absent_message = "The spare lens lies in its case in pieces."
+present_absent_message = "The spare crystal lies in its case in pieces."
 future_absent_message = "An empty case, and dust."
 
 [node name="CardReader" parent="." instance=ExtResource("4_socket")]
@@ -111,10 +115,10 @@ position = Vector2(130, -170)
 accepts_item = "keycard"
 slot_name = "Card Reader"
 fill_flag = &"room04_locker_open"
-empty_message = "The reader is live. It wants a crew keycard."
+empty_message = "The reader is on. It wants a crew keycard."
 fill_message = "The reader takes the card and keeps it.
-Beside it, the cell locker unlatches."
-filled_message = "The reader shows a steady green. The locker is unlatched."
+Beside it, the battery locker unlocks."
+filled_message = "The reader shows a steady green. The locker is unlocked."
 past_inactive_message = "The locker already stands open. The reader has nothing to do."
 present_inactive_message = "Dead. No power reaches the reader."
 future_active = true
@@ -122,57 +126,59 @@ future_active = true
 [node name="CellLocker" parent="." instance=ExtResource("3_pickup")]
 position = Vector2(270, -170)
 item_id = "cell"
-display_name = "Power Cell"
-spot_name = "Cell Locker"
+display_name = "Battery"
+spot_name = "Battery Locker"
 required_flag = &"room04_locker_open"
-locked_message = "Locked. Through the slats: one cell, its charge light steady."
-taken_message = "The locker is empty. The cell is in the array now."
-past_absent_message = "Open and empty. Every cell is out in the array."
-present_absent_message = "Locked, and the reader beside it is dead. Inside, a row of flat cells."
+locked_message = "Locked. Through the slats: one battery, its light showing full."
+taken_message = "The locker is empty. The battery is in the receiver now."
+past_absent_message = "Open and empty. Every battery is in use in the receiver."
+present_absent_message = "Locked, and the reader beside it has no power. Inside, a row of flat batteries."
 future_available = true
 
 [node name="LensMount" parent="." instance=ExtResource("4_socket")]
 position = Vector2(150, 150)
 accepts_item = "lens"
-slot_name = "Lens Mount"
+slot_name = "Crystal Slot"
 fill_flag = &"room04_lens"
-empty_message = "Empty. The mount wants a focusing lens."
-fill_message = "The lens seats with a click."
-filled_message = "A lens is seated here, clean and whole."
-past_inactive_message = "Occupied. The array is running, and second shift is watching it."
+empty_message = "Empty. The receiver needs its crystal here."
+fill_message = "The crystal clicks into place."
+filled_message = "A crystal sits here, clean and whole."
+past_inactive_message = "In use. The receiver is running, and the evening shift is watching it."
 present_active = true
-future_inactive_message = "The mount is bent out of true. Nothing will seat here."
+future_inactive_message = "The slot is bent out of shape. Nothing will fit here."
 
 [node name="CellBay" parent="." instance=ExtResource("4_socket")]
 position = Vector2(290, 150)
 accepts_item = "cell"
-slot_name = "Cell Bay"
+slot_name = "Battery Slot"
 fill_flag = &"room04_cell"
-empty_message = "Empty. The bay wants a charged cell."
-fill_message = "The cell locks in. Its light holds steady."
-filled_message = "A charged cell sits in the bay."
-past_inactive_message = "Occupied. Every bay holds a cell."
+empty_message = "Empty. The receiver needs a charged battery here."
+fill_message = "The battery locks in. Its light stays on."
+filled_message = "A charged battery sits in the slot."
+past_inactive_message = "In use. Every slot holds a battery."
 present_active = true
-future_inactive_message = "The bay contacts have burned away."
+future_inactive_message = "The metal contacts have burned away."
 
 [node name="Array" parent="." instance=ExtResource("5_activator")]
 position = Vector2(220, 20)
-display_name = "Array"
+display_name = "Receiver"
 puzzle_id = &"room04_array"
 required_flags = PackedStringArray("room04_lens", "room04_cell")
-missing_messages = PackedStringArray("No focusing lens in the mount.", "No charged cell in the bay.")
-success_title = "ARRAY — REPLAY"
-success_body = "Last capture: the distress call.
-The signal is present in the Past, the Present and the Future at once. Only someone who has stood in all three could have sent it.
+missing_messages = PackedStringArray("No crystal in the crystal slot.", "No charged battery in the battery slot.")
+success_title = "RECEIVER — REPLAY"
+success_body = "Last thing received: the distress call.
+The call exists in the Past, the Present and the Future at once. Only someone who has stood in all three could have sent it.
 No one on this crew ever left their own time.
-Core Chamber lock released."
+The Core Chamber door unlocks."
 done_body = "Replay complete. The Core Chamber is open."
-past_inactive_message = "Running. Second shift is listening forward, and the console is locked to them."
+past_inactive_message = "Running. The evening shift is using it to listen to the future, and only they can work it."
 present_active = true
 future_inactive_message = "Dark. Whatever it was built to hear, it has finished hearing."
 
 [node name="DoorToCore" parent="." instance=ExtResource("1_door")]
 position = Vector2(380, 0)
 required_flag = &"room04_array"
+target_room = "res://scenes/rooms/room_05.tscn"
+spawn_point = &"SpawnFromLab"
 destination_name = "Core Chamber"
-locked_message = "Sealed. The lock answers only to the array."
+locked_message = "Locked. It will only open once the receiver is working."

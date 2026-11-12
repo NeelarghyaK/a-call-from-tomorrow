@@ -36,6 +36,13 @@ void ItemSocket::_bind_methods() {
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "accepts_item"), "set_accepts_item", "get_accepts_item");
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "slot_name"), "set_slot_name", "get_slot_name");
     ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "fill_flag"), "set_fill_flag", "get_fill_flag");
+    ClassDB::bind_method(D_METHOD("set_required_flag", "flag"), &ItemSocket::set_required_flag);
+    ClassDB::bind_method(D_METHOD("get_required_flag"), &ItemSocket::get_required_flag);
+    ClassDB::bind_method(D_METHOD("set_unpowered_message", "message"), &ItemSocket::set_unpowered_message);
+    ClassDB::bind_method(D_METHOD("get_unpowered_message"), &ItemSocket::get_unpowered_message);
+    ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "required_flag"), "set_required_flag", "get_required_flag");
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "unpowered_message", PROPERTY_HINT_MULTILINE_TEXT),
+        "set_unpowered_message", "get_unpowered_message");
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "empty_message", PROPERTY_HINT_MULTILINE_TEXT),
         "set_empty_message", "get_empty_message");
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "fill_message", PROPERTY_HINT_MULTILINE_TEXT),
@@ -84,6 +91,12 @@ bool ItemSocket::_is_filled() const {
     return gs && !fill_flag.is_empty() && gs->has_flag(fill_flag);
 }
 
+bool ItemSocket::_is_powered() const {
+    if (required_flag.is_empty()) return true;
+    GameState *gs = GameState::get_singleton();
+    return gs && gs->has_flag(required_flag);
+}
+
 void ItemSocket::interact() {
     const String title = slot_name.to_upper();
 
@@ -93,6 +106,10 @@ void ItemSocket::interact() {
     }
     if (_is_filled()) {
         LogDisplay::present(title, filled_message);
+        return;
+    }
+    if (!_is_powered()) {
+        LogDisplay::present(title, unpowered_message);
         return;
     }
     if (!carry::is_holding()) {
@@ -115,7 +132,7 @@ void ItemSocket::interact() {
 }
 
 String ItemSocket::get_prompt_text() const {
-    if (active_in[current_timeline] && !_is_filled() && carry::held_item() == accepts_item) {
+    if (active_in[current_timeline] && !_is_filled() && _is_powered() && carry::held_item() == accepts_item) {
         return String("Insert ") + carry::held_name();
     }
     return String("Examine ") + slot_name;
@@ -142,6 +159,10 @@ void ItemSocket::set_slot_name(const String &p_name) { slot_name = p_name; }
 String ItemSocket::get_slot_name() const { return slot_name; }
 void ItemSocket::set_fill_flag(const StringName &p_flag) { fill_flag = p_flag; }
 StringName ItemSocket::get_fill_flag() const { return fill_flag; }
+void ItemSocket::set_required_flag(const StringName &p_flag) { required_flag = p_flag; }
+StringName ItemSocket::get_required_flag() const { return required_flag; }
+void ItemSocket::set_unpowered_message(const String &p_message) { unpowered_message = p_message; }
+String ItemSocket::get_unpowered_message() const { return unpowered_message; }
 void ItemSocket::set_empty_message(const String &p_message) { empty_message = p_message; }
 String ItemSocket::get_empty_message() const { return empty_message; }
 void ItemSocket::set_fill_message(const String &p_message) { fill_message = p_message; }

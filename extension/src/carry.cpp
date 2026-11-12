@@ -55,5 +55,12 @@ void set_item_state(const String &item_id, const String &state) {
     if (gs) gs->set_value(item_key(item_id), state);
 }
 
+void reset_item(const String &item_id) {
+    GameState *gs = GameState::get_singleton();
+    if (!gs) return;
+    if (held_item() == item_id) release();
+    gs->erase_value(item_key(item_id));
+}
+
 } // namespace carry
 } // namespace godot

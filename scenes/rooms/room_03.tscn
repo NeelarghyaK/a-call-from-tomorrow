@@ -13,6 +13,7 @@ size = Vector2(800, 24)
 size = Vector2(24, 500)
 
 [node name="Room" type="Node2D"]
+metadata/display_name = "Power and Maintenance"
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.27, 0.24, 0.22, 1)
@@ -78,18 +79,18 @@ position = Vector2(300, 0)
 position = Vector2(-150, -160)
 past_prompt = "Read Maintenance Log"
 past_log_title = "MAINTENANCE LOG — DAY 42"
-past_log_body = "Third shift wants the core fed at 140 percent by tomorrow night. They mean to answer the call.
-The conduits were never rated for it. All output goes down whichever one the junction selects, and only one of the three is sound.  — Okoro, first shift, handing over"
+past_log_body = "The night shift wants the core fed at 140 percent by tomorrow night. They mean to answer the call.
+The cables were never built for it. All the power goes down whichever cable the selector points at, and only one of the three is sound.  — Okoro, day shift, handing over"
 present_prompt = "Read Maintenance Log"
 present_log_title = "MAINTENANCE LOG — FINAL ENTRY"
 present_log_body = "Generator shut down by hand. Day 43, 03:10.
-Authorised by: third shift.
+Authorised by: night shift.
 Reason entered: \"So that it cannot be answered.\"
 Handed over to: no one."
 future_prompt = "Read Maintenance Log"
 future_log_title = "MAINTENANCE LOG — LIVE"
-future_log_body = "Generator online. Load: CORE CHAMBER, 140 percent.
-Restarted by: INVESTIGATOR R., relief shift.
+future_log_body = "Generator running. Feeding: CORE CHAMBER, 140 percent.
+Restarted by: INVESTIGATOR R., replacement.
 Restarted: today."
 
 [node name="Generator" parent="." instance=ExtResource("5_generator")]
@@ -98,10 +99,10 @@ state_key = &"room03_route"
 required_value = "B"
 puzzle_id = &"room03_power"
 fail_messages = {
-"A": "Start failed. The breaker tripped at once.
-Output is routed through CONDUIT A, and nothing comes back along it.",
-"C": "The generator catches, runs for four seconds, and trips.
-Output is routed through CONDUIT C. It held, and then it did not."
+"A": "It will not start.
+The power is set to go through CABLE A, and nothing gets through it.",
+"C": "The generator starts, runs for four seconds, and cuts out.
+The power is set to go through CABLE C. It held, and then it did not."
 }
 
 [node name="PowerJunction" parent="." instance=ExtResource("4_junction")]
@@ -112,15 +113,15 @@ options = PackedStringArray("A", "B", "C")
 
 [node name="ConduitA" parent="." instance=ExtResource("3_inspectable")]
 position = Vector2(50, 150)
-past_prompt = "Inspect Conduit A"
-past_log_title = "CONDUIT A"
-past_log_body = "Intact and humming. It is carrying the station's full output."
-present_prompt = "Inspect Conduit A"
-present_log_title = "CONDUIT A"
-present_log_body = "Ruptured. The break is old and thick with corrosion."
-future_prompt = "Inspect Conduit A"
-future_log_title = "CONDUIT A"
-future_log_body = "Ruptured. Nothing has passed through here in decades."
+past_prompt = "Inspect Cable A"
+past_log_title = "CABLE A"
+past_log_body = "Whole, and humming. It is carrying all the station's power."
+present_prompt = "Inspect Cable A"
+present_log_title = "CABLE A"
+present_log_body = "Broken in two. The break is old and thick with rust."
+future_prompt = "Inspect Cable A"
+future_log_title = "CABLE A"
+future_log_body = "Broken in two. Nothing has passed through here in decades."
 
 [node name="Intact" type="TemporalVisual" parent="ConduitA"]
 visible_in_present = false
@@ -147,20 +148,20 @@ offset_top = 184.0
 offset_right = 90.0
 offset_bottom = 204.0
 theme_override_font_sizes/font_size = 12
-text = "CONDUIT A"
+text = "CABLE A"
 horizontal_alignment = 1
 
 [node name="ConduitB" parent="." instance=ExtResource("3_inspectable")]
 position = Vector2(180, 150)
-past_prompt = "Inspect Conduit B"
-past_log_title = "CONDUIT B"
-past_log_body = "Intact. Cold, on standby. The casing is newer than the others."
-present_prompt = "Inspect Conduit B"
-present_log_title = "CONDUIT B"
-present_log_body = "Intact. Dusty, cold, and whole."
-future_prompt = "Inspect Conduit B"
-future_log_title = "CONDUIT B"
-future_log_body = "Intact, and warm. It is carrying current."
+past_prompt = "Inspect Cable B"
+past_log_title = "CABLE B"
+past_log_body = "Whole. Cold, and not in use. It looks newer than the others."
+present_prompt = "Inspect Cable B"
+present_log_title = "CABLE B"
+present_log_body = "Whole. Dusty and cold, but undamaged."
+future_prompt = "Inspect Cable B"
+future_log_title = "CABLE B"
+future_log_body = "Whole, and warm. Power is running through it."
 
 [node name="Intact" type="TemporalVisual" parent="ConduitB"]
 
@@ -174,21 +175,21 @@ offset_top = 184.0
 offset_right = 220.0
 offset_bottom = 204.0
 theme_override_font_sizes/font_size = 12
-text = "CONDUIT B"
+text = "CABLE B"
 horizontal_alignment = 1
 
 [node name="ConduitC" parent="." instance=ExtResource("3_inspectable")]
 position = Vector2(310, 150)
-past_prompt = "Inspect Conduit C"
-past_log_title = "CONDUIT C"
-past_log_body = "Intact. A tag is wired to it:
-\"SEAM FLAGGED. Do not run under full load. Replace on next supply run.\""
-present_prompt = "Inspect Conduit C"
-present_log_title = "CONDUIT C"
-present_log_body = "Intact, as far as the eye can tell. The tag has rotted away to a loop of wire."
-future_prompt = "Inspect Conduit C"
-future_log_title = "CONDUIT C"
-future_log_body = "Split open along its seam. Whatever was sent through here, it did not hold."
+past_prompt = "Inspect Cable C"
+past_log_title = "CABLE C"
+past_log_body = "Whole. A warning tag is tied to it:
+\"WORN OUT. Do not run at full power. Replace on next supply run.\""
+present_prompt = "Inspect Cable C"
+present_log_title = "CABLE C"
+present_log_body = "Whole, as far as the eye can tell. A tag once hung here, but it has rotted away to a loop of wire."
+future_prompt = "Inspect Cable C"
+future_log_title = "CABLE C"
+future_log_body = "Burnt through. Whatever was sent through here, it did not hold."
 
 [node name="Intact" type="TemporalVisual" parent="ConduitC"]
 visible_in_future = false
@@ -215,7 +216,7 @@ offset_top = 184.0
 offset_right = 350.0
 offset_bottom = 204.0
 theme_override_font_sizes/font_size = 12
-text = "CONDUIT C"
+text = "CABLE C"
 horizontal_alignment = 1
 
 [node name="DoorToLab" parent="." instance=ExtResource("1_door")]
@@ -224,4 +225,4 @@ required_flag = &"room03_power"
 target_room = "res://scenes/rooms/room_04.tscn"
 spawn_point = &"SpawnFromMaintenance"
 destination_name = "Research Laboratory"
-locked_message = "The laboratory lock is dead. It needs power."
+locked_message = "The laboratory door has no power. It will not open."

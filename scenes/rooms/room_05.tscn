@@ -1,0 +1,212 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://bterm1nalsc3n" path="res://scenes/rooms/terminal.tscn" id="2_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/pickup.tscn" id="3_pickup"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/item_socket.tscn" id="4_socket"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/activator.tscn" id="5_activator"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/ending_trigger.tscn" id="6_ending"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(24, 500)
+
+[node name="Room" type="Node2D"]
+metadata/display_name = "Core Chamber"
+
+[node name="ShiftLimit" type="ShiftLimit" parent="."]
+budget = 6
+final_flag = &"room05_core"
+reset_spawn = &"SpawnFromLab"
+reset_flags = PackedStringArray("room05_breaker", "room05_cradle_open", "room05_key")
+reset_items = PackedStringArray("fuse", "badge", "key")
+zero_hint = "No shifts left. Shift again to snap the chamber back."
+final_hint = "The transmitter is ready. Shift to send the call."
+reset_title = "CORE CHAMBER"
+reset_message = "The chamber snaps back to the moment you walked in.
+Everything is as you found it. You have six shifts again."
+ending_title = "THE SHIFT IS TAKEN"
+ending_body = "You shift.
+The transmitter speaks in your voice, thirty years and three days deep.
+Far behind you, a night shift hears it and shuts the station down.
+Someone will come to take over from them. You already know who.
+
+ENDING 1 OF 2"
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.12, 0.13, 0.17, 1)
+polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="NorthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NorthWall"]
+position = Vector2(0, -250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="NorthWall"]
+position = Vector2(0, -250)
+color = Color(0.36, 0.72, 0.74, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="SouthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SouthWall"]
+position = Vector2(0, 250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="SouthWall"]
+position = Vector2(0, 250)
+color = Color(0.36, 0.72, 0.74, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="EastWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastWall"]
+position = Vector2(400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="EastWall"]
+position = Vector2(400, 0)
+color = Color(0.36, 0.72, 0.74, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="WestWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestWall"]
+position = Vector2(-400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="WestWall"]
+position = Vector2(-400, 0)
+color = Color(0.36, 0.72, 0.74, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="DoorToLab" parent="." instance=ExtResource("1_door")]
+position = Vector2(-380, 0)
+target_room = "res://scenes/rooms/room_04.tscn"
+spawn_point = &"SpawnFromCore"
+destination_name = "Research Laboratory"
+
+[node name="SpawnFromLab" type="Marker2D" parent="."]
+position = Vector2(-300, 0)
+
+[node name="CoreNote" parent="." instance=ExtResource("2_terminal")]
+position = Vector2(-150, -160)
+past_prompt = "Read Handover Note"
+past_log_title = "SHIFT HANDOVER — NIGHT SHIFT, LAST ENTRY"
+past_log_body = "We have pulled the transmitter's fuse and locked its key in the key box. Without power the key box will not even ask who you are.
+If you can read this, you are not one of us. Leave it dark."
+present_prompt = "Read Handover Note"
+present_log_title = "SHIFT HANDOVER — FOR THE REPLACEMENT"
+present_log_body = "The core will not hold a visitor for long. Six shifts, and the chamber snaps back to the moment you walked in.
+The transmitter needs its key, and the key is not in this time.
+Plan the whole route before you take the first step."
+future_prompt = "Read Handover Note"
+future_log_title = "SHIFT HANDOVER — FROM THE REPLACEMENT"
+future_log_body = "The fuse on the wall goes in the fuse box, and the fuse box could only ever be opened in the Past.
+The key box will ask for your badge. Do not bring it too early. You can only carry one thing.  — R."
+
+[node name="WallBracket" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(-200, 150)
+item_id = "fuse"
+display_name = "Fuse"
+spot_name = "Wall Hook"
+taken_message = "The hook is empty. The fuse is in the fuse box."
+past_absent_message = "An empty hook."
+present_absent_message = "An empty hook. There is a clean outline in the dust, as if something will hang here."
+future_available = true
+
+[node name="Breaker" parent="." instance=ExtResource("4_socket")]
+position = Vector2(-50, 150)
+accepts_item = "fuse"
+slot_name = "Fuse Box"
+fill_flag = &"room05_breaker"
+empty_message = "The fuse slot is empty. The night shift pulled it."
+fill_message = "The fuse clicks in. The power is connected, and it will stay connected."
+filled_message = "A fuse sits in the slot that the night shift emptied. The power is connected."
+past_active = true
+present_inactive_message = "Rusted shut. However it was left in the Past, that is how it is now."
+future_inactive_message = "Melted shut. However it was left in the Past, that is how it is now."
+
+[node name="SignOnDesk" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(20, -170)
+item_id = "badge"
+display_name = "Badge"
+spot_name = "Badge Desk"
+taken_message = "The desk is bare. The badge scanner has your badge."
+past_absent_message = "A blank badge, waiting for a name."
+present_available = true
+future_absent_message = "The desk is bare. The badge has been collected."
+
+[node name="CradleReader" parent="." instance=ExtResource("4_socket")]
+position = Vector2(160, -170)
+accepts_item = "badge"
+slot_name = "Badge Scanner"
+fill_flag = &"room05_cradle_open"
+required_flag = &"room05_breaker"
+unpowered_message = "Dark. The key box has no power. There is no fuse in its fuse box."
+empty_message = "On. It asks for the replacement's badge."
+fill_message = "The scanner takes your badge.
+Beside it, the key box opens."
+filled_message = "The scanner holds your badge. The key box is open."
+past_inactive_message = "On, and asking for a night-shift code you do not have."
+present_inactive_message = "No power."
+future_active = true
+
+[node name="KeyCradle" parent="." instance=ExtResource("3_pickup")]
+position = Vector2(300, -170)
+item_id = "key"
+display_name = "Key"
+spot_name = "Key Box"
+required_flag = &"room05_cradle_open"
+locked_message = "Locked. The key is inside."
+taken_message = "The key box is empty. The key is in the transmitter."
+past_absent_message = "Locked. The key is inside, and the night shift holds the only code."
+present_absent_message = "The key box is empty."
+future_available = true
+
+[node name="KeySlot" parent="." instance=ExtResource("4_socket")]
+position = Vector2(150, 150)
+accepts_item = "key"
+slot_name = "Key Slot"
+fill_flag = &"room05_key"
+empty_message = "The transmitter's key slot. Empty."
+fill_message = "The key turns."
+filled_message = "The key is turned."
+past_inactive_message = "Covered by a metal plate. The night shift has seen to that."
+present_active = true
+future_inactive_message = "The key is already here, already turned. The transmitter is sending."
+
+[node name="Beacon" parent="." instance=ExtResource("5_activator")]
+position = Vector2(290, 150)
+display_name = "Transmitter"
+puzzle_id = &"room05_core"
+required_flags = PackedStringArray("room05_key")
+missing_messages = PackedStringArray("No key in the slot.")
+success_title = "TRANSMITTER — READY"
+success_body = "The transmitter is on and waiting.
+It will send the call the moment you shift.
+Or sign off at the shift log, and it never will.
+This is the last decision of your shift."
+done_body = "On and waiting.
+Shift, and the call is sent. Sign off at the shift log, and it never is."
+past_inactive_message = "Dark. The night shift pulled its fuse to keep it that way."
+present_active = true
+future_inactive_message = "Sending. The voice is yours."
+
+[node name="ShiftLog" parent="." instance=ExtResource("6_ending")]
+position = Vector2(0, 0)
+spot_name = "Shift Log"
+action_prompt = "Sign Off"
+required_flag = &"room05_core"
+locked_message = "The shift log. Your name is already printed on the next line.
+It is not time to sign yet."
+ending_title = "THE SHIFT IS OVER"
+ending_body = "You sign the log and leave the transmitter silent.
+No call goes out. No one hears it. No one shuts the station down.
+The handover note you leave is one line long:
+\"Nothing to hand over.\"
+
+ENDING 2 OF 2"

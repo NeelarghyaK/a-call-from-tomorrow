@@ -6,12 +6,13 @@ Last updated: 2026-11-13
 
 ## Current status
 
-**Phases 0–5 built; Phase 6 in progress.** Three of five rooms are playable end to end
-(Entry Chamber → Operations Hub → Power and Maintenance). Each teaches one use of the
-shift: act, read, cause. Progress persists across room transitions.
+**Phases 0–6 built.** All five rooms are playable from the opening card to either ending
+(Entry Chamber → Operations Hub → Power and Maintenance → Research Laboratory → Core
+Chamber). Each room teaches one use of the shift: act, read, cause, carry, limit.
+Verified by scripted playthroughs only; not yet played by hand.
 
 Active branch: `feature/phase5-room-progression`  
-Next goal: Room 04 (Research Laboratory) — shift to carry
+Next goal: manual playtest, then Phase 7 (title screen) and Phase 8 (UI and visual overhaul)
 
 ---
 
@@ -201,18 +202,114 @@ Done (shift as the game's verb):
 - Verified 2026-11-13 with scripted runs of main.tscn: shift behaviour 20/20 (including a
   real Shift key event, the cooldown, tint and camera), Room 02 29/29, Room 03 35/35.
 
-Remaining for Phase 6:
-- Room 04 (Research Laboratory): carry rule — the player holds one object and it shifts
-  with them.
-- Room 05 (Core Chamber): shift limit, final choice, both endings.
+Done (Room 04 — Research Laboratory, puzzle 4 of 5, rule: shift to carry):
+- `carry.h/.cpp` — the carry rule as free functions over GameState (`hold`, `release`,
+  `held_item`, `item_state`). The player holds at most one item; item state is `home`,
+  `held` or `used`. Nothing about carrying lives in a room object, so a held item survives
+  shifts and room changes.
+- `Pickup : Interactable` — a spot where an item exists in some times only
+  (`past_/present_/future_available`), with a description for the other times. Can require
+  a flag first (`required_flag`). The item can be put back, at its spot, in its own time.
+- `ItemSocket : Interactable` — takes one specific item in the times marked active, uses
+  it up and sets `fill_flag`.
+- `Activator : Interactable` — switches on when all `required_flags` are set; until then
+  lists what is missing. Sets `puzzle_id`.
+- `CarryLabel : Label` — HUD line "Carrying: X", hidden with empty hands.
+- Room 04 "Rebuild the array" puzzle (`room04_array`): keycard (Past desk) → card reader
+  (Future) → power cell (Future locker) → cell bay (Present); lens (Past case) → lens mount
+  (Present); then activate the array in the Present. Three carries across all three times.
+- The array's replay is the story's reveal: the call exists in all three times at once, so
+  only someone who has stood in all three could have sent it. **Draft text, edit freely.**
+- Room 03's lab door now leads to Room 04; Room 04's Core Chamber door is in place, Room 05
+  is not.
+- Verified 2026-11-13 with a scripted playthrough of rooms 01 → 04: 46/46 checks. Earlier
+  scripts still pass (shift 20/20, Room 02 29/29, Room 03 33/33).
+
+Done (Room 05 — Core Chamber, puzzle 5 of 5, rule: shift under a limit; both endings):
+- `TimelineController` shift budget: `set_shift_budget(n, zero_hint)` (negative = no
+  limit), HUD line "Shifts left: N", signal `shift_refused` when the player shifts at 0.
+  Also counts `total_shifts` for the ending card.
+- `ShiftLimit : Node` — placed in a room to impose a budget. Entering always starts the
+  room fresh in the Present. Shifting at 0 clears the room's flags and items
+  (`reset_flags`, `reset_items`), reloads the room and restores the budget. Once
+  `final_flag` is set nothing resets, and the next shift attempt shows the ending.
+- `GameState::clear_flag`, `erase_value`; `carry::reset_item`; `RoomManager::reload_room`.
+- `ItemSocket` can require a flag before it accepts anything (`required_flag`,
+  `unpowered_message`).
+- `StoryCard : CanvasLayer` — full-screen text card (singleton, `scenes/ui/story_card.tscn`).
+  Blocks movement and shifting; `interact` dismisses it; an ending card restarts the game
+  by reloading the scene. Shows the opening card at start (`intro_title`, `intro_body`).
+- `EndingTrigger : Interactable` — shows an ending card once its flag is set.
+- Room 05 "Light the beacon" puzzle (`room05_core`), budget 6, which is exactly the
+  minimum. Solution: Future, take fuse → Past, close breaker → Present, take badge →
+  Future, badge into cradle reader, take key → Past → Present, key into beacon, activate.
+  The trap: taking the badge first fills your hands, so you cannot take the fuse.
+- Endings: with the beacon live, shifting gives "The Shift Is Taken"; signing off at the
+  shift log gives "The Shift Is Over". Both show the number of shifts taken.
+- Opening card: four lines stating the premise, shown before Room 01.
+- Verified 2026-11-13 with a scripted run that plays the whole game twice, once to each
+  ending, including the trap, a reset and leaving mid-puzzle: 58/58 checks. Earlier scripts
+  still pass (shift 20/20, Room 02 29/29, Room 03 33/33, Room 04 45/45).
+
+Done (wording and HUD):
+- Crews are named the day, evening and night shift everywhere (never numbered, so a crew
+  is not mistaken for a count of shifts). The player is "the replacement"; "relief" and
+  "relieved" are no longer used. Opening card rewritten to introduce the three work shifts.
+- HUD time label now includes the date: `PAST · 2089`, `PRESENT · 2119`,
+  `FUTURE · 2119, three days on` (`past_date/present_date/future_date` on
+  TimelineController, set in main.tscn).
+- `RoomLabel : Label` shows the current room name top-right. The name is metadata
+  `display_name` on each room scene's root; `RoomManager` emits `room_changed(name)` and
+  exposes `get_room_name()`.
+- Verified 2026-11-13: full playthrough to both endings 63/63, shift 20/20, Room 02 29/29,
+  Room 03 33/33.
+
+Done (plain names, after the first hand playtest found the object names unclear):
+- All player-facing names and messages reworded in everyday words. Only text changed:
+  class names, node names, item ids, flags and puzzle ids are as before, so the entries
+  above still use the old words for the code.
+
+  | Room | Was | Now |
+  |---|---|---|
+  | 02 | COMMS / ARCHIVE / BEACON relay | COMMS / ARCHIVE / ALARM switch |
+  | 02 | Bulkhead | Door (to Power and Maintenance) |
+  | 02 | Duty Console | Door Instructions |
+  | 02 | Beacon Console (Future) | Transmitter |
+  | 03 | Conduit A / B / C | Cable A / B / C |
+  | 03 | Power Junction, Route Selector | Cable Selector |
+  | 04 | Array | Receiver |
+  | 04 | Lens, Lens Case, Lens Mount | Crystal, Crystal Case, Crystal Slot |
+  | 04 | Power Cell, Cell Locker, Cell Bay | Battery, Battery Locker, Battery Slot |
+  | 05 | Beacon | Transmitter |
+  | 05 | Breaker | Fuse Box |
+  | 05 | Wall Bracket | Wall Hook |
+  | 05 | Sign-on Desk | Badge Desk |
+  | 05 | Cradle Reader, Key Cradle | Badge Scanner, Key Box |
+
+- Verified 2026-11-13: full playthrough 63/63, shift 20/20, Room 02 29/29, Room 03 33/33,
+  Room 04 45/45.
+
+Playtest notes still open:
+- Room 02 does not make its goal obvious on entry, and its two terminals look identical.
+
+**Phase 6 is complete in code. A first hand playtest is in progress.**
 
 ---
 
 ## Not started
 
-- Phase 6: Room 04, Room 05, endings
-- Phase 7: title and ending screens
-- Phase 8: art, audio, polish
+- Manual playtest of the whole game (rooms 01–05, both endings)
+- Phase 7: title screen with the controls. The opening text card and both ending cards
+  exist already, as plain text on black; they need a proper look.
+- Phase 8: UI and visual overhaul, audio, polish. The current look is greybox and is to be
+  replaced. To do:
+  - HUD: time indicator, key hints, carried-item display, shifts-left counter (the HUD
+    currently overlaps the room when the player stands near the top-left)
+  - Log panel and interaction prompts (layout, font, colours)
+  - Room art: floors, walls, doors, and a distinct shape for every kind of object
+  - Camera: the whole room should be visible at once (objects at the far side are
+    currently off screen when the player stands near a wall)
+  - Shift transition: stronger than the current tint and nudge
 - Phase 9: QA and exported Windows build
 
 Out of scope: save/load, settings menus, touch controls.

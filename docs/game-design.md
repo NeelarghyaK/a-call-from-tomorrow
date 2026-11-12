@@ -25,7 +25,7 @@ The game's defining feature, and its only special verb, is the **shift**: the sa
 The word carries three meanings that reinforce each other, and no more:
 
 1. **The verb.** Changing time is called *shifting* everywhere the player can read it, and it is done with the Shift key.
-2. **The work shift.** The station's crew worked in shifts. The player arrives as the relief for a shift that was never handed over.
+2. **The work shift.** The station's crew worked in three shifts: day, evening and night. The player arrives as the replacement for a night shift that nobody ever took over from.
 3. **The colour shift.** The Past is red-shifted (amber), the Future blue-shifted (violet), and every shift visibly slides and tints the room.
 
 The experience should prioritize:
@@ -97,9 +97,9 @@ Keep the architecture extensible where inexpensive, but implement only what the 
 
 In 2089 Meridian, a research station studying temporal phenomena, vanishes from the record.
 
-Its crew worked in three shifts. On the station's last night the third shift caught a distress call from the future on the station's own beacon, and shut the station down so that the call could never be answered. Then the shift ended, and nobody came to relieve it.
+Its crew worked in three shifts: day, evening and night. On the station's last night the night shift caught a distress call from the future on the station's own emergency channel, and shut the station down so that the call could never be answered. Then the shift ended, and nobody came to take over.
 
-Thirty years later the player, **Rin**, arrives as that relief. Inside, the station does not sit in one time: Rin can **shift** between its Past, its Present and its Future. Room by room, the handover notes the crew left behind reveal that the distress call was sent by Rin.
+Thirty years later the player, **Rin**, arrives as that replacement. Inside, the station does not sit in one time: Rin can **shift** between its Past, its Present and its Future. Room by room, the handover notes the crew left behind reveal that the distress call was sent by Rin.
 
 The story is deliberately small. It asks who sent the call, and whether it should be sent.
 
@@ -107,7 +107,7 @@ The story is deliberately small. It asks who sent the call, and whether it shoul
 
 The story should answer the following questions through gameplay:
 
-- What did the third shift hear?
+- What did the night shift hear?
 - Why did they shut the station down?
 - Who sends the call?
 - What must Rin decide?
@@ -118,6 +118,15 @@ Do not reveal the answers in exposition. Let players infer them by comparing wha
 
 Almost all text is a **shift handover note**: a few lines left by one crew shift for the next. Players already understand the format, so it needs no explanation, and it keeps every log short.
 
+The game opens on a single text card, a few lines on a black screen, dismissed with a key press:
+
+> Meridian Station ran in three work shifts: day, evening and night.
+> In 2089 the night shift ended, and no one came to take over.
+> Thirty years later, you are the replacement.
+> Your shift starts now.
+
+It states who the player is, and that "shift" also means a crew's working hours, and nothing more. It does not explain the shift (Room 1 teaches it) or mention the call (the rooms reveal it). Each ending is delivered on the same kind of card.
+
 Use a combination of:
 
 - Handover notes and terminal readouts that differ in each time.
@@ -127,12 +136,18 @@ Use a combination of:
 
 Avoid text dumps. A note should fit on screen without scrolling.
 
+**Wording.** The crews are always called the day shift, the evening shift and the night shift, never numbered, so that a crew is not mistaken for a count of shifts taken. The player is "the replacement". Avoid "relief" and "relieved", which read as an emotion.
+
+**Plain names.** Every object is named with a word a player already knows, and its name says what it does: switch, cable, battery, key box, fuse box, receiver, transmitter. Do not use technical or nautical terms (relay, conduit, bulkhead, beacon, array, breaker, cradle). A player should never have to work out what a thing is before working out the puzzle. The same rule applies to feedback: "Wrong order. All three switches have turned off." and not "Sequence fault."
+
 ## 3.4 Ending design
 
 The game has two endings, decided in the Core Chamber by the mechanic itself and not by a menu:
 
 - **Take the shift.** The player shifts one last time. The call is sent, and the loop closes.
-- **End the shift.** The player refuses to shift. The call is never sent.
+- **End the shift.** The player refuses to shift, and signs off at the shift log instead. The call is never sent.
+
+Each ending card shows how many times the player shifted.
 
 Both endings must be supported by what the player has read. The player should understand the stakes before choosing.
 
@@ -162,6 +177,16 @@ The game should reward careful observation, not reflexes or repeated random inte
 - Shift: the Shift key, or Space.
 
 Shift must never be the only binding for shifting. On Windows, five quick presses of the Shift key open the Sticky Keys dialog. For the same reason, and so each shift's visual feedback has time to read, a short cooldown separates consecutive shifts.
+
+The screen always shows:
+
+- The current time and when it is: `PAST · 2089`, `PRESENT · 2119`, `FUTURE · 2119, three days on`. The dates confirm, without comment, that the call "thirty years and three days" ahead comes from the Future the player can stand in.
+- The name of the current room.
+- The keys for shifting.
+- What the player is carrying, when they are carrying something.
+- Shifts left, in a room that limits them.
+
+There is no clock. Nothing depends on the time of day, and a running clock would suggest a time limit that does not exist.
 
 Gameplay logic receives abstract input actions (`move_*`, `interact`, `shift`) and never reads physical keys directly.
 
@@ -201,7 +226,7 @@ Examples:
 
 - A broken bridge in the Present may be intact in the Past.
 - A sealed door may have a readable access panel in the Past.
-- A power conduit may be functional in the Past but destroyed in the Present.
+- A power cable may be whole in the Past but broken in the Present.
 - A future room may reveal the consequence of an earlier action.
 - A terminal may provide different information in different states.
 
@@ -261,14 +286,14 @@ There is one puzzle per room. Each room adds one rule about what a shift can do 
 | Room | What shifting does | The puzzle |
 |---|---|---|
 | 1. Entry Chamber | Shift to **act**: a thing only works in one time | A dead access panel is live in the Past |
-| 2. Operations Hub | Shift to **read**: the answer is split across times | A relay order pieced together from notes in three times |
+| 2. Operations Hub | Shift to **read**: the answer is split across times | The order in which to turn on three switches, pieced together from notes in three times |
 | 3. Power and Maintenance | Shift to **cause**: what is set in the Past stays set | A power route chosen in the Past decides whether the generator starts in the Present |
 | 4. Research Laboratory | Shift to **carry**: what you hold shifts with you | An object that exists in one time is needed in another |
 | 5. Core Chamber | Shift under a **limit**: only a few shifts, so order matters | All four earlier rules, planned within a shift budget |
 
 **Carry (Room 4).** The player can hold one object. A held object travels across shifts; everything else stays in its own time.
 
-**Limit (Room 5).** The room grants a small number of shifts. Running out resets the room, never the game.
+**Limit (Room 5).** The room grants six shifts, which is exactly the minimum the solution needs. Because the times always come in the same order, a shift cannot be taken back: the puzzle is deciding what to do at each stop. Shifting with none left resets the room, never the game, and the player keeps what they learned.
 
 ## 5.3 Puzzle state
 
@@ -323,12 +348,12 @@ Avoid large empty spaces and unnecessary corridors.
 ### Room 1 — Entry Chamber
 
 - Introduce movement, interaction and the shift.
-- First handover note: the relief never came.
+- First handover note: no one came to take over.
 - Rule taught: shift to act.
 
 ### Room 2 — Operations Hub
 
-- The third shift heard a call from the future and sealed the hub.
+- The night shift heard a call from the future and sealed the hub.
 - Rule taught: shift to read.
 
 ### Room 3 — Power and Maintenance
@@ -343,7 +368,7 @@ Avoid large empty spaces and unnecessary corridors.
 
 ### Room 5 — Core Chamber
 
-- The beacon. Everything the player has learned, under a shift limit.
+- The transmitter that sends the call. Everything the player has learned, under a shift limit.
 - The final choice: take the shift, or end it.
 
 Build and validate one room at a time.
@@ -799,11 +824,12 @@ Acceptance criteria:
 - Both endings can be reached, and are chosen by shifting or not shifting.
 - There are no progression blockers.
 
-## Phase 7 — Title and ending screens
+## Phase 7 — Title, opening and ending screens
 
 Goals:
 - A title screen that shows the controls.
-- An ending screen for each ending, with a way to play again.
+- The opening text card (see 3.3), shown before Room 1.
+- An ending card for each ending, with a way to play again.
 
 Acceptance criteria:
 - A new player can start, finish and restart without the editor.
@@ -812,7 +838,8 @@ Acceptance criteria:
 ## Phase 8 — Art, audio, and polish
 
 Goals:
-- Replace essential placeholders.
+- Replace the greybox look: HUD, log panel, prompts, room art and object shapes.
+- Frame each room so all of it is visible at once.
 - Add a sound for the shift, for interaction and for puzzle completion.
 - Improve the shift transition and puzzle feedback.
 - Refine pacing and reduce confusion.

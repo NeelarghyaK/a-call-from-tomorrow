@@ -29,6 +29,11 @@ public:
     void _ready() override;
 
     void change_room(const String &scene_path, const StringName &spawn_name);
+    // Rebuilds the current room from its scene file and puts the player at the spawn.
+    void reload_room(const StringName &spawn_name);
+
+    // The current room's display name: metadata "display_name" on its root node.
+    String get_room_name() const;
 
     void set_player_path(const NodePath &p_path);
     NodePath get_player_path() const;

@@ -11,6 +11,7 @@ size = Vector2(800, 24)
 size = Vector2(24, 500)
 
 [node name="Room" type="Node2D"]
+metadata/display_name = "Operations Hub"
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.18, 0.28, 0.3, 1)
@@ -80,37 +81,37 @@ sequence = PackedStringArray("archive", "comms", "beacon")
 position = Vector2(-60, -160)
 past_prompt = "Read Operations Log"
 past_log_title = "OPERATIONS LOG — DAY 41"
-past_log_body = "Calibration holds. The array is listening forward now, not back.
-At 03:12 it caught a distress call on our own beacon frequency. It is dated thirty years and three days from today. The voice is no one on this crew.
-Third shift has sealed the hub until we know who sends it.  — Hale, handing over"
+past_log_body = "Calibration holds. The receiver is listening forward now, not back.
+At 03:12 it caught a distress call on our own emergency channel. It is dated thirty years and three days from today. The voice is no one on this crew.
+The night shift has sealed the hub until we know who sends it.  — Hale, handing over"
 present_prompt = "Read Operations Log"
 present_log_title = "OPERATIONS LOG — RECORD ENDS"
 present_log_body = "Final entry: Day 43, 03:11.
-Third shift signed off. No relief signed on.
+The night shift signed off. No one signed on.
 Crew accounted for: 0 of 34."
-future_prompt = "Examine Beacon Console"
-future_log_title = "BEACON CONSOLE — TRANSMITTING"
+future_prompt = "Examine Transmitter"
+future_log_title = "TRANSMITTER — SENDING"
 future_log_body = "DISTRESS CALL — MERIDIAN STATION — REPEATING
-Origin: this console.
-Operator: INVESTIGATOR R., relief shift.
-Message body: corrupted."
+Sent from: this room.
+Operator: INVESTIGATOR R., replacement.
+Message: unreadable."
 
 [node name="DutyConsole" parent="." instance=ExtResource("2_terminal")]
 position = Vector2(-150, 150)
-past_prompt = "Read Duty Console"
-past_log_title = "DUTY CONSOLE — BULKHEAD PROCEDURE"
-past_log_body = "Releasing the maintenance bulkhead needs all three hub relays, brought online in order.
-ARCHIVE always goes first. Nothing else will hold a link until it has spun up.
+past_prompt = "Read Door Instructions"
+past_log_title = "DOOR INSTRUCTIONS"
+past_log_body = "The door to Power and Maintenance unlocks when all three switches in this room are on. They must be turned on in the right order.
+ARCHIVE always goes first. Nothing else will stay on without it.
 (Someone has torn off the rest of the card.  — Hale)"
-present_prompt = "Read Duty Console"
-present_log_title = "DUTY CONSOLE — FAULT REPORT"
-present_log_body = "Bulkhead release aborted.
-Cause: BEACON relay engaged before COMMS. BEACON must be engaged last.
-All relays reset. Manual input unlocked."
-future_prompt = "Read Duty Console"
-future_log_title = "DUTY CONSOLE"
-future_log_body = "Bulkhead: OPEN.
-Last release sequence: ARCHIVE > ##### > BEACON
+present_prompt = "Read Door Instructions"
+present_log_title = "DOOR INSTRUCTIONS — ERROR REPORT"
+present_log_body = "The door did not unlock.
+Cause: ALARM was turned on before COMMS. ALARM must be turned on last.
+All three switches are off again."
+future_prompt = "Read Door Instructions"
+future_log_title = "DOOR INSTRUCTIONS"
+future_log_body = "Door: UNLOCKED.
+Last order used: ARCHIVE > ##### > ALARM
 ... display failing ..."
 
 [node name="RelayComms" parent="." instance=ExtResource("3_relay")]
@@ -122,7 +123,7 @@ puzzle_path = NodePath("../BulkheadPuzzle")
 [node name="RelayBeacon" parent="." instance=ExtResource("3_relay")]
 position = Vector2(230, 160)
 step_id = "beacon"
-display_name = "BEACON"
+display_name = "ALARM"
 puzzle_path = NodePath("../BulkheadPuzzle")
 
 [node name="RelayArchive" parent="." instance=ExtResource("3_relay")]
@@ -137,4 +138,4 @@ required_flag = &"room02_bulkhead"
 target_room = "res://scenes/rooms/room_03.tscn"
 spawn_point = &"SpawnFromHub"
 destination_name = "Power and Maintenance"
-locked_message = "Bulkhead sealed. The hub relays are not synchronised."
+locked_message = "Locked. The three switches in this room are not all on."

@@ -24,6 +24,7 @@ public:
 
     void set_flag(const StringName &flag);
     bool has_flag(const StringName &flag) const;
+    void clear_flag(const StringName &flag);
     void clear_flags();
 
     // Named values, for progression that is more than yes/no
@@ -31,6 +32,7 @@ public:
     void set_value(const StringName &key, const Variant &value);
     Variant get_value(const StringName &key, const Variant &fallback) const;
     bool has_value(const StringName &key) const;
+    void erase_value(const StringName &key);
 
     static GameState *get_singleton();
 };

@@ -26,5 +26,9 @@ void release();
 String item_state(const String &item_id);
 void set_item_state(const String &item_id, const String &state);
 
+// Puts an item back at its home spot, taking it out of the player's hands
+// if they hold it. Used when a room resets.
+void reset_item(const String &item_id);
+
 } // namespace carry
 } // namespace godot

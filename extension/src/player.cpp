@@ -1,5 +1,6 @@
 #include "player.h"
 #include "log_display.h"
+#include "story_card.h"
 #include "timeline_controller.h"
 #include <godot_cpp/classes/input.hpp>
 #include <godot_cpp/classes/property_tweener.hpp>
@@ -49,12 +50,19 @@ void Player::_ready() {
         log->connect("log_opened", Callable(this, "_on_log_visibility_changed"));
         log->connect("log_closed", Callable(this, "_on_log_visibility_changed"));
     }
+
+    StoryCard *card = StoryCard::get_singleton();
+    if (card) {
+        card->connect("card_opened", Callable(this, "_on_log_visibility_changed"));
+        card->connect("card_closed", Callable(this, "_on_log_visibility_changed"));
+    }
 }
 
 void Player::_physics_process(double delta) {
-    // Reading a log pauses movement so the player cannot wander off mid-text.
+    // Reading pauses movement so the player cannot wander off mid-text.
     LogDisplay *log = LogDisplay::get_singleton();
-    if (log && log->is_open()) {
+    StoryCard *card = StoryCard::get_singleton();
+    if ((log && log->is_open()) || (card && card->is_open())) {
         set_velocity(Vector2());
         return;
     }
@@ -68,8 +76,13 @@ void Player::_physics_process(double delta) {
 void Player::_process(double delta) {
     if (!Input::get_singleton()->is_action_just_pressed("interact")) return;
 
-    // One press does one thing: while a log is open, "interact" closes it
-    // instead of re-triggering the object behind it.
+    // One press does one thing: while a card or log is open, "interact"
+    // closes it instead of re-triggering the object behind it.
+    StoryCard *card = StoryCard::get_singleton();
+    if (card && card->is_open()) {
+        card->dismiss();
+        return;
+    }
     LogDisplay *log = LogDisplay::get_singleton();
     if (log && log->is_open()) {
         log->close_log();
@@ -122,7 +135,8 @@ void Player::_refresh_prompt() {
     if (!interaction_label) return;
 
     LogDisplay *log = LogDisplay::get_singleton();
-    bool log_open = log && log->is_open();
+    StoryCard *card = StoryCard::get_singleton();
+    bool log_open = (log && log->is_open()) || (card && card->is_open());
     if (!current_interactable || log_open) {
         interaction_label->hide();
         return;

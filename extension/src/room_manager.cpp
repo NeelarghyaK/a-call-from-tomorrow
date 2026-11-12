@@ -10,6 +10,9 @@ using namespace godot;
 
 void RoomManager::_bind_methods() {
     ClassDB::bind_method(D_METHOD("change_room", "scene_path", "spawn_name"), &RoomManager::change_room);
+    ClassDB::bind_method(D_METHOD("reload_room", "spawn_name"), &RoomManager::reload_room);
+    ClassDB::bind_method(D_METHOD("get_room_name"), &RoomManager::get_room_name);
+    ADD_SIGNAL(MethodInfo("room_changed", PropertyInfo(Variant::STRING, "room_name")));
     ClassDB::bind_method(D_METHOD("_perform_room_change", "scene_path", "spawn_name"),
         &RoomManager::_perform_room_change);
 
@@ -36,6 +39,7 @@ void RoomManager::_ready() {
     if (get_child_count() > 0) {
         current_room = get_child(0);
     }
+    emit_signal("room_changed", get_room_name());
 }
 
 void RoomManager::change_room(const String &scene_path, const StringName &spawn_name) {
@@ -44,6 +48,16 @@ void RoomManager::change_room(const String &scene_path, const StringName &spawn_
     // Deferred: this is usually called from inside an interact() on a node
     // that belongs to the room we are about to free.
     call_deferred("_perform_room_change", scene_path, spawn_name);
+}
+
+String RoomManager::get_room_name() const {
+    if (!current_room) return String();
+    return current_room->get_meta("display_name", String());
+}
+
+void RoomManager::reload_room(const StringName &spawn_name) {
+    if (!current_room) return;
+    change_room(current_room->get_scene_file_path(), spawn_name);
 }
 
 void RoomManager::_perform_room_change(const String &scene_path, const StringName &spawn_name) {
@@ -77,6 +91,7 @@ void RoomManager::_perform_room_change(const String &scene_path, const StringNam
         player->set_global_position(spawn->get_global_position());
     }
 
+    emit_signal("room_changed", get_room_name());
     UtilityFunctions::print("[RoomManager] Entered ", scene_path);
 }
 

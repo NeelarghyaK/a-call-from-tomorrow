@@ -13,6 +13,8 @@ void GameState::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_value", "key", "value"), &GameState::set_value);
     ClassDB::bind_method(D_METHOD("get_value", "key", "fallback"), &GameState::get_value);
     ClassDB::bind_method(D_METHOD("has_value", "key"), &GameState::has_value);
+    ClassDB::bind_method(D_METHOD("erase_value", "key"), &GameState::erase_value);
+    ClassDB::bind_method(D_METHOD("clear_flag", "flag"), &GameState::clear_flag);
 
     ADD_SIGNAL(MethodInfo("flag_set", PropertyInfo(Variant::STRING_NAME, "flag")));
     ADD_SIGNAL(MethodInfo("value_changed", PropertyInfo(Variant::STRING_NAME, "key")));
@@ -52,6 +54,19 @@ Variant GameState::get_value(const StringName &key, const Variant &fallback) con
 
 bool GameState::has_value(const StringName &key) const {
     return values.has(key);
+}
+
+void GameState::erase_value(const StringName &key) {
+    if (!values.has(key)) return;
+    values.erase(key);
+    emit_signal("value_changed", key);
+}
+
+// Only for a room that resets itself. Normal progress is never un-set.
+void GameState::clear_flag(const StringName &flag) {
+    if (!flags.has(flag)) return;
+    flags.erase(flag);
+    UtilityFunctions::print("[GameState] Flag cleared: ", flag);
 }
 
 void GameState::clear_flags() {

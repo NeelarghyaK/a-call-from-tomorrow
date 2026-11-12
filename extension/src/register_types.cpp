@@ -19,6 +19,10 @@
 #include "item_socket.h"
 #include "activator.h"
 #include "carry_label.h"
+#include "story_card.h"
+#include "shift_limit.h"
+#include "ending_trigger.h"
+#include "room_label.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -69,6 +73,10 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<ItemSocket>();
     ClassDB::register_class<Activator>();
     ClassDB::register_class<CarryLabel>();
+    ClassDB::register_class<StoryCard>();
+    ClassDB::register_class<ShiftLimit>();
+    ClassDB::register_class<EndingTrigger>();
+    ClassDB::register_class<RoomLabel>();
 
     // "shift" has two keys on purpose: on Windows, five quick presses of the
     // Shift key open the Sticky Keys dialog, so it must never be the only way.

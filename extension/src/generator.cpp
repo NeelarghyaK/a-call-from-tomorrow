@@ -53,7 +53,7 @@ void Generator::interact() {
     const String title = "GENERATOR";
 
     if (current_timeline == TIMELINE_PAST) {
-        LogDisplay::present(title, "Running, with the first shift on watch. The start panel accepts no input.");
+        LogDisplay::present(title, "Running, with the day shift on watch. The start panel accepts no input.");
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {
@@ -62,7 +62,7 @@ void Generator::interact() {
         return;
     }
     if (_is_running()) {
-        LogDisplay::present(title, "Running. Output stable.");
+        LogDisplay::present(title, "Running steadily.");
         return;
     }
 
@@ -71,12 +71,12 @@ void Generator::interact() {
         UtilityFunctions::print("[Generator] Puzzle solved: ", puzzle_id);
         gs->set_flag(puzzle_id);
         _update_visual();
-        LogDisplay::present(title, String("Start sequence complete. Output stable through CONDUIT ")
-            + route + String(".\nPower restored to the laboratory lock."));
+        LogDisplay::present(title, String("The generator starts and keeps running, through CABLE ")
+            + route + String(".\nThe laboratory door has power."));
         return;
     }
 
-    String message = fail_messages.get(route, "Start failed. The breaker tripped.");
+    String message = fail_messages.get(route, "It will not start.");
     LogDisplay::present(title, message);
 }
 

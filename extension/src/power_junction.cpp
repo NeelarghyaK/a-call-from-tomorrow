@@ -56,15 +56,15 @@ void PowerJunction::interact() {
     GameState *gs = GameState::get_singleton();
     if (!gs || options.is_empty()) return;
 
-    const String title = "POWER JUNCTION";
-    const String setting = String("Set to: CONDUIT ") + _current_option() + String(".");
+    const String title = "CABLE SELECTOR";
+    const String setting = String("It points at CABLE ") + _current_option() + String(".");
 
     if (current_timeline == TIMELINE_PRESENT) {
-        LogDisplay::present(title, String("The selector is seized with corrosion. It cannot be moved.\n") + setting);
+        LogDisplay::present(title, String("The selector is rusted stuck. It cannot be moved.\n") + setting);
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {
-        LogDisplay::present(title, String("Fused into a single piece of metal.\n") + setting);
+        LogDisplay::present(title, String("Melted into a single lump of metal.\n") + setting);
         return;
     }
     if (!lock_flag.is_empty() && gs->has_flag(lock_flag)) {
@@ -76,14 +76,14 @@ void PowerJunction::interact() {
     String next = options[(index + 1) % options.size()];
     gs->set_value(state_key, next);
     _update_label();
-    LogDisplay::present(title, String("The selector moves freely.\nOutput now routed through CONDUIT ")
+    LogDisplay::present(title, String("The selector moves freely.\nThe power will now go through CABLE ")
         + next + String("."));
 }
 
 String PowerJunction::get_prompt_text() const {
-    if (current_timeline == TIMELINE_PAST) return "Move Route Selector";
+    if (current_timeline == TIMELINE_PAST) return "Move Cable Selector";
     // String::utf8: the const char* constructor decodes as Latin-1 and mangles "—".
-    return String::utf8("Route Selector — Seized");
+    return String::utf8("Cable Selector — Stuck");
 }
 
 void PowerJunction::_on_timeline_changed(int timeline) {
@@ -92,7 +92,7 @@ void PowerJunction::_on_timeline_changed(int timeline) {
 
 void PowerJunction::_update_label() {
     if (state_label) {
-        state_label->set_text(String("ROUTE: ") + _current_option());
+        state_label->set_text(String("CABLE: ") + _current_option());
     }
 }
 

@@ -18,6 +18,8 @@ private:
     String accepts_item;   // item id
     String slot_name;      // e.g. "Lens Mount"
     StringName fill_flag;
+    StringName required_flag;   // if set, the socket does nothing until GameState has it
+    String unpowered_message;
     String empty_message;  // active, nothing suitable carried
     String fill_message;   // the moment the item goes in
     String filled_message; // afterwards
@@ -30,6 +32,7 @@ private:
     Label *name_label = nullptr;
 
     bool _is_filled() const;
+    bool _is_powered() const;
     void _update_visual();
 
 protected:
@@ -49,6 +52,10 @@ public:
     String get_slot_name() const;
     void set_fill_flag(const StringName &p_flag);
     StringName get_fill_flag() const;
+    void set_required_flag(const StringName &p_flag);
+    StringName get_required_flag() const;
+    void set_unpowered_message(const String &p_message);
+    String get_unpowered_message() const;
     void set_empty_message(const String &p_message);
     String get_empty_message() const;
     void set_fill_message(const String &p_message);

@@ -3,10 +3,14 @@
 [ext_resource type="PackedScene" uid="uid://cb8ys6ehfepds" path="res://scenes/rooms/room_01.tscn" id="1_room01"]
 [ext_resource type="PackedScene" uid="uid://dp4xq7r2m1n8c" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/log_display.tscn" id="3_logdisplay"]
+[ext_resource type="PackedScene" path="res://scenes/ui/story_card.tscn" id="4_storycard"]
 
 [node name="Main" type="Node2D" unique_id=575080660]
 
 [node name="TimelineController" type="TimelineController" parent="." unique_id=1100000001]
+past_date = "2089"
+present_date = "2119"
+future_date = "2119, three days on"
 
 [node name="TimelineLabel" type="Label" parent="TimelineController" unique_id=1100000002]
 offset_left = 10.0
@@ -35,11 +39,42 @@ theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
 theme_override_font_sizes/font_size = 18
 text = "Carrying: ?"
 
+[node name="RoomLabel" type="RoomLabel" parent="TimelineController"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -410.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 44.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.7, 0.76, 0.8, 1)
+theme_override_font_sizes/font_size = 18
+text = "ROOM"
+horizontal_alignment = 2
+
+[node name="ShiftBudgetLabel" type="Label" parent="TimelineController"]
+visible = false
+offset_left = 10.0
+offset_top = 98.0
+offset_right = 10.0
+offset_bottom = 98.0
+theme_override_font_sizes/font_size = 18
+text = "Shifts left: ?"
+
 [node name="ShiftTint" type="ShiftTint" parent="."]
 
 [node name="GameState" type="GameState" parent="."]
 
 [node name="LogDisplay" parent="." instance=ExtResource("3_logdisplay")]
+
+[node name="StoryCard" parent="." instance=ExtResource("4_storycard")]
+intro_title = "ECHOES OF TOMORROW"
+intro_body = "Meridian Station ran in three work shifts: day, evening and night.
+In 2089 the night shift ended, and no one came to take over.
+
+Thirty years later, you are the replacement.
+Your shift starts now."
 
 [node name="RoomManager" type="RoomManager" parent="."]
 player_path = NodePath("../Player")

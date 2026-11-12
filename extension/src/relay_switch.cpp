@@ -55,36 +55,36 @@ bool RelaySwitch::_is_active() const {
 void RelaySwitch::interact() {
     if (!puzzle) return;
 
-    const String title = display_name + String(" RELAY");
+    const String title = display_name + String(" SWITCH");
 
     if (puzzle->is_solved()) {
-        LogDisplay::present(title, "Synchronised. Bulkhead release is holding.");
+        LogDisplay::present(title, "On. The door is unlocked.");
         return;
     }
     if (current_timeline == TIMELINE_PAST) {
-        LogDisplay::present(title, "Staffed by the second shift.\nManual input is locked.");
+        LogDisplay::present(title, "The evening shift is working at this switch.\nYou cannot use it now.");
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {
-        LogDisplay::present(title, "No power. The relay housing is cold.");
+        LogDisplay::present(title, "No power. The switch is dead.");
         return;
     }
 
     switch (puzzle->submit(step_id)) {
         case SequencePuzzle::RESULT_ACCEPTED:
-            LogDisplay::present(title, "Relay online.  (" + String::num_int64(puzzle->get_progress())
+            LogDisplay::present(title, "Switched on.  (" + String::num_int64(puzzle->get_progress())
                 + String(" of ") + String::num_int64(puzzle->get_step_count()) + String(")"));
             break;
         case SequencePuzzle::RESULT_SOLVED:
-            LogDisplay::present(title, "Relay online. All relays synchronised.\n"
-                "Bulkhead to Power and Maintenance released.");
+            LogDisplay::present(title, "Switched on. All three are on.\n"
+                "The door to Power and Maintenance unlocks.");
             break;
         case SequencePuzzle::RESULT_REJECTED:
-            LogDisplay::present(title, "Sequence fault. All relays have reset.\n"
-                "The release procedure must be followed in order.");
+            LogDisplay::present(title, "Wrong order. All three switches have turned off.\n"
+                "They must be turned on in the right order.");
             break;
         case SequencePuzzle::RESULT_ALREADY_ACTIVE:
-            LogDisplay::present(title, "Already online. Waiting for the remaining relays.");
+            LogDisplay::present(title, "Already on. The others are still off.");
             break;
     }
 }
@@ -92,16 +92,16 @@ void RelaySwitch::interact() {
 String RelaySwitch::get_prompt_text() const {
     // String::utf8: the const char* constructor decodes as Latin-1 and mangles "—".
     // (godot-cpp's String + "literal" is ambiguous, hence the explicit String(...)s.)
-    const String label = display_name + String::utf8(" Relay — ");
-    if (puzzle && puzzle->is_solved()) return label + String("Synchronised");
+    const String label = display_name + String::utf8(" Switch — ");
+    if (puzzle && puzzle->is_solved()) return label + String("All On");
 
     switch (current_timeline) {
-        case TIMELINE_PAST:   return label + String("Locked");
+        case TIMELINE_PAST:   return label + String("In Use");
         case TIMELINE_FUTURE: return label + String("No Power");
         default:              break;
     }
-    if (_is_active()) return label + String("Online");
-    return "Engage " + display_name + String(" Relay");
+    if (_is_active()) return label + String("On");
+    return "Turn On " + display_name + String(" Switch");
 }
 
 void RelaySwitch::_on_timeline_changed(int timeline) {
