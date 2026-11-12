@@ -93,7 +93,10 @@ void Player::_on_area_exited(Area2D *area) {
 }
 
 void Player::_on_timeline_changed(int timeline) {
-    _refresh_prompt();
+    // Deferred: signal handlers run in connection order, and objects in a room
+    // loaded after the Player connected later than it did. Refreshing right
+    // away would read their prompt before they have seen the new timeline.
+    call_deferred("_on_log_visibility_changed");
 }
 
 void Player::_on_log_visibility_changed() {

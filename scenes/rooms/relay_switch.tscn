@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_relay"]
+radius = 36.0
+
+[node name="RelaySwitch" type="RelaySwitch"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_relay")
+
+[node name="RelayVisual" type="Polygon2D" parent="."]
+color = Color(0.45, 0.45, 0.5, 1)
+polygon = PackedVector2Array(-7, -14, 7, -14, 14, 0, 7, 14, -7, 14, -14, 0)
+
+[node name="NameLabel" type="Label" parent="."]
+offset_left = -60.0
+offset_top = 18.0
+offset_right = 60.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 12
+text = "RELAY"
+horizontal_alignment = 1

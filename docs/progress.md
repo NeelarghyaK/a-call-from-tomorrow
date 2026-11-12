@@ -10,7 +10,7 @@ Last updated: 2026-11-13
 to Room 02 (Operations Hub); progress persists across room transitions.
 
 Active branch: `feature/phase5-room-progression`  
-Next goal: Phase 5 — Room 02 content/puzzle and central mystery clues
+Next goal: playtest Phase 5 by hand, then Phase 6 — Room 03 (Power and Maintenance)
 
 ---
 
@@ -136,7 +136,30 @@ Done (step 2 — narrative log display):
 - Verified 2026-11-13 with a scripted run of main.tscn (open/close, movement lock, all three
   timeline texts, sealed door, panel solve, transition to Room 02): 20/20 checks passed.
 
-Remaining for Phase 5: Room 02 content/puzzle, central mystery clues.
+Done (step 3 — Room 02 puzzle and first mystery clues):
+- `SequencePuzzle : Node` — rule-only node: steps must be submitted in the order listed in
+  `sequence`. Wrong step resets progress. Sets `puzzle_id` in GameState when solved and
+  restores from it in `_enter_tree()` (so siblings can query it in their `_ready()`).
+- `RelaySwitch : Interactable` — one step of a SequencePuzzle (`step_id`, `display_name`,
+  `puzzle_path`). Usable only in PRESENT; "Locked" in PAST, "No Power" in FUTURE. Holds no
+  puzzle state. Scene: `scenes/rooms/relay_switch.tscn` (name label under the relay).
+- Room 02 "Bulkhead release" puzzle (`room02_bulkhead`): order is ARCHIVE, COMMS, BEACON.
+  Clues: Duty Console PAST ("ARCHIVE first"), PRESENT ("BEACON last"), FUTURE (confirms ends).
+- Room 02 Operations Log terminal carries the first mystery clues (PAST: crew caught a
+  distress call dated 30 years + 3 days ahead; PRESENT: record ends Day 43, 0 of 34 crew;
+  FUTURE: the call is sent from this console under Rin's credential). **Story text is a
+  first draft written by Claude — edit freely in `room_02.tscn`.**
+- `Terminal`: optional per-timeline `*_prompt` property. `Door`: `locked_message` property;
+  an unlocked door with no `target_room` shows a message instead of erroring (the door to
+  Room 03 is in place but Room 03 does not exist yet).
+- Fixed: prompt showed the previous timeline's text after a room change (Player received
+  `timeline_changed` before objects in the newly loaded room). Player now refreshes deferred.
+- Verified 2026-11-13 with scripted runs of main.tscn: Room 02 flow 30/30, earlier log
+  display flow 20/20.
+
+Remaining for Phase 5: manual playtest of both rooms; decide whether the story draft stands.
+Known greybox gaps: the two Room 02 terminals look identical until approached; no touch
+control for closing logs.
 
 ---
 

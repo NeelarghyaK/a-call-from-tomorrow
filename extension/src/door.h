@@ -15,6 +15,7 @@ private:
     String target_room;
     StringName spawn_point;
     String destination_name;
+    String locked_message = "Sealed. Emergency lockdown is still active.";
     Polygon2D *door_visual = nullptr;
 
     bool _is_locked() const;
@@ -38,6 +39,8 @@ public:
     StringName get_spawn_point() const;
     void set_destination_name(const String &p_name);
     String get_destination_name() const;
+    void set_locked_message(const String &p_message);
+    String get_locked_message() const;
 };
 
 } // namespace godot

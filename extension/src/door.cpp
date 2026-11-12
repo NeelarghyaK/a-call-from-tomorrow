@@ -24,6 +24,11 @@ void Door::_bind_methods() {
         "set_target_room", "get_target_room");
     ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "spawn_point"), "set_spawn_point", "get_spawn_point");
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "destination_name"), "set_destination_name", "get_destination_name");
+
+    ClassDB::bind_method(D_METHOD("set_locked_message", "message"), &Door::set_locked_message);
+    ClassDB::bind_method(D_METHOD("get_locked_message"), &Door::get_locked_message);
+    ADD_PROPERTY(PropertyInfo(Variant::STRING, "locked_message", PROPERTY_HINT_MULTILINE_TEXT),
+        "set_locked_message", "get_locked_message");
 }
 
 void Door::_ready() {
@@ -44,7 +49,13 @@ bool Door::_is_locked() const {
 
 void Door::interact() {
     if (_is_locked()) {
-        LogDisplay::present("DOOR", "Sealed. Emergency lockdown is still active.");
+        LogDisplay::present("DOOR", locked_message);
+        return;
+    }
+
+    // A door may be placed before the room behind it exists.
+    if (target_room.is_empty()) {
+        LogDisplay::present("DOOR", "The way is open, but the section beyond is not accessible yet.");
         return;
     }
 
@@ -84,3 +95,5 @@ void Door::set_spawn_point(const StringName &p_name) { spawn_point = p_name; }
 StringName Door::get_spawn_point() const { return spawn_point; }
 void Door::set_destination_name(const String &p_name) { destination_name = p_name; }
 String Door::get_destination_name() const { return destination_name; }
+void Door::set_locked_message(const String &p_message) { locked_message = p_message; }
+String Door::get_locked_message() const { return locked_message; }

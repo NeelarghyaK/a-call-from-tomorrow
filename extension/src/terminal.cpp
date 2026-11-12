@@ -21,19 +21,25 @@ void Terminal::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_log_body", "timeline", "text"), &Terminal::set_log_body);
     ClassDB::bind_method(D_METHOD("get_log_body", "timeline"), &Terminal::get_log_body);
 
+    ClassDB::bind_method(D_METHOD("set_prompt", "timeline", "text"), &Terminal::set_prompt);
+    ClassDB::bind_method(D_METHOD("get_prompt", "timeline"), &Terminal::get_prompt);
+
     ADD_GROUP("Past", "past_");
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "past_prompt"), "set_prompt", "get_prompt", TIMELINE_PAST);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "past_log_title"),
         "set_log_title", "get_log_title", TIMELINE_PAST);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "past_log_body", PROPERTY_HINT_MULTILINE_TEXT),
         "set_log_body", "get_log_body", TIMELINE_PAST);
 
     ADD_GROUP("Present", "present_");
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_prompt"), "set_prompt", "get_prompt", TIMELINE_PRESENT);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_log_title"),
         "set_log_title", "get_log_title", TIMELINE_PRESENT);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_log_body", PROPERTY_HINT_MULTILINE_TEXT),
         "set_log_body", "get_log_body", TIMELINE_PRESENT);
 
     ADD_GROUP("Future", "future_");
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_prompt"), "set_prompt", "get_prompt", TIMELINE_FUTURE);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_log_title"),
         "set_log_title", "get_log_title", TIMELINE_FUTURE);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_log_body", PROPERTY_HINT_MULTILINE_TEXT),
@@ -63,6 +69,8 @@ void Terminal::interact() {
 }
 
 String Terminal::get_prompt_text() const {
+    if (!prompts[current_timeline].is_empty()) return prompts[current_timeline];
+
     switch (current_timeline) {
         case TIMELINE_PAST:    return "Read Research Log";
         case TIMELINE_PRESENT: return "Read Error Report";
@@ -73,6 +81,14 @@ String Terminal::get_prompt_text() const {
 
 void Terminal::_on_timeline_changed(int timeline) {
     current_timeline = (Timeline)timeline;
+}
+
+void Terminal::set_prompt(int timeline, const String &text) {
+    if (is_valid_timeline(timeline)) prompts[timeline] = text;
+}
+
+String Terminal::get_prompt(int timeline) const {
+    return is_valid_timeline(timeline) ? prompts[timeline] : String();
 }
 
 void Terminal::set_log_title(int timeline, const String &text) {

@@ -1,6 +1,8 @@
 [gd_scene format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://bterm1nalsc3n" path="res://scenes/rooms/terminal.tscn" id="2_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/relay_switch.tscn" id="3_relay"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
 size = Vector2(800, 24)
@@ -66,3 +68,68 @@ destination_name = "Entry Chamber"
 
 [node name="SpawnFromEntry" type="Marker2D" parent="."]
 position = Vector2(-300, 0)
+
+[node name="BulkheadPuzzle" type="SequencePuzzle" parent="."]
+puzzle_id = &"room02_bulkhead"
+sequence = PackedStringArray("archive", "comms", "beacon")
+
+[node name="OperationsLog" parent="." instance=ExtResource("2_terminal")]
+position = Vector2(-60, -160)
+past_prompt = "Read Operations Log"
+past_log_title = "OPERATIONS LOG — DAY 41"
+past_log_body = "Calibration holds. The array is listening forward now, not back.
+At 03:12 it caught a distress call on our own beacon frequency. It is dated thirty years and three days from today. The voice is no one on this crew.
+The director wants the hub sealed until we know who sends it.  — Duty Officer Hale"
+present_prompt = "Read Operations Log"
+present_log_title = "OPERATIONS LOG — RECORD ENDS"
+present_log_body = "Final entry: Day 43, 03:11.
+No evacuation logged. No casualties logged. Crew accounted for: 0 of 34.
+The entry for 03:12 was opened and never written."
+future_prompt = "Examine Beacon Console"
+future_log_title = "BEACON CONSOLE — TRANSMITTING"
+future_log_body = "DISTRESS CALL — MERIDIAN STATION — REPEATING
+Origin: this console.
+Operator credential: INVESTIGATOR R. Issued thirty years after station loss.
+Message body: corrupted."
+
+[node name="DutyConsole" parent="." instance=ExtResource("2_terminal")]
+position = Vector2(-150, 150)
+past_prompt = "Read Duty Console"
+past_log_title = "DUTY CONSOLE — BULKHEAD PROCEDURE"
+past_log_body = "Releasing the maintenance bulkhead needs all three hub relays, brought online in order.
+ARCHIVE always goes first. Nothing else will hold a link until it has spun up.
+(Someone has torn off the rest of the card.  — Hale)"
+present_prompt = "Read Duty Console"
+present_log_title = "DUTY CONSOLE — FAULT REPORT"
+present_log_body = "Bulkhead release aborted.
+Cause: BEACON relay engaged before COMMS. BEACON must be engaged last.
+All relays reset. Manual input unlocked."
+future_prompt = "Read Duty Console"
+future_log_title = "DUTY CONSOLE"
+future_log_body = "Bulkhead: OPEN.
+Last release sequence: ARCHIVE > ##### > BEACON
+... display failing ..."
+
+[node name="RelayComms" parent="." instance=ExtResource("3_relay")]
+position = Vector2(80, 160)
+step_id = "comms"
+display_name = "COMMS"
+puzzle_path = NodePath("../BulkheadPuzzle")
+
+[node name="RelayBeacon" parent="." instance=ExtResource("3_relay")]
+position = Vector2(230, 160)
+step_id = "beacon"
+display_name = "BEACON"
+puzzle_path = NodePath("../BulkheadPuzzle")
+
+[node name="RelayArchive" parent="." instance=ExtResource("3_relay")]
+position = Vector2(230, -160)
+step_id = "archive"
+display_name = "ARCHIVE"
+puzzle_path = NodePath("../BulkheadPuzzle")
+
+[node name="DoorToMaintenance" parent="." instance=ExtResource("1_door")]
+position = Vector2(380, 0)
+required_flag = &"room02_bulkhead"
+destination_name = "Power and Maintenance"
+locked_message = "Bulkhead sealed. The hub relays are not synchronised."
