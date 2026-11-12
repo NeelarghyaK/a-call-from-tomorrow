@@ -69,6 +69,9 @@ destination_name = "Entry Chamber"
 [node name="SpawnFromEntry" type="Marker2D" parent="."]
 position = Vector2(-300, 0)
 
+[node name="SpawnFromMaintenance" type="Marker2D" parent="."]
+position = Vector2(300, 0)
+
 [node name="BulkheadPuzzle" type="SequencePuzzle" parent="."]
 puzzle_id = &"room02_bulkhead"
 sequence = PackedStringArray("archive", "comms", "beacon")
@@ -131,5 +134,7 @@ puzzle_path = NodePath("../BulkheadPuzzle")
 [node name="DoorToMaintenance" parent="." instance=ExtResource("1_door")]
 position = Vector2(380, 0)
 required_flag = &"room02_bulkhead"
+target_room = "res://scenes/rooms/room_03.tscn"
+spawn_point = &"SpawnFromHub"
 destination_name = "Power and Maintenance"
 locked_message = "Bulkhead sealed. The hub relays are not synchronised."

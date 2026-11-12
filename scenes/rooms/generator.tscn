@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_generator"]
+radius = 48.0
+
+[node name="Generator" type="Generator"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_generator")
+
+[node name="GeneratorVisual" type="Polygon2D" parent="."]
+color = Color(0.4, 0.4, 0.4, 1)
+polygon = PackedVector2Array(-24, -18, 24, -18, 24, 18, -24, 18)
+
+[node name="StateLabel" type="Label" parent="."]
+offset_left = -80.0
+offset_top = 22.0
+offset_right = 80.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 12
+text = "GENERATOR: OFFLINE"
+horizontal_alignment = 1

@@ -1,0 +1,221 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://bterm1nalsc3n" path="res://scenes/rooms/terminal.tscn" id="2_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/inspectable.tscn" id="3_inspectable"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/power_junction.tscn" id="4_junction"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/generator.tscn" id="5_generator"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(24, 500)
+
+[node name="Room" type="Node2D"]
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.27, 0.24, 0.22, 1)
+polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="NorthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NorthWall"]
+position = Vector2(0, -250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="NorthWall"]
+position = Vector2(0, -250)
+color = Color(0.6, 0.52, 0.44, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="SouthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SouthWall"]
+position = Vector2(0, 250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="SouthWall"]
+position = Vector2(0, 250)
+color = Color(0.6, 0.52, 0.44, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="EastWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastWall"]
+position = Vector2(400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="EastWall"]
+position = Vector2(400, 0)
+color = Color(0.6, 0.52, 0.44, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="WestWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestWall"]
+position = Vector2(-400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="WestWall"]
+position = Vector2(-400, 0)
+color = Color(0.6, 0.52, 0.44, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="DoorToHub" parent="." instance=ExtResource("1_door")]
+position = Vector2(-380, 0)
+target_room = "res://scenes/rooms/room_02.tscn"
+spawn_point = &"SpawnFromMaintenance"
+destination_name = "Operations Hub"
+
+[node name="SpawnFromHub" type="Marker2D" parent="."]
+position = Vector2(-300, 0)
+
+[node name="MaintenanceLog" parent="." instance=ExtResource("2_terminal")]
+position = Vector2(-150, -160)
+past_prompt = "Read Maintenance Log"
+past_log_title = "MAINTENANCE LOG — DAY 42"
+past_log_body = "The director wants the core fed at 140 percent by tomorrow night. She means to answer the call.
+I have told her the conduits were never rated for it. All output goes down whichever one the junction selects, and only one of the three is sound.  — Chief Engineer Okoro"
+present_prompt = "Read Maintenance Log"
+present_log_title = "MAINTENANCE LOG — FINAL ENTRY"
+present_log_body = "Generator shut down by hand. Day 43, 03:10.
+Authorised by: Director.
+Reason entered: \"So that it cannot be answered.\""
+future_prompt = "Read Maintenance Log"
+future_log_title = "MAINTENANCE LOG — LIVE"
+future_log_body = "Generator online. Load: CORE CHAMBER, 140 percent.
+Restarted by: INVESTIGATOR R.
+Restarted: today."
+
+[node name="Generator" parent="." instance=ExtResource("5_generator")]
+position = Vector2(150, -150)
+state_key = &"room03_route"
+required_value = "B"
+puzzle_id = &"room03_power"
+fail_messages = {
+"A": "Start failed. The breaker tripped at once.
+Output is routed through CONDUIT A, and nothing comes back along it.",
+"C": "The generator catches, runs for four seconds, and trips.
+Output is routed through CONDUIT C. It held, and then it did not."
+}
+
+[node name="PowerJunction" parent="." instance=ExtResource("4_junction")]
+position = Vector2(-150, 150)
+state_key = &"room03_route"
+lock_flag = &"room03_power"
+options = PackedStringArray("A", "B", "C")
+
+[node name="ConduitA" parent="." instance=ExtResource("3_inspectable")]
+position = Vector2(50, 150)
+past_prompt = "Inspect Conduit A"
+past_log_title = "CONDUIT A"
+past_log_body = "Intact and humming. It is carrying the station's full output."
+present_prompt = "Inspect Conduit A"
+present_log_title = "CONDUIT A"
+present_log_body = "Ruptured. The break is old and thick with corrosion."
+future_prompt = "Inspect Conduit A"
+future_log_title = "CONDUIT A"
+future_log_body = "Ruptured. Nothing has passed through here in decades."
+
+[node name="Intact" type="TemporalVisual" parent="ConduitA"]
+visible_in_present = false
+visible_in_future = false
+
+[node name="Pipe" type="Polygon2D" parent="ConduitA/Intact"]
+color = Color(0.55, 0.62, 0.68, 1)
+polygon = PackedVector2Array(-8, -30, 8, -30, 8, 30, -8, 30)
+
+[node name="Ruptured" type="TemporalVisual" parent="ConduitA"]
+visible_in_past = false
+
+[node name="Upper" type="Polygon2D" parent="ConduitA/Ruptured"]
+color = Color(0.4, 0.26, 0.18, 1)
+polygon = PackedVector2Array(-8, -30, 8, -30, 10, -8, -3, -4, -9, -11)
+
+[node name="Lower" type="Polygon2D" parent="ConduitA/Ruptured"]
+color = Color(0.4, 0.26, 0.18, 1)
+polygon = PackedVector2Array(-9, 10, 2, 5, 9, 12, 8, 30, -8, 30)
+
+[node name="LabelA" type="Label" parent="."]
+offset_left = 10.0
+offset_top = 184.0
+offset_right = 90.0
+offset_bottom = 204.0
+theme_override_font_sizes/font_size = 12
+text = "CONDUIT A"
+horizontal_alignment = 1
+
+[node name="ConduitB" parent="." instance=ExtResource("3_inspectable")]
+position = Vector2(180, 150)
+past_prompt = "Inspect Conduit B"
+past_log_title = "CONDUIT B"
+past_log_body = "Intact. Cold, on standby. The casing is newer than the others."
+present_prompt = "Inspect Conduit B"
+present_log_title = "CONDUIT B"
+present_log_body = "Intact. Dusty, cold, and whole."
+future_prompt = "Inspect Conduit B"
+future_log_title = "CONDUIT B"
+future_log_body = "Intact, and warm. It is carrying current."
+
+[node name="Intact" type="TemporalVisual" parent="ConduitB"]
+
+[node name="Pipe" type="Polygon2D" parent="ConduitB/Intact"]
+color = Color(0.55, 0.62, 0.68, 1)
+polygon = PackedVector2Array(-8, -30, 8, -30, 8, 30, -8, 30)
+
+[node name="LabelB" type="Label" parent="."]
+offset_left = 140.0
+offset_top = 184.0
+offset_right = 220.0
+offset_bottom = 204.0
+theme_override_font_sizes/font_size = 12
+text = "CONDUIT B"
+horizontal_alignment = 1
+
+[node name="ConduitC" parent="." instance=ExtResource("3_inspectable")]
+position = Vector2(310, 150)
+past_prompt = "Inspect Conduit C"
+past_log_title = "CONDUIT C"
+past_log_body = "Intact. A tag is wired to it:
+\"SEAM FLAGGED. Do not run under full load. Replace on next supply run.\""
+present_prompt = "Inspect Conduit C"
+present_log_title = "CONDUIT C"
+present_log_body = "Intact, as far as the eye can tell. The tag has rotted away to a loop of wire."
+future_prompt = "Inspect Conduit C"
+future_log_title = "CONDUIT C"
+future_log_body = "Split open along its seam. Whatever was sent through here, it did not hold."
+
+[node name="Intact" type="TemporalVisual" parent="ConduitC"]
+visible_in_future = false
+
+[node name="Pipe" type="Polygon2D" parent="ConduitC/Intact"]
+color = Color(0.55, 0.62, 0.68, 1)
+polygon = PackedVector2Array(-8, -30, 8, -30, 8, 30, -8, 30)
+
+[node name="Ruptured" type="TemporalVisual" parent="ConduitC"]
+visible_in_past = false
+visible_in_present = false
+
+[node name="Upper" type="Polygon2D" parent="ConduitC/Ruptured"]
+color = Color(0.4, 0.26, 0.18, 1)
+polygon = PackedVector2Array(-8, -30, 8, -30, 10, -8, -3, -4, -9, -11)
+
+[node name="Lower" type="Polygon2D" parent="ConduitC/Ruptured"]
+color = Color(0.4, 0.26, 0.18, 1)
+polygon = PackedVector2Array(-9, 10, 2, 5, 9, 12, 8, 30, -8, 30)
+
+[node name="LabelC" type="Label" parent="."]
+offset_left = 270.0
+offset_top = 184.0
+offset_right = 350.0
+offset_bottom = 204.0
+theme_override_font_sizes/font_size = 12
+text = "CONDUIT C"
+horizontal_alignment = 1
+
+[node name="DoorToLab" parent="." instance=ExtResource("1_door")]
+position = Vector2(380, 0)
+required_flag = &"room03_power"
+destination_name = "Temporal Research Laboratory"
+locked_message = "The laboratory lock is dead. It needs power."

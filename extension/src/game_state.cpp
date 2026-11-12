@@ -10,7 +10,12 @@ void GameState::_bind_methods() {
     ClassDB::bind_method(D_METHOD("has_flag", "flag"), &GameState::has_flag);
     ClassDB::bind_method(D_METHOD("clear_flags"), &GameState::clear_flags);
 
+    ClassDB::bind_method(D_METHOD("set_value", "key", "value"), &GameState::set_value);
+    ClassDB::bind_method(D_METHOD("get_value", "key", "fallback"), &GameState::get_value);
+    ClassDB::bind_method(D_METHOD("has_value", "key"), &GameState::has_value);
+
     ADD_SIGNAL(MethodInfo("flag_set", PropertyInfo(Variant::STRING_NAME, "flag")));
+    ADD_SIGNAL(MethodInfo("value_changed", PropertyInfo(Variant::STRING_NAME, "key")));
 }
 
 void GameState::_enter_tree() {
@@ -34,7 +39,23 @@ bool GameState::has_flag(const StringName &flag) const {
     return flags.has(flag);
 }
 
+void GameState::set_value(const StringName &key, const Variant &value) {
+    if (values.has(key) && values[key] == value) return;
+    values[key] = value;
+    UtilityFunctions::print("[GameState] ", key, " = ", value);
+    emit_signal("value_changed", key);
+}
+
+Variant GameState::get_value(const StringName &key, const Variant &fallback) const {
+    return values.get(key, fallback);
+}
+
+bool GameState::has_value(const StringName &key) const {
+    return values.has(key);
+}
+
 void GameState::clear_flags() {
+    values.clear();
     flags.clear();
     UtilityFunctions::print("[GameState] All flags cleared.");
 }

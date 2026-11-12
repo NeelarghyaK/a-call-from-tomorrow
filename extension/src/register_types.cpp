@@ -11,6 +11,9 @@
 #include "log_display.h"
 #include "sequence_puzzle.h"
 #include "relay_switch.h"
+#include "temporal_visual.h"
+#include "power_junction.h"
+#include "generator.h"
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
@@ -53,6 +56,9 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<LogDisplay>();
     ClassDB::register_class<SequencePuzzle>();
     ClassDB::register_class<RelaySwitch>();
+    ClassDB::register_class<TemporalVisual>();
+    ClassDB::register_class<PowerJunction>();
+    ClassDB::register_class<Generator>();
 
     // Physical keycodes: A=65 D=68 W=87 S=83 E=69 T=84
     // Arrow keys: Left=16777231 Right=16777233 Up=16777232 Down=16777234
