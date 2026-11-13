@@ -26,7 +26,7 @@ void Generator::_bind_methods() {
 }
 
 void Generator::_ready() {
-    generator_visual = Object::cast_to<Polygon2D>(get_node_or_null("GeneratorVisual"));
+    generator_visual = _find_art("GeneratorVisual");
     state_label = Object::cast_to<Label>(get_node_or_null("StateLabel"));
 
     if (state_key.is_empty() || puzzle_id.is_empty()) {
@@ -53,12 +53,11 @@ void Generator::interact() {
     const String title = "GENERATOR";
 
     if (current_timeline == TIMELINE_PAST) {
-        LogDisplay::present(title, "Running, with the day shift on watch. The start panel accepts no input.");
+        LogDisplay::present(title, "Running. The crew has locked its controls.");
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {
-        LogDisplay::present(title, "The housing is hot to the touch.\n"
-            "Something further in is drawing everything it can give.");
+        LogDisplay::present(title, "Running hot. All of its power is going to the Core Chamber.");
         return;
     }
     if (_is_running()) {
@@ -66,13 +65,22 @@ void Generator::interact() {
         return;
     }
 
+    // Success or failure is only known once it has turned over.
+    _begin_work("STARTING...", 1.5, generator_visual);
+}
+
+void Generator::_finish_work() {
+    GameState *gs = GameState::get_singleton();
+    if (!gs) return;
+
+    const String title = "GENERATOR";
     const String route = gs->get_value(state_key, String());
     if (route == required_value) {
         UtilityFunctions::print("[Generator] Puzzle solved: ", puzzle_id);
         gs->set_flag(puzzle_id);
         _update_visual();
         LogDisplay::present(title, String("The generator starts and keeps running, through CABLE ")
-            + route + String(".\nThe laboratory door has power."));
+            + route + String(".\nThe laboratory door has power, and slides open."));
         return;
     }
 
@@ -102,6 +110,7 @@ void Generator::_update_visual() {
     bool running = current_timeline != TIMELINE_PRESENT || _is_running();
 
     if (generator_visual) {
+        generator_visual->set_on(running);
         generator_visual->set_color(running
             ? Color(0.0f, 0.8f, 0.4f, 1.0f)     // green — running
             : Color(0.4f, 0.4f, 0.4f, 1.0f));   // grey — offline

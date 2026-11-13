@@ -23,11 +23,12 @@ private:
 
     SequencePuzzle *puzzle = nullptr;
     Timeline current_timeline = TIMELINE_PRESENT;
-    Polygon2D *relay_visual = nullptr;
+    Art *relay_visual = nullptr;
     Label *name_label = nullptr;
 
     bool _is_active() const;
     void _update_visual();
+    void _finish_work() override;
 
 protected:
     static void _bind_methods();

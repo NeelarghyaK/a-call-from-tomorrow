@@ -60,7 +60,11 @@ void Pickup::_bind_methods() {
 }
 
 void Pickup::_ready() {
+    spot_visual = _find_art("SpotVisual");
     item_visual = Object::cast_to<CanvasItem>(get_node_or_null("ItemVisual"));
+    if (Art *item_art = Object::cast_to<Art>(item_visual)) {
+        item_art->set_kind(item_id);
+    }
     name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
     if (name_label) {
         name_label->set_text(spot_name.to_upper());
@@ -142,6 +146,9 @@ void Pickup::_on_state_changed(const StringName &key) {
 }
 
 void Pickup::_update_visual() {
+    if (spot_visual) {
+        spot_visual->set_on(!_is_locked());
+    }
     if (item_visual) {
         item_visual->set_visible(_is_here() && carry::item_state(item_id) == carry::STATE_HOME);
     }

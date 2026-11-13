@@ -28,12 +28,14 @@ private:
     String inactive_message[TIMELINE_COUNT];
 
     Timeline current_timeline = TIMELINE_PRESENT;
+    Art *slot_visual = nullptr;
     CanvasItem *filled_visual = nullptr;
     Label *name_label = nullptr;
 
     bool _is_filled() const;
     bool _is_powered() const;
     void _update_visual();
+    void _finish_work() override;
 
 protected:
     static void _bind_methods();

@@ -65,7 +65,11 @@ void ItemSocket::_bind_methods() {
 }
 
 void ItemSocket::_ready() {
+    slot_visual = _find_art("SlotVisual");
     filled_visual = Object::cast_to<CanvasItem>(get_node_or_null("FilledVisual"));
+    if (Art *item_art = Object::cast_to<Art>(filled_visual)) {
+        item_art->set_kind(accepts_item);
+    }
     name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
     if (name_label) {
         name_label->set_text(slot_name.to_upper());
@@ -122,6 +126,11 @@ void ItemSocket::interact() {
         return;
     }
 
+    _begin_work(String("INSERTING ") + carry::held_name().to_upper() + String("..."), 0.8);
+}
+
+void ItemSocket::_finish_work() {
+    const String title = slot_name.to_upper();
     carry::set_item_state(accepts_item, carry::STATE_USED);
     carry::release();
     if (GameState *gs = GameState::get_singleton()) {
@@ -148,6 +157,9 @@ void ItemSocket::_on_flag_set(const StringName &flag) {
 }
 
 void ItemSocket::_update_visual() {
+    if (slot_visual) {
+        slot_visual->set_on(_is_filled() && active_in[current_timeline]);
+    }
     if (filled_visual) {
         filled_visual->set_visible(_is_filled() && active_in[current_timeline]);
     }

@@ -84,20 +84,17 @@ position = Vector2(300, 0)
 display_name = "Maintenance Log"
 position = Vector2(-150, -160)
 past_prompt = "Read Maintenance Log"
-past_log_title = "MAINTENANCE LOG — DAY 42"
-past_log_body = "The night shift wants the core fed at 140 percent by tomorrow night. They mean to answer the call.
-The cables were never built for it. All the power goes down whichever cable the selector points at, and only one of the three is sound.  — Okoro, day shift, handing over"
+past_log_title = "MAINTENANCE LOG — 2089"
+past_log_body = "The cable selector sends all the generator's power down one cable, and it can only be turned by hand.
+Only one of the three cables is sound. I have not had time to mark which.  — Okoro"
 present_prompt = "Read Maintenance Log"
-present_log_title = "MAINTENANCE LOG — FINAL ENTRY"
-present_log_body = "Generator shut down by hand. Day 43, 03:10.
-Authorised by: night shift.
-Reason entered: \"So that it cannot be answered.\"
-Handed over to: no one."
+present_log_title = "MAINTENANCE LOG — LAST ENTRY"
+present_log_body = "Generator shut down by hand, 2089.
+Reason entered: \"So the call can never be sent.\""
 future_prompt = "Read Maintenance Log"
-future_log_title = "MAINTENANCE LOG — LIVE"
-future_log_body = "Generator running. Feeding: CORE CHAMBER, 140 percent.
-Restarted by: INVESTIGATOR R., replacement.
-Restarted: today."
+future_log_title = "MAINTENANCE LOG — THREE DAYS FROM NOW"
+future_log_body = "Generator running. Power to: CORE CHAMBER.
+Restarted by: THE INVESTIGATOR, three days ago."
 
 [node name="Generator" parent="." instance=ExtResource("5_generator")]
 position = Vector2(150, -150)
@@ -161,7 +158,7 @@ horizontal_alignment = 1
 position = Vector2(180, 150)
 past_prompt = "Inspect Cable B"
 past_log_title = "CABLE B"
-past_log_body = "Whole. Cold, and not in use. It looks newer than the others."
+past_log_body = "Whole. Cold, and not in use."
 present_prompt = "Inspect Cable B"
 present_log_title = "CABLE B"
 present_log_body = "Whole. Dusty and cold, but undamaged."

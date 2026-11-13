@@ -17,7 +17,7 @@ past_date = "2089"
 present_date = "2119"
 future_date = "2119, three days on"
 
-[node name="ShiftFlash" type="ColorRect" parent="TimelineController"]
+[node name="ShiftFlash" type="ColorRect" parent="TimelineController" unique_id=1642117338]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -26,7 +26,7 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
-[node name="TopBar" type="Panel" parent="TimelineController"]
+[node name="TopBar" type="Panel" parent="TimelineController" unique_id=1496532349]
 anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 64.0
@@ -39,10 +39,11 @@ offset_left = 18.0
 offset_top = 4.0
 offset_right = 18.0
 offset_bottom = 4.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
-text = "PRESENT"
+text = "PRESENT  ·  2119"
 
-[node name="ShiftHint" type="Label" parent="TimelineController"]
+[node name="ShiftHint" type="Label" parent="TimelineController" unique_id=2003889194]
 offset_left = 18.0
 offset_top = 38.0
 offset_right = 18.0
@@ -51,22 +52,31 @@ theme_override_colors/font_color = Color(0.62, 0.7, 0.75, 1)
 theme_override_font_sizes/font_size = 13
 text = "[Shift] / [Space]  shift time      [E]  use      [WASD]  move"
 
-[node name="CarryLabel" type="CarryLabel" parent="TimelineController"]
-visible = false
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -260.0
+[node name="CarrySlot" type="CarrySlot" parent="TimelineController" unique_id=510367522]
+offset_left = 16.0
+offset_top = 84.0
+offset_right = 146.0
+offset_bottom = 224.0
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="TimelineController/CarrySlot" unique_id=936268296]
 offset_top = 6.0
-offset_right = 260.0
-offset_bottom = 32.0
-grow_horizontal = 2
-theme_override_colors/font_color = Color(1, 0.86, 0.3, 1)
-theme_override_font_sizes/font_size = 18
-text = "Carrying: ?"
+offset_right = 130.0
+offset_bottom = 26.0
+theme_override_colors/font_color = Color(0.62, 0.7, 0.75, 1)
+theme_override_font_sizes/font_size = 12
+text = "CARRYING"
 horizontal_alignment = 1
 
-[node name="ShiftBudgetLabel" type="Label" parent="TimelineController"]
+[node name="ItemName" type="Label" parent="TimelineController/CarrySlot" unique_id=28285088]
+offset_top = 108.0
+offset_right = 130.0
+offset_bottom = 134.0
+theme_override_font_sizes/font_size = 17
+text = "NOTHING"
+horizontal_alignment = 1
+
+[node name="ShiftBudgetLabel" type="Label" parent="TimelineController" unique_id=327234621]
 visible = false
 anchors_preset = 5
 anchor_left = 0.5
@@ -80,7 +90,7 @@ theme_override_font_sizes/font_size = 16
 text = "Shifts left: ?"
 horizontal_alignment = 1
 
-[node name="RoomLabel" type="RoomLabel" parent="TimelineController"]
+[node name="RoomLabel" type="RoomLabel" parent="TimelineController" unique_id=1403959548]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -90,10 +100,10 @@ offset_right = -18.0
 offset_bottom = 34.0
 grow_horizontal = 0
 theme_override_font_sizes/font_size = 20
-text = "ROOM"
+text = "ENTRY CHAMBER"
 horizontal_alignment = 2
 
-[node name="GoalLabel" type="GoalLabel" parent="TimelineController"]
+[node name="GoalLabel" type="GoalLabel" parent="TimelineController" unique_id=486976457]
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
@@ -104,32 +114,31 @@ offset_bottom = 58.0
 grow_horizontal = 0
 theme_override_colors/font_color = Color(0.62, 0.7, 0.75, 1)
 theme_override_font_sizes/font_size = 14
-text = "Goal"
+text = "Goal: unlock the door on the right"
 horizontal_alignment = 2
 
-[node name="ShiftTint" type="ShiftTint" parent="."]
+[node name="ShiftTint" type="ShiftTint" parent="." unique_id=1959377156]
 
-[node name="GameState" type="GameState" parent="."]
+[node name="GameState" type="GameState" parent="." unique_id=1674857836]
 
-[node name="SoundBoard" type="SoundBoard" parent="."]
+[node name="SoundBoard" type="SoundBoard" parent="." unique_id=1002311540]
 
-[node name="LogDisplay" parent="." instance=ExtResource("3_logdisplay")]
+[node name="LogDisplay" parent="." unique_id=1892927087 instance=ExtResource("3_logdisplay")]
 
-[node name="StoryCard" parent="." instance=ExtResource("4_storycard")]
+[node name="StoryCard" parent="." unique_id=212280566 instance=ExtResource("4_storycard")]
 intro_title = "ECHOES OF TOMORROW"
-intro_body = "A short game about shifting.
-
-Move:  W A S D  or the arrow keys
+intro_body = "Move:  W A S D  or the arrow keys
 Use and read:  E
 Shift time:  Shift  or  Space
 ---
-Meridian Station ran in three work shifts: day, evening and night.
-In 2089 the night shift ended, and no one came to take over.
+2089. Meridian Station goes silent. All 34 of its crew are gone.
 
-Thirty years later, you are the replacement.
-Your shift starts now."
+2119. You are the investigator sent to find out why.
 
-[node name="RoomManager" type="RoomManager" parent="."]
+You can shift between three times:
+the Past, the Present, and three days into the Future."
+
+[node name="RoomManager" type="RoomManager" parent="." unique_id=216950716]
 player_path = NodePath("../Player")
 
 [node name="Room01" parent="RoomManager" unique_id=931988267 instance=ExtResource("1_room01")]

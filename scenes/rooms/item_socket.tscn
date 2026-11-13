@@ -8,27 +8,25 @@ radius = 36.0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_socket")
 
-[node name="SlotVisual" type="Polygon2D" parent="."]
-color = Color(0.16, 0.17, 0.2, 1)
-polygon = PackedVector2Array(-14, -14, 14, -14, 14, 14, -14, 14)
+[node name="SlotVisual" type="Art" parent="."]
+scale = Vector2(1.3, 1.3)
+kind = "socket"
 
-[node name="FilledVisual" type="Polygon2D" parent="."]
+[node name="FilledVisual" type="Art" parent="."]
 visible = false
-color = Color(1, 0.86, 0.3, 1)
-polygon = PackedVector2Array(0, -8, 8, 0, 0, 8, -8, 0)
 
 [node name="NameLabel" type="Label" parent="."]
 offset_left = -70.0
-offset_top = 18.0
+offset_top = 29.0
 offset_right = 70.0
-offset_bottom = 38.0
+offset_bottom = 49.0
 theme_override_font_sizes/font_size = 12
 text = "SLOT"
 horizontal_alignment = 1
 
 [node name="Highlight" type="Line2D" parent="."]
 visible = false
-points = PackedVector2Array(23.1, 9.6, 9.6, 23.1, -9.6, 23.1, -23.1, 9.6, -23.1, -9.6, -9.6, -23.1, 9.6, -23.1, 23.1, -9.6)
+points = PackedVector2Array(-26, -29, 26, -29, 26, 29, -26, 29)
 closed = true
 width = 2.0
 default_color = Color(1, 1, 1, 0.95)

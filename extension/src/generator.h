@@ -23,11 +23,12 @@ private:
     Dictionary fail_messages;  // state value (String) -> message (String)
 
     Timeline current_timeline = TIMELINE_PRESENT;
-    Polygon2D *generator_visual = nullptr;
+    Art *generator_visual = nullptr;
     Label *state_label = nullptr;
 
     bool _is_running() const;
     void _update_visual();
+    void _finish_work() override;
 
 protected:
     static void _bind_methods();

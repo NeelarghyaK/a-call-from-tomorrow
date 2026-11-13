@@ -1,5 +1,7 @@
 #include "player.h"
 #include "log_display.h"
+#include "work_bar.h"
+#include "work_bar.h"
 #include "story_card.h"
 #include "timeline_controller.h"
 #include <godot_cpp/classes/input.hpp>
@@ -62,7 +64,7 @@ void Player::_physics_process(double delta) {
     // Reading pauses movement so the player cannot wander off mid-text.
     LogDisplay *log = LogDisplay::get_singleton();
     StoryCard *card = StoryCard::get_singleton();
-    if ((log && log->is_open()) || (card && card->is_open())) {
+    if ((log && log->is_open()) || (card && card->is_open()) || WorkBar::busy()) {
         set_velocity(Vector2());
         return;
     }
@@ -75,6 +77,7 @@ void Player::_physics_process(double delta) {
 
 void Player::_process(double delta) {
     if (!Input::get_singleton()->is_action_just_pressed("interact")) return;
+    if (WorkBar::busy()) return;
 
     // One press does one thing: while a card or log is open, "interact"
     // closes it instead of re-triggering the object behind it.
@@ -142,7 +145,7 @@ void Player::_refresh_prompt() {
     LogDisplay *log = LogDisplay::get_singleton();
     StoryCard *card = StoryCard::get_singleton();
     bool log_open = (log && log->is_open()) || (card && card->is_open());
-    if (!current_interactable || log_open) {
+    if (!current_interactable || log_open || WorkBar::busy()) {
         interaction_label->hide();
         return;
     }

@@ -25,7 +25,7 @@ void RelaySwitch::_bind_methods() {
 }
 
 void RelaySwitch::_ready() {
-    relay_visual = Object::cast_to<Polygon2D>(get_node_or_null("RelayVisual"));
+    relay_visual = _find_art("RelayVisual");
     name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
 
     puzzle = Object::cast_to<SequencePuzzle>(get_node_or_null(puzzle_path));
@@ -59,13 +59,20 @@ void RelaySwitch::interact() {
         return;
     }
     if (current_timeline == TIMELINE_PAST) {
-        LogDisplay::present(title, "The evening shift is working at this switch.\nYou cannot use it now.");
+        LogDisplay::present(title, "Under crew control in 2089. It will not respond to you.");
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {
         LogDisplay::present(title, "No power. The switch is dead.");
         return;
     }
+
+    _begin_work("SWITCHING...", 0.45, relay_visual);
+}
+
+void RelaySwitch::_finish_work() {
+    if (!puzzle) return;
+    const String title = display_name + String(" SWITCH");
 
     switch (puzzle->submit(step_id)) {
         case SequencePuzzle::RESULT_ACCEPTED:

@@ -14,9 +14,10 @@ private:
     Timeline current_timeline = TIMELINE_PRESENT;
     bool is_solved = false;
     StringName puzzle_id = "room01_lockdown";
-    Polygon2D *panel_visual = nullptr;
+    Art *panel_visual = nullptr;
 
     void _update_visual();
+    void _finish_work() override;
 
 protected:
     static void _bind_methods();

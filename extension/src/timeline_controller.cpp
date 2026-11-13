@@ -1,4 +1,5 @@
 #include "timeline_controller.h"
+#include "work_bar.h"
 #include "story_card.h"
 #include <godot_cpp/classes/engine.hpp>
 #include <godot_cpp/classes/input.hpp>
@@ -78,6 +79,8 @@ void TimelineController::_process(double delta) {
     // A full-screen card is up: the world is not on screen, so do not change it.
     StoryCard *card = StoryCard::get_singleton();
     if (card && card->is_open()) return;
+    // Something is mid-action: let it finish in the time it started in.
+    if (WorkBar::busy()) return;
 
     cooldown_remaining = shift_cooldown;
     if (shift_budget == 0) {

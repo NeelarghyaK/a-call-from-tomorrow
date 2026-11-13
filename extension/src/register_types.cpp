@@ -18,7 +18,10 @@
 #include "pickup.h"
 #include "item_socket.h"
 #include "activator.h"
-#include "carry_label.h"
+#include "art.h"
+#include "work_bar.h"
+#include "carry_slot.h"
+#include "player_figure.h"
 #include "story_card.h"
 #include "shift_limit.h"
 #include "ending_trigger.h"
@@ -75,7 +78,10 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<Pickup>();
     ClassDB::register_class<ItemSocket>();
     ClassDB::register_class<Activator>();
-    ClassDB::register_class<CarryLabel>();
+    ClassDB::register_class<Art>();
+    ClassDB::register_class<WorkBar>();
+    ClassDB::register_class<CarrySlot>();
+    ClassDB::register_class<PlayerFigure>();
     ClassDB::register_class<StoryCard>();
     ClassDB::register_class<ShiftLimit>();
     ClassDB::register_class<EndingTrigger>();

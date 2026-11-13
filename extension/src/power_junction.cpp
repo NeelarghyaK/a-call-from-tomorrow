@@ -36,6 +36,7 @@ void PowerJunction::_enter_tree() {
 }
 
 void PowerJunction::_ready() {
+    _find_art("JunctionVisual");
     state_label = Object::cast_to<Label>(get_node_or_null("StateLabel"));
 
     TimelineController *tc = TimelineController::get_singleton();

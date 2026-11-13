@@ -52,6 +52,7 @@ void Terminal::_bind_methods() {
 }
 
 void Terminal::_ready() {
+    _find_art("TerminalVisual");
     Label *name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
     if (name_label) {
         name_label->set_text(display_name.to_upper());

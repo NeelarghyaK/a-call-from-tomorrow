@@ -60,7 +60,7 @@ void Activator::_bind_methods() {
 }
 
 void Activator::_ready() {
-    machine_visual = Object::cast_to<Polygon2D>(get_node_or_null("MachineVisual"));
+    machine_visual = _find_art("MachineVisual");
     name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
     if (name_label) {
         name_label->set_text(display_name.to_upper());
@@ -108,6 +108,13 @@ void Activator::interact() {
         return;
     }
 
+    _begin_work("POWERING UP...", 1.6, machine_visual);
+}
+
+void Activator::_finish_work() {
+    GameState *gs = GameState::get_singleton();
+    if (!gs) return;
+    const String title = display_name.to_upper();
     UtilityFunctions::print("[Activator] Puzzle solved: ", puzzle_id);
     gs->set_flag(puzzle_id);
     _update_visual();
@@ -129,6 +136,7 @@ void Activator::_on_timeline_changed(int timeline) {
 void Activator::_update_visual() {
     if (!machine_visual) return;
     bool online = _is_done() && active_in[current_timeline];
+    machine_visual->set_on(online);
     machine_visual->set_color(online
         ? Color(0.0f, 0.8f, 0.4f, 1.0f)     // green — online
         : Color(0.4f, 0.4f, 0.4f, 1.0f));   // grey — offline

@@ -1,4 +1,7 @@
 #include "door.h"
+#include <godot_cpp/classes/interval_tweener.hpp>
+#include <godot_cpp/classes/property_tweener.hpp>
+#include <godot_cpp/classes/tween.hpp>
 #include "game_state.h"
 #include "log_display.h"
 #include "room_manager.h"
@@ -33,7 +36,7 @@ void Door::_bind_methods() {
 }
 
 void Door::_ready() {
-    door_visual = Object::cast_to<Polygon2D>(get_node_or_null("DoorVisual"));
+    door_visual = _find_art("DoorVisual");
 
     GameState *gs = GameState::get_singleton();
     if (gs) {
@@ -75,11 +78,11 @@ String Door::get_prompt_text() const {
 
 void Door::_on_flag_set(const StringName &flag) {
     if (flag == required_flag) {
-        _update_visual();
+        _update_visual(true);
     }
 }
 
-void Door::_update_visual() {
+void Door::_update_visual(bool animate) {
     // State is written out as well as coloured, so it never depends on colour alone.
     Label *name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
     if (name_label) {
@@ -87,6 +90,17 @@ void Door::_update_visual() {
     }
 
     if (!door_visual) return;
+    // Unlocking in front of the player slides the door open; a door that
+    // is already unlocked when the room loads is simply drawn open.
+    const float target = _is_locked() ? 0.0f : 1.0f;
+    if (animate && target > door_visual->get_level()) {
+        Ref<Tween> tween = create_tween();
+        tween->set_trans(Tween::TRANS_SINE);
+        tween->tween_interval(0.15);
+        tween->tween_property(door_visual, NodePath("level"), target, 0.9);
+    } else {
+        door_visual->set_level(target);
+    }
     if (_is_locked()) {
         door_visual->set_color(Color(0.6f, 0.15f, 0.15f, 1.0f));  // red — sealed
     } else {

@@ -149,7 +149,7 @@ Done (step 3 — Room 02 puzzle and first mystery clues):
   Clues: Duty Console PAST ("ARCHIVE first"), PRESENT ("BEACON last"), FUTURE (confirms ends).
 - Room 02 Operations Log terminal carries the first mystery clues (PAST: crew caught a
   distress call dated 30 years + 3 days ahead; PRESENT: record ends Day 43, 0 of 34 crew;
-  FUTURE: the call is sent from this console under Rin's credential). **Story text is a
+  FUTURE: the call is sent from this console by the investigator). **Story text is a
   first draft written by Claude — edit freely in `room_02.tscn`.**
 - `Terminal`: optional per-timeline `*_prompt` property. `Door`: `locked_message` property;
   an unlocked door with no `target_room` shows a message instead of erroring (the door to
@@ -183,7 +183,7 @@ Done (Room 03 — Power and Maintenance, puzzle 3 of 5):
   CONDUIT B. A is visibly ruptured in PRESENT; C looks intact in PRESENT but carries a
   "seam flagged" tag in PAST and is burst in FUTURE. Each wrong route fails differently.
 - Maintenance Log continues the mystery (director shut the generator down "so that it
-  cannot be answered"; FUTURE log records Rin restarting it). **Draft text, edit freely.**
+  the call can never be sent"; FUTURE log records the investigator restarting it). **Draft text, edit freely.**
 - Room 02's bulkhead now leads to Room 03; Room 03's lab door is in place, Room 04 is not.
 - Verified 2026-11-13 with a scripted playthrough of rooms 01 → 02 → 03: 35/35 checks.
 
@@ -196,7 +196,7 @@ Done (shift as the game's verb):
   Present, violet Future) with a short fade. HUD label takes the matching colour, and a
   hint line under it shows the keys.
 - `Player` nudges its camera sideways on every shift and lets it settle back.
-- All room text reworded as shift handover notes; prompts and feedback say "shift".
+- Prompts and feedback say "shift" for changing time, and for nothing else.
 - Fixed: arrow keys were bound with Godot 3 key codes and never worked. Now `KEY_LEFT` etc.
 - Verified 2026-11-13 with scripted runs of main.tscn: shift behaviour 20/20 (including a
   real Shift key event, the cooldown, tint and camera), Room 02 29/29, Room 03 35/35.
@@ -213,7 +213,8 @@ Done (Room 04 — Research Laboratory, puzzle 4 of 5, rule: shift to carry):
   it up and sets `fill_flag`.
 - `Activator : Interactable` — switches on when all `required_flags` are set; until then
   lists what is missing. Sets `puzzle_id`.
-- `CarryLabel : Label` — HUD line "Carrying: X", hidden with empty hands.
+- `CarrySlot : Control` — the inventory: a framed slot on the HUD, left of the room, always
+  visible. Shows the carried item's picture and name, or "NOTHING".
 - Room 04 "Rebuild the array" puzzle (`room04_array`): keycard (Past desk) → card reader
   (Future) → power cell (Future locker) → cell bay (Present); lens (Past case) → lens mount
   (Present); then activate the array in the Present. Three carries across all three times.
@@ -243,17 +244,18 @@ Done (Room 05 — Core Chamber, puzzle 5 of 5, rule: shift under a limit; both e
   minimum. Solution: Future, take fuse → Past, close breaker → Present, take badge →
   Future, badge into cradle reader, take key → Past → Present, key into beacon, activate.
   The trap: taking the badge first fills your hands, so you cannot take the fuse.
-- Endings: with the beacon live, shifting gives "The Shift Is Taken"; signing off at the
-  shift log gives "The Shift Is Over". Both show the number of shifts taken.
-- Opening card: four lines stating the premise, shown before Room 01.
+- Endings: with the transmitter on, shifting gives "The Call Is Sent"; pulling the main
+  switch gives "The Station Stays Silent". Both show the number of shifts taken.
+- Opening card: controls, then the premise and the three times, shown before Room 01.
 - Verified 2026-11-13 with a scripted run that plays the whole game twice, once to each
   ending, including the trap, a reset and leaving mid-puzzle: 58/58 checks. Earlier scripts
   still pass (shift 20/20, Room 02 29/29, Room 03 33/33, Room 04 45/45).
 
 Done (wording and HUD):
-- Crews are named the day, evening and night shift everywhere (never numbered, so a crew
-  is not mistaken for a count of shifts). The player is "the replacement"; "relief" and
-  "relieved" are no longer used. Opening card rewritten to introduce the three work shifts.
+- Text rule: every line either moves the story or is a clue; nothing else is kept. The
+  people who ran the station are "the crew", the player is "the investigator", and
+  "shift" only ever means changing time. Notes are called "Crew Note". The second
+  ending is reached at the Main Switch. Verified 2026-11-14: 203/203 checks.
 - HUD time label now includes the date: `PAST · 2089`, `PRESENT · 2119`,
   `FUTURE · 2119, three days on` (`past_date/present_date/future_date` on
   TimelineController, set in main.tscn).
@@ -328,8 +330,28 @@ Audio:
   noise; no third-party assets). They load as imported resources, or straight from the
   `.wav` if the editor has not imported them yet. A missing file is skipped silently.
 
-Still simple shapes: floors, walls and objects are flat polygons. This is a consistent
-placeholder style, not final art.
+Pictures (all drawn in code, no image files):
+- `art.h/.cpp` — `art::draw(canvas, kind, accent, on)` draws every object and item by name
+  (terminal, note, logbook, panel, door, switch, selector, generator, receiver, transmitter,
+  desk, case, locker, hook, box, reader, socket, fusebox, keyslot; keycard, crystal, battery,
+  fuse, badge, key). `Art : Node2D` is the node that shows one picture; objects set its
+  `color` and `on` to show state (a door draws open or shut, a lamp turns green).
+- `Interactable.art` — per-instance picture name, so two Pickups can be a desk and a locker.
+  Items are drawn from their item id on the spot, in the slot, in the inventory and in the
+  player's hand.
+- `PlayerFigure : Node2D` — the player as a person: faces the way they walk, arms and legs
+  swing, carried item held out to one side. Reads the body's velocity only.
+- Reveals are animated. `WorkBar : Node2D` is a caption and a filling bar over an object
+  (`Interactable::_begin_work` starts it, `_finish_work` runs when it is full). While one
+  is up the player cannot move, use things or shift. Used for: entering the code at the access
+  panel (keys light up), throwing a switch, starting the generator (success or failure is only
+  shown after it has turned over), inserting an item, powering up the receiver and transmitter.
+  `Art.level` (0 to 1) drives the moving part of a picture; a door slides open when its flag
+  is set in front of the player.
+- Verified 2026-11-14: same playthroughs, 203/203 checks, and pictures checked by eye in
+  every room and time.
+
+Still plain: floors and walls are flat rectangles, and the three cables in Room 03 are bars.
 
 - Verified 2026-11-13: full playthrough to both endings 73/73 (also with un-imported
   audio), shift 20/20, Room 02 32/32, Room 03 33/33, Room 04 45/45.
@@ -354,7 +376,7 @@ placeholder style, not final art.
   difficulty (Room 05 allows exactly six shifts), look and sound.
 - Install export templates and run the export (see Phase 9).
 - The game's title is still open.
-- Real art, if wanted: everything is flat shapes.
+- Art, if more is wanted: floors, walls and the Room 03 cables are still plain shapes.
 
 Out of scope: save/load, settings menus, touch controls.
 

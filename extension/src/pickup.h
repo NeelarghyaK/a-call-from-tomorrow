@@ -27,6 +27,7 @@ private:
     String absent_message[TIMELINE_COUNT];
 
     Timeline current_timeline = TIMELINE_PRESENT;
+    Art *spot_visual = nullptr;
     CanvasItem *item_visual = nullptr;
     Label *name_label = nullptr;
 

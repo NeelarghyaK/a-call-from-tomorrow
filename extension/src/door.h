@@ -16,10 +16,10 @@ private:
     StringName spawn_point;
     String destination_name;
     String locked_message = "Sealed. Emergency lockdown is still active.";
-    Polygon2D *door_visual = nullptr;
+    Art *door_visual = nullptr;
 
     bool _is_locked() const;
-    void _update_visual();
+    void _update_visual(bool animate = false);
 
 protected:
     static void _bind_methods();

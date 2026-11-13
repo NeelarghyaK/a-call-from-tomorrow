@@ -81,22 +81,24 @@ position = Vector2(-300, 0)
 position = Vector2(300, 0)
 
 [node name="LabNote" parent="." instance=ExtResource("2_terminal")]
-display_name = "Handover Note"
+art = "note"
+display_name = "Crew Note"
 position = Vector2(-150, -160)
-past_prompt = "Read Handover Note"
-past_log_title = "SHIFT HANDOVER — EVENING TO NIGHT"
-past_log_body = "The receiver is tuned and listening. The spare crystal is in its case. Leave it there.
-My keycard is on the desk if you need the battery locker. Put it back when you are done.  — Ito, evening shift"
-present_prompt = "Read Handover Note"
-present_log_title = "SHIFT HANDOVER — NEVER COLLECTED"
-present_log_body = "The night shift pulled the receiver apart before they went. Its crystal is gone, the spare is broken in its case, and every battery is flat.
-They did not want it to listen again."
-future_prompt = "Read Handover Note"
-future_log_title = "SHIFT HANDOVER"
-future_log_body = "Someone has brought the power back. The battery locker's card reader works again, and one battery inside is fully charged.
-The reader still wants a crew keycard."
+past_prompt = "Read Crew Note"
+past_log_title = "CREW NOTE — 2089"
+past_log_body = "The receiver is running. The spare crystal is in its case.
+My keycard is on the desk. It opens the battery locker.  — Ito"
+present_prompt = "Read Crew Note"
+present_log_title = "CREW NOTE — 2119"
+present_log_body = "Before they left, the crew took the receiver apart so it could never hear the future again.
+Its crystal is gone, the spare is broken in its case, and every battery is flat."
+future_prompt = "Read Crew Note"
+future_log_title = "CREW NOTE — THREE DAYS FROM NOW"
+future_log_body = "The power is back. The battery locker's card reader works again, and one battery inside is charged.
+The reader still needs a crew keycard."
 
 [node name="Desk" parent="." instance=ExtResource("3_pickup")]
+art = "desk"
 position = Vector2(-200, 150)
 item_id = "keycard"
 display_name = "Keycard"
@@ -107,6 +109,7 @@ present_absent_message = "A crew keycard, rusted and blank. No reader would acce
 future_absent_message = "The desk has collapsed. Nothing on it survived."
 
 [node name="LensCase" parent="." instance=ExtResource("3_pickup")]
+art = "case"
 position = Vector2(0, 150)
 item_id = "lens"
 display_name = "Crystal"
@@ -117,6 +120,7 @@ present_absent_message = "The spare crystal lies in its case in pieces."
 future_absent_message = "An empty case, and dust."
 
 [node name="CardReader" parent="." instance=ExtResource("4_socket")]
+art = "reader"
 position = Vector2(130, -170)
 accepts_item = "keycard"
 slot_name = "Card Reader"
@@ -130,6 +134,7 @@ present_inactive_message = "Dead. No power reaches the reader."
 future_active = true
 
 [node name="CellLocker" parent="." instance=ExtResource("3_pickup")]
+art = "locker"
 position = Vector2(270, -170)
 item_id = "cell"
 display_name = "Battery"
@@ -142,6 +147,7 @@ present_absent_message = "Locked, and the reader beside it has no power. Inside,
 future_available = true
 
 [node name="LensMount" parent="." instance=ExtResource("4_socket")]
+art = "socket"
 position = Vector2(150, 150)
 accepts_item = "lens"
 slot_name = "Crystal Slot"
@@ -149,11 +155,12 @@ fill_flag = &"room04_lens"
 empty_message = "Empty. The receiver needs its crystal here."
 fill_message = "The crystal clicks into place."
 filled_message = "A crystal sits here, clean and whole."
-past_inactive_message = "In use. The receiver is running, and the evening shift is watching it."
+past_inactive_message = "In use. The receiver is running, and its own crystal is in the slot."
 present_active = true
 future_inactive_message = "The slot is bent out of shape. Nothing will fit here."
 
 [node name="CellBay" parent="." instance=ExtResource("4_socket")]
+art = "socket"
 position = Vector2(290, 150)
 accepts_item = "cell"
 slot_name = "Battery Slot"
@@ -166,18 +173,19 @@ present_active = true
 future_inactive_message = "The metal contacts have burned away."
 
 [node name="Array" parent="." instance=ExtResource("5_activator")]
+art = "receiver"
 position = Vector2(220, 20)
 display_name = "Receiver"
 puzzle_id = &"room04_array"
 required_flags = PackedStringArray("room04_lens", "room04_cell")
 missing_messages = PackedStringArray("No crystal in the crystal slot.", "No charged battery in the battery slot.")
-success_title = "RECEIVER — REPLAY"
+success_title = "RECEIVER — LAST CALL HEARD"
 success_body = "Last thing received: the distress call.
-The call exists in the Past, the Present and the Future at once. Only someone who has stood in all three could have sent it.
-No one on this crew ever left their own time.
-The Core Chamber door unlocks."
+It was sent from the Core Chamber of this station, three days from now.
+The voice is yours.
+The Core Chamber door slides open."
 done_body = "Replay complete. The Core Chamber is open."
-past_inactive_message = "Running. The evening shift is using it to listen to the future, and only they can work it."
+past_inactive_message = "Running, and listening to the future. Only the crew can work it."
 present_active = true
 future_inactive_message = "Dark. Whatever it was built to hear, it has finished hearing."
 

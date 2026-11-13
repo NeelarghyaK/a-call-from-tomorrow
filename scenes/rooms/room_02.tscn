@@ -85,31 +85,29 @@ sequence = PackedStringArray("archive", "comms", "beacon")
 [node name="OperationsLog" parent="." instance=ExtResource("2_terminal")]
 display_name = "Station Log"
 position = Vector2(-60, -160)
-past_prompt = "Read Operations Log"
-past_log_title = "OPERATIONS LOG — DAY 41"
-past_log_body = "Calibration holds. The receiver is listening forward now, not back.
-At 03:12 it caught a distress call on our own emergency channel. It is dated thirty years and three days from today. The voice is no one on this crew.
-The night shift has sealed the hub until we know who sends it.  — Hale, handing over"
-present_prompt = "Read Operations Log"
-present_log_title = "OPERATIONS LOG — RECORD ENDS"
-present_log_body = "Final entry: Day 43, 03:11.
-The night shift signed off. No one signed on.
-Crew accounted for: 0 of 34."
-future_prompt = "Examine Transmitter"
-future_log_title = "TRANSMITTER — SENDING"
-future_log_body = "DISTRESS CALL — MERIDIAN STATION — REPEATING
-Sent from: this room.
-Operator: INVESTIGATOR R., replacement.
-Message: unreadable."
+past_prompt = "Read Station Log"
+past_log_title = "STATION LOG — 2089"
+past_log_body = "Our receiver can hear the future. Last night it caught a distress call sent from this station, thirty years and three days from now.
+The voice is no one on the crew. We have locked the doors until we know who sends it.  — Hale"
+present_prompt = "Read Station Log"
+present_log_title = "STATION LOG — LAST ENTRY"
+present_log_body = "The log stops two days after the call was heard.
+Crew on the station: 0 of 34."
+future_prompt = "Read Station Log"
+future_log_title = "STATION LOG — THREE DAYS FROM NOW"
+future_log_body = "DISTRESS CALL: SENDING.
+Sent from: Core Chamber.
+Sent by: THE INVESTIGATOR."
 
 [node name="DutyConsole" parent="." instance=ExtResource("2_terminal")]
+art = "note"
 display_name = "Door Instructions"
 position = Vector2(-150, 150)
 past_prompt = "Read Door Instructions"
 past_log_title = "DOOR INSTRUCTIONS"
 past_log_body = "The door to Power and Maintenance unlocks when all three switches in this room are on. They must be turned on in the right order.
-ARCHIVE always goes first. Nothing else will stay on without it.
-(Someone has torn off the rest of the card.  — Hale)"
+ARCHIVE always goes first.
+The rest of the card is torn off."
 present_prompt = "Read Door Instructions"
 present_log_title = "DOOR INSTRUCTIONS — ERROR REPORT"
 present_log_body = "The door did not unlock.
@@ -119,7 +117,7 @@ future_prompt = "Read Door Instructions"
 future_log_title = "DOOR INSTRUCTIONS"
 future_log_body = "Door: UNLOCKED.
 Last order used: ARCHIVE > ##### > ALARM
-... display failing ..."
+The middle name is scratched out."
 
 [node name="RelayComms" parent="." instance=ExtResource("3_relay")]
 position = Vector2(80, 160)

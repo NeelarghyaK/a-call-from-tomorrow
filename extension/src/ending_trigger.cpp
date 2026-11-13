@@ -31,6 +31,7 @@ void EndingTrigger::_bind_methods() {
 }
 
 void EndingTrigger::_ready() {
+    _find_art("SpotVisual");
     name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
     if (name_label) {
         name_label->set_text(spot_name.to_upper());

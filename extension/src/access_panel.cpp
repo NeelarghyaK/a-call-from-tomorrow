@@ -20,7 +20,7 @@ void AccessPanel::_bind_methods() {
 }
 
 void AccessPanel::_ready() {
-    panel_visual = get_node<Polygon2D>("PanelVisual");
+    panel_visual = _find_art("PanelVisual");
 
     // The room is re-instantiated on every visit, so restore from global state.
     GameState *gs = GameState::get_singleton();
@@ -39,33 +39,36 @@ void AccessPanel::_ready() {
 
 void AccessPanel::interact() {
     if (is_solved) {
-        LogDisplay::present("ACCESS PANEL", "Lockdown already disabled.");
+        LogDisplay::present("ACCESS PANEL", "The lockdown is already lifted.");
         return;
     }
 
     switch (current_timeline) {
         case TIMELINE_PAST:
-            UtilityFunctions::print("[AccessPanel] Puzzle solved: ", puzzle_id);
-            LogDisplay::present("ACCESS PANEL",
-                "Emergency lockdown disabled.\nDoor to the Operations Hub unsealed.");
-            is_solved = true;
-            if (GameState *gs = GameState::get_singleton()) {
-                gs->set_flag(puzzle_id);
-            }
-            _update_visual();
-            emit_signal("puzzle_solved");
+            _begin_work("ENTERING CODE...", 1.4, panel_visual);
             break;
         case TIMELINE_PRESENT:
             LogDisplay::present("ACCESS PANEL",
-                "System offline.\nThis panel was functional before the incident. "
-                "Shift to an earlier time.");
+                "No power. This panel last worked in 2089.");
             break;
         case TIMELINE_FUTURE:
-            LogDisplay::present("ACCESS PANEL", "Panel destroyed beyond recovery.");
+            LogDisplay::present("ACCESS PANEL", "Smashed. It will never work again.");
             break;
         default:
             break;
     }
+}
+
+void AccessPanel::_finish_work() {
+    UtilityFunctions::print("[AccessPanel] Puzzle solved: ", puzzle_id);
+    is_solved = true;
+    if (GameState *gs = GameState::get_singleton()) {
+        gs->set_flag(puzzle_id);
+    }
+    _update_visual();
+    emit_signal("puzzle_solved");
+    LogDisplay::present("ACCESS PANEL",
+        "Code accepted. Lockdown lifted.\nThe door to the Operations Hub slides open.");
 }
 
 String AccessPanel::get_prompt_text() const {

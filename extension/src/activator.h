@@ -29,11 +29,12 @@ private:
     String inactive_message[TIMELINE_COUNT];
 
     Timeline current_timeline = TIMELINE_PRESENT;
-    Polygon2D *machine_visual = nullptr;
+    Art *machine_visual = nullptr;
     Label *name_label = nullptr;
 
     bool _is_done() const;
     void _update_visual();
+    void _finish_work() override;
 
 protected:
     static void _bind_methods();

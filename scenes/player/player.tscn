@@ -12,15 +12,8 @@ z_index = 5
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_player")
 
-[node name="Body" type="Polygon2D" parent="."]
-color = Color(0, 1, 1, 1)
-polygon = PackedVector2Array(0, -14, 14, 0, 0, 14, -14, 0)
-
-[node name="BodyOutline" type="Line2D" parent="."]
-points = PackedVector2Array(0, -14, 14, 0, 0, 14, -14, 0)
-closed = true
-width = 2.0
-default_color = Color(1, 1, 1, 0.9)
+[node name="Figure" type="PlayerFigure" parent="."]
+scale = Vector2(1.3, 1.3)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 top_level = true
@@ -34,9 +27,9 @@ shape = SubResource("CircleShape2D_zone")
 
 [node name="InteractionLabel" type="Label" parent="."]
 offset_left = -200.0
-offset_top = -50.0
+offset_top = -76.0
 offset_right = 200.0
-offset_bottom = -24.0
+offset_bottom = -50.0
 theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.05, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 16

@@ -22,11 +22,12 @@ The player must investigate environmental clues, solve logical puzzles, reconstr
 
 The game's defining feature, and its only special verb, is the **shift**: the same physical location exists in the Past, the Present and the Future, and the player shifts between them. Shifting reveals different objects, clues and puzzle conditions.
 
-The word carries three meanings that reinforce each other, and no more:
+The word carries two meanings that reinforce each other, and no more:
 
 1. **The verb.** Changing time is called *shifting* everywhere the player can read it, and it is done with the Shift key.
-2. **The work shift.** The station's crew worked in three shifts: day, evening and night. The player arrives as the replacement for a night shift that nobody ever took over from.
-3. **The colour shift.** The Past is red-shifted (amber), the Future blue-shifted (violet), and every shift visibly slides and tints the room.
+2. **The colour shift.** The Past is red-shifted (amber), the Future blue-shifted (violet), and every shift visibly slides and tints the room.
+
+"Shift" is never used for anything else in the game. In particular it is never used for a crew's working hours, so the word always means one thing to the player.
 
 The experience should prioritize:
 - An intriguing mystery with a coherent, layered storyline.
@@ -95,11 +96,9 @@ Keep the architecture extensible where inexpensive, but implement only what the 
 
 ## 3.1 Premise
 
-In 2089 Meridian, a research station studying temporal phenomena, vanishes from the record.
+In 2089 the crew of Meridian Station built a receiver that could hear the future. It caught a distress call sent from the station itself, thirty years and three days ahead, in a voice that belonged to none of them. They shut the station down so that the call could never be sent, and left.
 
-Its crew worked in three shifts: day, evening and night. On the station's last night the night shift caught a distress call from the future on the station's own emergency channel, and shut the station down so that the call could never be answered. Then the shift ended, and nobody came to take over.
-
-Thirty years later the player, **Rin**, arrives as that replacement. Inside, the station does not sit in one time: Rin can **shift** between its Past, its Present and its Future. Room by room, the handover notes the crew left behind reveal that the distress call was sent by Rin.
+In 2119 the player arrives as the investigator sent to find out why the station went silent. Inside, the station does not sit in one time: the player can **shift** between its Past (2089), its Present (2119) and its Future (three days on). Room by room, what the crew left behind reveals that the distress call is sent by the investigator.
 
 The story is deliberately small. It asks who sent the call, and whether it should be sent.
 
@@ -107,36 +106,37 @@ The story is deliberately small. It asks who sent the call, and whether it shoul
 
 The story should answer the following questions through gameplay:
 
-- What did the night shift hear?
+- What did the crew hear?
 - Why did they shut the station down?
 - Who sends the call?
-- What must Rin decide?
+- What must the player decide?
 
 Do not reveal the answers in exposition. Let players infer them by comparing what a room says in different times.
 
 ## 3.3 Narrative delivery
 
-Almost all text is a **shift handover note**: a few lines left by one crew shift for the next. Players already understand the format, so it needs no explanation, and it keeps every log short.
+**No filler.** Every line the player can read does one of two jobs: it moves the story forward, or it is a clue to the puzzle in that room. A line that does neither is cut. Atmosphere comes from how a room looks in each time, not from extra sentences.
 
-The game opens on a single text card, a few lines on a black screen, dismissed with a key press:
+Text comes from a small number of sources: a crew note or a log in each room, which reads differently in each time, and the one-line responses of the objects themselves.
 
-> Meridian Station ran in three work shifts: day, evening and night.
-> In 2089 the night shift ended, and no one came to take over.
-> Thirty years later, you are the replacement.
-> Your shift starts now.
+The game opens on a text card on a black screen, dismissed with a key press. The first page gives the controls. The second gives the premise and the three times:
 
-It states who the player is, and that "shift" also means a crew's working hours, and nothing more. It does not explain the shift (Room 1 teaches it) or mention the call (the rooms reveal it). Each ending is delivered on the same kind of card.
+> 2089. Meridian Station goes silent. All 34 of its crew are gone.
+> 2119. You are the investigator sent to find out why.
+> You can shift between three times: the Past, the Present, and three days into the Future.
+
+It does not mention the call (the rooms reveal it). Each ending is delivered on the same kind of card.
 
 Use a combination of:
 
-- Handover notes and terminal readouts that differ in each time.
+- Crew notes and logs that differ in each time.
 - Changes in a room's appearance across times.
 - Puzzle feedback that reveals something.
 - One explicit choice, at the end.
 
-Avoid text dumps. A note should fit on screen without scrolling.
+A note should fit on screen without scrolling, and is usually two lines.
 
-**Wording.** The crews are always called the day shift, the evening shift and the night shift, never numbered, so that a crew is not mistaken for a count of shifts taken. The player is "the replacement". Avoid "relief" and "relieved", which read as an emotion.
+**Wording.** The people who ran the station are "the crew". The player is "the investigator". The three times are always "the Past", "the Present" and "the Future", with dates where a date helps (2089, 2119, three days from now).
 
 **Plain names.** Every object is named with a word a player already knows, and its name says what it does: switch, cable, battery, key box, fuse box, receiver, transmitter. Do not use technical or nautical terms (relay, conduit, bulkhead, beacon, array, breaker, cradle). A player should never have to work out what a thing is before working out the puzzle. The same rule applies to feedback: "Wrong order. All three switches have turned off." and not "Sequence fault."
 
@@ -144,8 +144,8 @@ Avoid text dumps. A note should fit on screen without scrolling.
 
 The game has two endings, decided in the Core Chamber by the mechanic itself and not by a menu:
 
-- **Take the shift.** The player shifts one last time. The call is sent, and the loop closes.
-- **End the shift.** The player refuses to shift, and signs off at the shift log instead. The call is never sent.
+- **Send the call.** The player shifts one last time. The call goes out into the Past, the crew hears it and shuts the station down, and thirty years later an investigator is sent. The loop closes.
+- **Stay silent.** The player refuses to shift, and pulls the station's main switch instead. The call is never sent, the crew never hears it, and nobody is ever sent to investigate.
 
 Each ending card shows how many times the player shifted.
 
@@ -183,7 +183,7 @@ The screen always shows:
 - The current time and when it is: `PAST · 2089`, `PRESENT · 2119`, `FUTURE · 2119, three days on`. The dates confirm, without comment, that the call "thirty years and three days" ahead comes from the Future the player can stand in.
 - The name of the current room, and under it the room's goal in one plain line ("Goal: unlock the door on the right"), which changes once the goal is met.
 - The keys for shifting.
-- What the player is carrying, when they are carrying something.
+- An inventory slot, always on screen: a picture and the name of the one item the player is carrying, or "NOTHING". The carried item is also drawn in the player's hand.
 - Shifts left, in a room that limits them.
 
 In the room itself, every object has its name written under it, doors show where they lead and whether they are locked, and the object the player can use right now is outlined. State is always written in words as well as shown in colour.
@@ -352,22 +352,22 @@ Avoid large empty spaces and unnecessary corridors.
 ### Room 1 — Entry Chamber
 
 - Introduce movement, interaction and the shift.
-- First handover note: no one came to take over.
+- First crew note: the door is locked down, and its panel only worked in 2089.
 - Rule taught: shift to act.
 
 ### Room 2 — Operations Hub
 
-- The night shift heard a call from the future and sealed the hub.
+- The crew heard a distress call from the future and locked the doors. The Future shows who sends it.
 - Rule taught: shift to read.
 
 ### Room 3 — Power and Maintenance
 
-- The generator was shut down "so that it cannot be answered". The Future records Rin restarting it.
+- The generator was shut down "so the call can never be sent". The Future records the investigator restarting it.
 - Rule taught: shift to cause.
 
 ### Room 4 — Research Laboratory
 
-- What the station was built to do, and why the call can only come from someone who was never on the crew.
+- The crew took the receiver apart so it could never hear the future again. Rebuilt, it replays the call: the voice is the player's.
 - Rule taught: shift to carry.
 
 ### Room 5 — Core Chamber
@@ -818,7 +818,7 @@ Acceptance criteria:
 ## Phase 6 — Complete gameplay
 
 Goals:
-- Make shifting the game's verb: Shift key, cooldown, world tint, handover-note text.
+- Make shifting the game's verb: Shift key, cooldown, world tint, and text that says "shift".
 - Build Room 3 (shift to cause), Room 4 (shift to carry) and Room 5 (shift under a limit).
 - Implement the final choice and both endings.
 
