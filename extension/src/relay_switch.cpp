@@ -54,12 +54,13 @@ void RelaySwitch::interact() {
 
     const String title = display_name + String(" SWITCH");
 
-    if (puzzle->is_solved()) {
-        LogDisplay::present(title, "On. The door is unlocked.");
+    // What is done in the Present never reaches back into the Past.
+    if (current_timeline == TIMELINE_PAST) {
+        LogDisplay::present(title, "Under crew control in Year 2089. It will not respond to you.");
         return;
     }
-    if (current_timeline == TIMELINE_PAST) {
-        LogDisplay::present(title, "Under crew control in 2089. It will not respond to you.");
+    if (puzzle->is_solved()) {
+        LogDisplay::present(title, "On. The door is unlocked.");
         return;
     }
     if (current_timeline == TIMELINE_FUTURE) {
@@ -97,13 +98,9 @@ String RelaySwitch::get_prompt_text() const {
     // String::utf8: the const char* constructor decodes as Latin-1 and mangles "—".
     // (godot-cpp's String + "literal" is ambiguous, hence the explicit String(...)s.)
     const String label = display_name + String::utf8(" Switch — ");
+    if (current_timeline == TIMELINE_PAST) return label + String("In Use");
     if (puzzle && puzzle->is_solved()) return label + String("All On");
-
-    switch (current_timeline) {
-        case TIMELINE_PAST:   return label + String("In Use");
-        case TIMELINE_FUTURE: return label + String("No Power");
-        default:              break;
-    }
+    if (current_timeline == TIMELINE_FUTURE) return label + String("No Power");
     if (_is_active()) return label + String("On");
     return "Turn On " + display_name + String(" Switch");
 }
@@ -120,10 +117,10 @@ void RelaySwitch::_on_puzzle_state_changed() {
 void RelaySwitch::_update_visual() {
     if (name_label) {
         String state;
-        if (puzzle && puzzle->is_solved()) {
-            state = "ON";
-        } else if (current_timeline == TIMELINE_PAST) {
+        if (current_timeline == TIMELINE_PAST) {
             state = "IN USE";
+        } else if (puzzle && puzzle->is_solved()) {
+            state = "ON";
         } else if (current_timeline == TIMELINE_FUTURE) {
             state = "NO POWER";
         } else {
@@ -134,10 +131,10 @@ void RelaySwitch::_update_visual() {
 
     if (!relay_visual) return;
 
-    if (puzzle && puzzle->is_solved()) {
-        relay_visual->set_color(Color(0.0f, 0.8f, 0.4f, 1.0f));    // green — synchronised
-    } else if (current_timeline == TIMELINE_PAST) {
+    if (current_timeline == TIMELINE_PAST) {
         relay_visual->set_color(Color(0.85f, 0.6f, 0.15f, 1.0f));  // amber — crew controlled
+    } else if (puzzle && puzzle->is_solved()) {
+        relay_visual->set_color(Color(0.0f, 0.8f, 0.4f, 1.0f));    // green — synchronised
     } else if (current_timeline == TIMELINE_FUTURE) {
         relay_visual->set_color(Color(0.18f, 0.16f, 0.22f, 1.0f)); // near black — dead
     } else if (_is_active()) {

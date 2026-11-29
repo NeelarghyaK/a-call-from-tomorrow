@@ -1,0 +1,170 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/rooms/door.tscn" id="1_door"]
+[ext_resource type="PackedScene" uid="uid://bterm1nalsc3n" path="res://scenes/rooms/terminal.tscn" id="2_terminal"]
+[ext_resource type="PackedScene" path="res://scenes/rooms/crate.tscn" id="3_crate"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hwall"]
+size = Vector2(800, 24)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
+size = Vector2(24, 500)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_lever"]
+radius = 36.0
+
+[node name="Room" type="Node2D"]
+metadata/display_name = "Storage Bay"
+metadata/goal = "Goal: hold down both floor plates"
+metadata/goal_flag = "storage_plates"
+metadata/goal_done = "Both plates held. Door on the right is open."
+
+[node name="Floor" type="Polygon2D" parent="."]
+color = Color(0.2, 0.24, 0.22, 1)
+polygon = PackedVector2Array(400, 250, -400, 250, -400, -250, 400, -250)
+
+[node name="FloorGrid" type="FloorGrid" parent="."]
+
+[node name="NorthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NorthWall"]
+position = Vector2(0, -250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="NorthWall"]
+position = Vector2(0, -250)
+color = Color(0.5, 0.6, 0.54, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="SouthWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SouthWall"]
+position = Vector2(0, 250)
+shape = SubResource("RectangleShape2D_hwall")
+
+[node name="WallVisual" type="Polygon2D" parent="SouthWall"]
+position = Vector2(0, 250)
+color = Color(0.5, 0.6, 0.54, 1)
+polygon = PackedVector2Array(-400, -12, 400, -12, 400, 12, -400, 12)
+
+[node name="EastWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EastWall"]
+position = Vector2(400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="EastWall"]
+position = Vector2(400, 0)
+color = Color(0.5, 0.6, 0.54, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="WestWall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WestWall"]
+position = Vector2(-400, 0)
+shape = SubResource("RectangleShape2D_vwall")
+
+[node name="WallVisual" type="Polygon2D" parent="WestWall"]
+position = Vector2(-400, 0)
+color = Color(0.5, 0.6, 0.54, 1)
+polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
+
+[node name="Backdrop" type="Backdrop" parent="."]
+seed = 47
+
+[node name="DoorToLab" parent="." instance=ExtResource("1_door")]
+position = Vector2(-380, 0)
+target_room = "res://scenes/rooms/room_04.tscn"
+spawn_point = &"SpawnFromCore"
+destination_name = "Research Laboratory"
+
+[node name="SpawnFromLab" type="Marker2D" parent="."]
+position = Vector2(-288, 0)
+
+[node name="SpawnFromCore" type="Marker2D" parent="."]
+position = Vector2(288, 0)
+
+[node name="CrateRoom" type="CrateRoom" parent="."]
+layout = PackedStringArray("........#...", "...X....#.Y.", "...c...##...", "...c...Ag...", ".......##r..", "........#..2", "........#...")
+goal_flag = &"storage_plates"
+state_key = "storage"
+reset_spawn = NodePath("../SpawnFromLab")
+
+[node name="SteelCrate" parent="CrateRoom" instance=ExtResource("3_crate")]
+symbol = "X"
+display_name = "Steel Crate"
+look = "steel"
+past_movable = true
+present_movable = false
+present_stuck_message = "Rusted to the floor. It has not moved since Year 2089.
+Wherever it stood in the Past, it stands now."
+future_movable = false
+future_stuck_message = "Rusted to the floor. It has not moved since Year 2089."
+
+[node name="WoodenCrate" parent="CrateRoom" instance=ExtResource("3_crate")]
+symbol = "Y"
+display_name = "Wooden Crate"
+look = "wood"
+past_movable = false
+past_stuck_message = "Strapped to the floor by the crew. The straps are new and will not give."
+present_movable = true
+future_movable = false
+future_stuck_message = "The floor has buckled around it. It will not move."
+
+[node name="ResetLever" type="CrateReset" parent="CrateRoom"]
+position = Vector2(-352, 184)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CrateRoom/ResetLever"]
+shape = SubResource("CircleShape2D_lever")
+
+[node name="LeverVisual" type="Art" parent="CrateRoom/ResetLever"]
+kind = "switch"
+color = Color(0.85, 0.3, 0.25, 1)
+
+[node name="NameLabel" type="Label" parent="CrateRoom/ResetLever"]
+offset_left = -50.0
+offset_top = 16.0
+offset_right = 50.0
+offset_bottom = 34.0
+theme_override_font_sizes/font_size = 11
+text = "RESET LEVER"
+horizontal_alignment = 1
+
+[node name="Highlight" type="Line2D" parent="CrateRoom/ResetLever"]
+visible = false
+points = PackedVector2Array(-18, -20, 18, -20, 18, 20, -18, 20)
+closed = true
+width = 2.0
+default_color = Color(1, 1, 1, 0.95)
+
+[node name="StorageNote" parent="." instance=ExtResource("2_terminal")]
+art = "note"
+display_name = "Crew Note"
+position = Vector2(-32, 136)
+past_prompt = "Read Crew Note"
+past_log_title = "CREW NOTE — Year 2089"
+past_log_body = "The Core Chamber door opens only while both floor plates are held down.
+We have strapped the wooden crate to the floor and locked the gate. He must never reach the core.  — Captain Hale"
+present_prompt = "Read Crew Note"
+present_log_title = "CREW NOTE — Year 2119"
+present_log_body = "A crate pushed in the Past is still there in the Present and the Future.
+A crate pushed in the Present changes nothing in the Past."
+future_prompt = "Read Crew Note"
+future_log_title = "NOTE — IN RIN'S HANDWRITING"
+future_log_body = "The floor under the first plate falls in. A crate standing on it drops and wedges, and I walked across."
+
+[node name="DoorToCore" parent="." instance=ExtResource("1_door")]
+position = Vector2(380, 0)
+required_flag = &"storage_plates"
+target_room = "res://scenes/rooms/room_05.tscn"
+spawn_point = &"SpawnFromLab"
+destination_name = "Core Chamber"
+locked_message = "Locked. It opens only while both floor plates are held down."
+
+[node name="StoryEnter" type="StoryMoment" parent="."]
+moment_id = &"story_storage_enter"
+text = "# SIGN ON THE WALL
+\"Core Chamber closed by order of Captain Hale.\"
+---
+# RIN
+\"Mom, what were you hiding?\""

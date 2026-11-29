@@ -13,6 +13,7 @@ class PlayerFigure : public Node2D {
 private:
     int facing = 0;      // 0 down, 1 up, 2 left, 3 right
     float phase = 0.0f;  // walk cycle, radians
+    float time = 0.0f;   // seconds, for idle motion
 
 protected:
     static void _bind_methods();

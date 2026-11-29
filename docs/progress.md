@@ -1,13 +1,13 @@
-# Development Progress — Echoes of Tomorrow
+# Development Progress — A Call from Tomorrow
 
-Last updated: 2026-11-13
+Last updated: 2026-11-29
 
 ---
 
 ## Current status
 
 **Phases 0–8 built; Phase 9 (export) is prepared but blocked.** All five rooms are
-playable from the title page to either ending, with a fixed camera, a HUD bar, labelled
+playable from the title page to the ending, with a fixed camera, a HUD bar, labelled
 objects and sound. Verified by scripted playthroughs; a first hand playtest reached Room 02.
 
 Active branch: `feature/phase5-room-progression`  
@@ -325,8 +325,16 @@ Screen:
 Audio:
 - `SoundBoard : Node` in main.tscn plays every sound by listening to existing signals
   (shift, refused shift, log opened, flag set, item picked up or put down, room changed).
-  No gameplay class refers to audio. A looping low hum plays throughout.
-- Sounds are `.wav` files in `assets/audio/`, synthesised by `tools/make_sounds.py` (sine waves and
+  No gameplay class refers to audio. A low hum loops throughout. Music is kept for the
+  end: it fades in when `music_flag` (`call_sent`) is set. Their volumes, the
+  effects and the voice signal are set separately on the SoundBoard node.
+- A sound can be an `.ogg`, `.mp3` or `.wav`, used in that order if there are several. To
+  replace one, add a file with the same name, such as `music.ogg`.
+- `page_turned` (StoryCard and LogDisplay) plays a soft tap, lower for Back. `crate_pushed`
+  (CrateRoom) plays a rubbing sound, only when a crate really moves.
+- `tools/make_music.py` (needs numpy) makes `music`, `shift`, `radio`, `door`, `page` and `push`.
+  Give it names to make only those, so that it does not replace the others.
+- The other sounds are `.wav` files in `assets/audio/`, synthesised by `tools/make_sounds.py` (sine waves and
   noise; no third-party assets). They load as imported resources, or straight from the
   `.wav` if the editor has not imported them yet. A missing file is skipped silently.
 
@@ -351,14 +359,135 @@ Pictures (all drawn in code, no image files):
 - Verified 2026-11-14: same playthroughs, 203/203 checks, and pictures checked by eye in
   every room and time.
 
-Still plain: floors and walls are flat rectangles, and the three cables in Room 03 are bars.
+Room look and character (verified 2026-11-14, 203/203 checks, pictures checked by eye):
+- `pen.h` holds the shared palette and drawing helpers used by every drawing file.
+- `person.cpp` draws the player: silver hair with a cyan streak, goggles on the forehead, a
+  red scarf that trails and waves, a dark coat. Front, back and side views; walks, breathes
+  and blinks when idle, and raises an arm while a working bar is up.
+- `Backdrop : Node2D` (one per room, `seed` differs per room) draws worn tiles, wall panels,
+  shadows and ceiling lamps, and what each time adds: Past is lit and clean; Present is dark,
+  cracked and littered; Future has the same cracks glowing, drifting shards and ripples.
+- `Decor : Node2D` is furniture that is only looked at (plant, crates, machines, shelf,
+  barrel, chair, lamp, desk). It changes with the time, has no label and no collision, and
+  sits under each room's `Decor` node. No puzzle depends on any of it.
+- The Present now has a cold tint, so the three times are amber, cold blue and violet.
+
+Storage Bay (`scenes/rooms/room_storage.tscn`, between the laboratory and the core):
+- `CrateRoom : Node2D` lays a room out on a 12 x 7 grid from `layout` strings and owns the
+  rules. `Crate : Interactable` is pushed one square with E, straight away from the player.
+  A push at one time also moves the crate in every later time, never an earlier one, and
+  is refused if the square is taken in a later time. Positions live in GameState
+  (`storage_X`, `storage_Y`), so they survive leaving the room. `CrateReset` is the lever.
+- `TimelineController::set_shift_guard`: a room can refuse a shift. The Storage Bay refuses
+  one when the player stands where something solid is in the time being entered.
+- Layout: a wall splits the room, with one corridor. The first plate is in the corridor,
+  and that square has fallen in by the Future. A gate closes the corridor in the Past.
+  The steel crate moves only in the Past; the wooden crate (east side) only in the Present.
+- Solution: Past, push the steel crate east along the top, down, and east onto the first
+  plate. In the Present it now blocks the corridor; in the Future it has dropped into the
+  gap and is a bridge. Cross it in the Future, shift round to the Present on the east
+  side, push the wooden crate east then south onto the second plate.
+- `tools/crate_solver.py` checks a layout with the game's rules (this one: 17 moves, 6
+  shifts, and no solution that avoids the bridge was shorter).
+- Fixed in `Player`: when the object in reach moved away, anything else still in reach
+  (a door beside a crate) lost its prompt until the player stepped out and back.
+- Verified 2026-11-14: Storage Bay 37/37; full game to both endings 73/73 through the new
+  room; shift 20/20, Room 02 32/32, Room 03 33/33, Room 04 45/45.
+
+Two rules applied to every room (game-design 4.4, rules 14 and 15):
+- `Door` is the one exception: it opens in whichever time it was unlocked in, and once
+  open it is open in all three times.
+- Effects only run forward. `RelaySwitch` in the Past is unchanged by a Present solve.
+  `Pickup` works out the item's own time: earlier times keep their original text, later
+  times show the spot empty ("You took the X from here, and you are carrying it" while
+  held). A locker unlocked in one time is not drawn open in the others.
+- Verified 2026-11-14: new rules check 15/15; Research Laboratory 46/46 (the emptied case
+  added); the other scripts unchanged and passing, full game to both
+  endings included.
+
+Softer, more solid artwork (still drawn in code, no image files):
+- `pen.h`: a `box` now has rounded corners, is lit from above (lighter at the top, darker
+  at the bottom, a highlight on the top edge) and has a soft outline tinted with its own
+  colour. `ball` is shaded with a highlight. New `shade` (rounded, top-to-bottom colour),
+  `shadow` (soft floor shadow) and `block` (a solid seen from slightly above: a lit top
+  face over a darker front face). Every picture uses these, so all of them changed at once.
+- Redrawn with a top face and a floor shadow: desk, crystal case, battery locker, key box,
+  both crates, the cargo stacks and wall blocks in the Storage Bay, and the decorative
+  crates, drums and desks.
+- Verified 2026-11-14: all seven scripts pass on this build; pictures checked by eye.
+
+Still plain: the three cables in Room 03 are bars.
 
 - Verified 2026-11-13: full playthrough to both endings 73/73 (also with un-imported
   audio), shift 20/20, Room 02 32/32, Room 03 33/33, Room 04 45/45.
 
+Story of Rin and his mother, with one ending (2026-11-29). See game-design 3.1 to 3.4.
+It replaces both earlier endings, and the main switch is gone.
+- `story_text.h`: the text format shared by the story card and the log display. A line
+  with only "---" starts a new page, and "# Name" at the top of a page is its title.
+- `StoryMoment : Node`: story shown automatically, once, when the room loads, a flag is set
+  or a time is entered. It waits for any message already on screen.
+- `LogDisplay::show_story` / `advance`: text with pages. Shifting is held until it is read.
+- `StoryCard::show_pages`: words written [[like this]] start hidden and appear one by one.
+- `Activator` has a `followup_*` action ("Send the Call"), used once it is on.
+- `TimelineController::set_next_shift`: sends the next shift to one particular time, once.
+- `Reunion : Interactable`: the last shift, Mom, the conversation and the photo. Progress is
+  in the flags `call_sent`, `said_goodbye` and `photo_taken`.
+- `EndingTrigger` is now the Way Out door. `Door` has a `block_flag`, used to stop the player
+  leaving the Core Chamber once the call is sent. `goal_steps` gives a room several goals.
+- `art::draw_young_rin`: Rin at six, for the photo at the end. In Hale's saved message, the
+  call she repeats is now a page of its own, with the UNKNOWN portrait.
+- `art::draw_mother`, the "photo" picture and `radio.wav`, which plays on "RADIO" pages.
+- `ShiftLimit` no longer holds an ending. Going back into the finished Core Chamber now
+  returns the player to the Present. Before the last step, they could have been stranded
+  in another time with no shifts left.
+- Room 03: the Past log says "Only one of the three cables is correct". The hint is only
+  in that log, by choice.
+- Verified: story script 98/98 (opening to the restart after the ending), Core Chamber reset
+  and six-shift solution 8/8, and pictures checked by eye. The older full playthrough
+  scripts were not run. They expect the old endings, and need updating.
+
+Years, Back and the test menu (2026-11-29):
+- Years shown to the player are written "Year 2089" and "Year 2119".
+- Q (input action "back") goes back a page in `LogDisplay` and `StoryCard`. Both now keep
+  their pages. A page seen before makes no sound again and keeps its gold words.
+- `TestMenu : CanvasLayer` (`scenes/ui/test_menu.tscn`), for testing only. F2 opens it and
+  pauses the game. P passes the current level: its solved-puzzle story is shown, then the
+  game moves on. 1 to 6 clear all progress, solve the earlier levels and start that level.
+  Its `levels()` table lists what each level saves: update it when a puzzle's flags change.
+- The password is the first line of `test_password.txt`, which is ignored by Git and left
+  out of exports. With no such file, or in a release build, F2 does nothing.
+- Verified: new script 66/66 (Back, wrong and right password, pause, passing all six levels,
+  jumping to each level, leaving in the middle of the talk with Mom). Story 98/98 and Core
+  Chamber 8/8 still pass. F2 checked with no password file. Not tested in a release build.
+
+Title, story and ending design (2026-11-29). See game-design 3.3.
+- `story_text.h` now parses each page into a `Page`. As well as "# Title", a page can begin
+  with `@scene name`, `@wave 0.6` and `@face name`. The file lists what they do.
+- `StoryScene : Control`: the animated pictures. The scene names are listed in its header.
+  All of each picture fits in any window shape, and the background fills the extra space.
+- `VoiceWave : Control` and `art::draw_wave`: the sound wave, used on both the story card and
+  the log display. `story_text::gaps` works out where it breaks from the text itself.
+- `Portrait : Control`: rin, mom, hale (Mom, under her crew name) and unknown.
+- `StoryCard`: new layout, typed text, waits for the white flash to fade, and scales with the
+  window. On the title, the shift key only changes the picture. It does not shift the game
+  or count as a shift.
+- `LogDisplay`: has a portrait and a wave. A page with no title keeps the ones before it.
+  Ordinary logs are never parsed.
+- The radio sound now plays for any voice message with a glitch above 0. It is a heartbeat.
+- `space_art.h/.cpp`: the station (the "Time Engine" design), the rockets and the lost ship. They
+  are drawn as round shapes with light and shadow, and `StoryScene` draws everything else.
+  The station and ships from before this are kept in `extension/old_designs/`, which is not
+  built or exported. Its `README.txt` says how to go back.
+- Verified: design 34/34, story 101/101, test menu and Back 66/66, Core Chamber 8/8.
+  Every picture checked by eye at 1152 x 648, and some also in narrow and wide windows.
+- Only the story pages scale with the window. The rooms, top bar and room text box do not.
+
+- The release DLL has not been rebuilt. Rebuild it before exporting.
+
 ## Phase 9 — QA and release (PREPARED, BLOCKED)
 
-- `export_presets.cfg` has a "Windows Desktop" preset writing to `build/EchoesOfTomorrow.exe`
+- `export_presets.cfg` has a "Windows Desktop" preset writing to `build/ACallFromTomorrow.exe`
   (`build/` is git-ignored). Source, docs and data folders are excluded from the export.
 - The release build of the extension is `bin/echoes.windows.template_release.x86_64.dll`
   (build with `target=template_release`).
@@ -372,7 +501,7 @@ Still plain: floors and walls are flat rectangles, and the three cables in Room 
 
 ## Open items
 
-- Full hand playtest of rooms 01–05 and both endings, and a review of names, text,
+- Full hand playtest of rooms 01–05 and the ending, and a review of names, text,
   difficulty (Room 05 allows exactly six shifts), look and sound.
 - Install export templates and run the export (see Phase 9).
 - The game's title is still open.
@@ -385,7 +514,7 @@ Out of scope: save/load, settings menus, touch controls.
 ## How to build
 
 ```
-cd EchoesOfTomorrow/extension
+cd ACallFromTomorrow/extension
 scons
 ```
 

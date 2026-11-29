@@ -11,7 +11,7 @@ namespace godot {
 // fresh state (the room resets, never the game).
 //
 // Once `final_flag` is set in GameState the room is finished: nothing resets
-// any more, and the next shift the player attempts is the ending instead.
+// any more, and there are no shifts left unless something grants one.
 class ShiftLimit : public Node {
     GDCLASS(ShiftLimit, Node)
 
@@ -27,10 +27,8 @@ private:
     String final_hint;
     String reset_title;
     String reset_message;
-    String ending_title;
-    String ending_body;
 
-    bool armed = false;  // final_flag is set: the next shift is the ending
+    bool armed = false;  // final_flag is set: the room is finished
 
     void _clear_state();
     void _arm();
@@ -64,10 +62,6 @@ public:
     String get_reset_title() const;
     void set_reset_message(const String &p_text);
     String get_reset_message() const;
-    void set_ending_title(const String &p_text);
-    String get_ending_title() const;
-    void set_ending_body(const String &p_text);
-    String get_ending_body() const;
 };
 
 } // namespace godot

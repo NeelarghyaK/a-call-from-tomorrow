@@ -66,22 +66,93 @@ position = Vector2(-400, 0)
 color = Color(0.55, 0.65, 0.75, 1)
 polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
 
+[node name="Backdrop" type="Backdrop" parent="."]
+seed = 11
+
+[node name="Decor" type="Node2D" parent="."]
+modulate = Color(0.8, 0.82, 0.88, 1)
+
+[node name="Machines1" type="Decor" parent="Decor"]
+position = Vector2(-310, -200)
+scale = Vector2(1.3, 1.3)
+kind = "machines"
+
+[node name="Machines2" type="Decor" parent="Decor"]
+position = Vector2(-236, -200)
+scale = Vector2(1.3, 1.3)
+kind = "machines"
+
+[node name="Shelf3" type="Decor" parent="Decor"]
+position = Vector2(60, -200)
+scale = Vector2(1.3, 1.3)
+kind = "shelf"
+
+[node name="Plant4" type="Decor" parent="Decor"]
+position = Vector2(330, -196)
+scale = Vector2(1.3, 1.3)
+kind = "plant"
+
+[node name="Lamp5" type="Decor" parent="Decor"]
+position = Vector2(-90, -200)
+scale = Vector2(1.3, 1.3)
+kind = "lamp"
+
+[node name="Desk6" type="Decor" parent="Decor"]
+position = Vector2(220, -198)
+scale = Vector2(1.3, 1.3)
+kind = "desk"
+
+[node name="Chair7" type="Decor" parent="Decor"]
+position = Vector2(222, -150)
+scale = Vector2(1.3, 1.3)
+kind = "chair"
+
+[node name="Crates8" type="Decor" parent="Decor"]
+position = Vector2(-330, 196)
+scale = Vector2(1.3, 1.3)
+kind = "crates"
+
+[node name="Barrel9" type="Decor" parent="Decor"]
+position = Vector2(-270, 200)
+scale = Vector2(1.3, 1.3)
+kind = "barrel"
+
+[node name="Plant10" type="Decor" parent="Decor"]
+position = Vector2(-60, 200)
+scale = Vector2(1.3, 1.3)
+kind = "plant"
+
+[node name="Crates11" type="Decor" parent="Decor"]
+position = Vector2(140, 198)
+scale = Vector2(1.3, 1.3)
+kind = "crates"
+
+[node name="Barrel12" type="Decor" parent="Decor"]
+position = Vector2(320, 200)
+scale = Vector2(1.3, 1.3)
+kind = "barrel"
+
+[node name="Lamp13" type="Decor" parent="Decor"]
+position = Vector2(250, 200)
+scale = Vector2(1.3, 1.3)
+kind = "lamp"
+
 [node name="Terminal" parent="." instance=ExtResource("1_terminal")]
 art = "note"
 display_name = "Crew Note"
 position = Vector2(120, 0)
 past_prompt = "Read Crew Note"
-past_log_title = "CREW NOTE — 2089"
+past_log_title = "CREW NOTE — Year 2089"
 past_log_body = "The access panel on the left controls the lockdown on the door.
 It is working today."
 present_prompt = "Read Crew Note"
-present_log_title = "CREW NOTE — 2119"
+present_log_title = "CREW NOTE — Year 2119"
 present_log_body = "The door is locked down, and the access panel that controls it is dead.
-The panel worked in 2089. Shift to the Past and use it there."
+The panel worked in Year 2089. Shift to the Past and use it there."
 future_prompt = "Read Crew Note"
 future_log_title = "CREW NOTE — THREE DAYS FROM NOW"
-future_log_body = "A new line has been added at the bottom, in your handwriting:
-\"The call has to be sent.\""
+future_log_body = "A new line has been added at the bottom, in Rin's handwriting:
+\"Follow the voice.\""
 
 [node name="AccessPanel" parent="." instance=ExtResource("2_panel")]
 position = Vector2(-200, 0)
@@ -95,3 +166,10 @@ destination_name = "Operations Hub"
 
 [node name="SpawnFromHub" type="Marker2D" parent="."]
 position = Vector2(300, 0)
+
+[node name="StoryPast" type="StoryMoment" parent="."]
+moment_id = &"story_room01_past"
+timeline = 0
+text = "# RIN
+\"This is Year 2089. Mom was here.
+Maybe I can use this to find her.\""

@@ -10,7 +10,7 @@ config_version=5
 
 [application]
 
-config/name="Echoes of Tomorrow"
+config/name="A Call from Tomorrow"
 run/main_scene="uid://doifqr4i5awk7"
 config/features=PackedStringArray("4.7")
 

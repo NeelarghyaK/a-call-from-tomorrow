@@ -13,7 +13,7 @@ z_index = 5
 shape = SubResource("CircleShape2D_player")
 
 [node name="Figure" type="PlayerFigure" parent="."]
-scale = Vector2(1.3, 1.3)
+scale = Vector2(1.5, 1.5)
 
 [node name="Camera2D" type="Camera2D" parent="."]
 top_level = true
@@ -27,9 +27,9 @@ shape = SubResource("CircleShape2D_zone")
 
 [node name="InteractionLabel" type="Label" parent="."]
 offset_left = -200.0
-offset_top = -76.0
+offset_top = -90.0
 offset_right = 200.0
-offset_bottom = -50.0
+offset_bottom = -64.0
 theme_override_colors/font_outline_color = Color(0.02, 0.03, 0.05, 1)
 theme_override_constants/outline_size = 8
 theme_override_font_sizes/font_size = 16

@@ -3,6 +3,8 @@
 Usage: python make_sounds.py <output_dir>
 Everything is synthesised from sine waves and noise, so there are no
 third-party assets and nothing to license.
+
+The music and all the other sounds come from make_music.py.
 """
 import math
 import os
@@ -76,11 +78,6 @@ def concat(*tracks):
 def main(out_dir):
     os.makedirs(out_dir, exist_ok=True)
 
-    # Shift: a quick pitch swoop down and back up, with a breath of noise.
-    swoop = tone(0.34, lambda u: 620 - 380 * math.sin(math.pi * u), attack=0.01, release=0.16,
-                 harmonics=((1, 1.0), (2, 0.25)))
-    write(os.path.join(out_dir, 'shift.wav'), mix(swoop, gain(noise(0.34, 0.02, 0.2, 0.7), 0.5)))
-
     # Open: a short soft blip when text appears.
     write(os.path.join(out_dir, 'open.wav'),
           tone(0.07, lambda u: 880, shape_fn=lambda u: (1 - u) ** 2, attack=0.002, release=0.03))
@@ -97,10 +94,6 @@ def main(out_dir):
     # Pickup: a quick upward chirp.
     write(os.path.join(out_dir, 'pickup.wav'),
           tone(0.1, lambda u: 480 + 520 * u, shape_fn=lambda u: 1 - u, attack=0.003, release=0.04))
-
-    # Door: a hiss of air and a low thump.
-    thump = tone(0.22, lambda u: 90 - 40 * u, shape_fn=lambda u: (1 - u) ** 2, attack=0.004, release=0.1)
-    write(os.path.join(out_dir, 'door.wav'), mix(gain(noise(0.3, 0.03, 0.2, 0.85), 1.6), thump))
 
     # Hum: four seconds of low drone. Every component completes a whole number
     # of cycles in four seconds, so the file loops with no click.

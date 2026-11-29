@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dp4xq7r2m1n8c" path="res://scenes/player/player.tscn" id="2_player"]
 [ext_resource type="PackedScene" path="res://scenes/ui/log_display.tscn" id="3_logdisplay"]
 [ext_resource type="PackedScene" path="res://scenes/ui/story_card.tscn" id="4_storycard"]
+[ext_resource type="PackedScene" path="res://scenes/ui/test_menu.tscn" id="5_testmenu"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_topbar"]
 bg_color = Color(0.04, 0.06, 0.09, 0.96)
@@ -13,9 +14,9 @@ border_color = Color(0, 0.8, 0.8, 0.7)
 [node name="Main" type="Node2D" unique_id=575080660]
 
 [node name="TimelineController" type="TimelineController" parent="." unique_id=1100000001]
-past_date = "2089"
-present_date = "2119"
-future_date = "2119, three days on"
+past_date = "Year 2089"
+present_date = "Year 2119"
+future_date = "Year 2119, three days on"
 
 [node name="ShiftFlash" type="ColorRect" parent="TimelineController" unique_id=1642117338]
 anchors_preset = 15
@@ -41,7 +42,7 @@ offset_right = 18.0
 offset_bottom = 4.0
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 24
-text = "PRESENT  ·  2119"
+text = "PRESENT  ·  Year 2119"
 
 [node name="ShiftHint" type="Label" parent="TimelineController" unique_id=2003889194]
 offset_left = 18.0
@@ -126,17 +127,46 @@ horizontal_alignment = 2
 [node name="LogDisplay" parent="." unique_id=1892927087 instance=ExtResource("3_logdisplay")]
 
 [node name="StoryCard" parent="." unique_id=212280566 instance=ExtResource("4_storycard")]
-intro_title = "ECHOES OF TOMORROW"
-intro_body = "Move:  W A S D  or the arrow keys
-Use and read:  E
-Shift time:  Shift  or  Space
+intro_title = "A CALL FROM TOMORROW"
+intro_body = "@scene title
+[bgcolor=#2a3140] W A S D [/bgcolor]  Move        [bgcolor=#2a3140] E [/bgcolor]  Use and read
+[bgcolor=#2a3140] Shift [/bgcolor]  Shift time        [bgcolor=#2a3140] Q [/bgcolor]  Go back a page
 ---
-2089. Meridian Station goes silent. All 34 of its crew are gone.
+@scene past
+# Year 2089
+Captain Hale and her crew, 34 people in all,
+disappear from Meridian Station.
+---
+@scene past
+Her son, Rin, is six years old.
+Her last message to him: \"We will see each other again.\"
+---
+@scene arrive
+# Year 2119
+Rin is an investigator now. After thirty years,
+he is finally allowed to go to the station and look for his mother.
+---
+@scene flash
+A flash of light.
+Rin wakes up inside the station. He is alone, and he is lost.
+---
+@scene flash
+Time is broken here. Rin can shift between
+the Past, the Present, and three days into the Future.
+---
+@scene signal
+# UNKNOWN VOICE
+@wave 0.75
+\"...can you hear me? ... Don't be afraid. ...
+The core ... go ...
+I promise, we will see each other again.\"
+---
+@scene wake
+# RIN
+\"Who is that?
+Do they want me to go to the core?\""
 
-2119. You are the investigator sent to find out why.
-
-You can shift between three times:
-the Past, the Present, and three days into the Future."
+[node name="TestMenu" parent="." instance=ExtResource("5_testmenu")]
 
 [node name="RoomManager" type="RoomManager" parent="." unique_id=216950716]
 player_path = NodePath("../Player")

@@ -1,5 +1,5 @@
 # Game Design
-# ECHOES OF TOMORROW
+# A CALL FROM TOMORROW
 ## High-Level Design Document (HLD)
 
 **Document version:** 1.1  
@@ -16,9 +16,9 @@
 
 ## 1.1 Vision
 
-*Echoes of Tomorrow* is a compact science-fiction mystery in which the player explores an abandoned research station whose rooms exist in different temporal states.
+*A Call from Tomorrow* is a compact science-fiction mystery in which the player explores an abandoned research station whose rooms exist in different temporal states.
 
-The player must investigate environmental clues, solve logical puzzles, reconstruct what happened to the station, and make a final decision that determines the outcome of the story.
+The player must investigate environmental clues, solve logical puzzles, and find out what happened to the station, to its crew, and to the main character's mother.
 
 The game's defining feature, and its only special verb, is the **shift**: the same physical location exists in the Past, the Present and the Future, and the player shifts between them. Shifting reveals different objects, clues and puzzle conditions.
 
@@ -33,7 +33,7 @@ The experience should prioritize:
 - An intriguing mystery with a coherent, layered storyline.
 - Novel, logical puzzles that reward observation and experimentation.
 - Meaningful exploration with minimal unnecessary backtracking.
-- A small number of consequential narrative choices.
+- One ending that changes the meaning of the opening.
 - An atmosphere of isolation, uncertainty, and discovery.
 - A polished, achievable scope suitable for a first indie game.
 
@@ -61,7 +61,7 @@ The game should feel intellectually engaging rather than mechanically complicate
 | Main locations | 5 short rooms |
 | Core puzzles | 5, one per room, each adding one rule |
 | Temporal states | Past, Present, Future |
-| Endings | 2 |
+| Endings | 1 |
 | Player mode | Single-player |
 | Combat | None |
 | Inventory | None. The player can carry one object at a time (Room 4 onward) |
@@ -96,60 +96,75 @@ Keep the architecture extensible where inexpensive, but implement only what the 
 
 ## 3.1 Premise
 
-In 2089 the crew of Meridian Station built a receiver that could hear the future. It caught a distress call sent from the station itself, thirty years and three days ahead, in a voice that belonged to none of them. They shut the station down so that the call could never be sent, and left.
+The story below is the full version. Players are shown only part of it (see 3.4).
 
-In 2119 the player arrives as the investigator sent to find out why the station went silent. Inside, the station does not sit in one time: the player can **shift** between its Past (2089), its Present (2119) and its Future (three days on). Room by room, what the crew left behind reveals that the distress call is sent by the investigator.
+**2089.** Captain Hale leaves her six-year-old son, Rin, on Earth to run Meridian Station. There are 34 people on the station, including her. Her last message to him is "We will see each other again." The crew builds a receiver that can hear the future. It picks up a man's voice from thirty years ahead, full of static. Hale plays it until she can hear it all: it is Rin, grown up, warning her that the core is failing. She gets the other 33 people to the escape ship and stays to hold the core steady by hand. The ship gets away but is damaged, and its crew drifts in a long sleep. She turns off the power and locks the doors because, to send the call, Rin would have to come to the station. She dies there. **The game never says or shows this.**
 
-The story is deliberately small. It asks who sent the call, and whether it should be sent.
+**2119.** Rin, now 36 and an investigator, comes to find her. He gets lost, hears a broken message, and thinks it is telling him to go to the core. He opens every door she locked. In the Core Chamber he learns that the voice was his and that the doors were there to protect him. He sends the call. It opens one last shift to 2089, where he meets his mother. They are the same age. She opens the way out for him, and leaves a photo. His call also wakes the 33 people on the lost ship.
+
+The call has no beginning: Rin sends it because he heard it. There is only one Rin.
 
 ## 3.2 Narrative objectives
 
-The story should answer the following questions through gameplay:
+The story should answer these questions through play:
 
-- What did the crew hear?
-- Why did they shut the station down?
-- Who sends the call?
-- What must the player decide?
+- Whose voice is on the radio?
+- Why did Captain Hale lock the doors?
+- What was the message really saying?
+- Does Rin find his mother?
 
-Do not reveal the answers in exposition. Let players infer them by comparing what a room says in different times.
+The story leads from "Whose voice is it?" to "Why did Mom lock the doors?", and the Core Chamber answers both. Nothing before that may say that the voice is Rin's.
 
 ## 3.3 Narrative delivery
 
 **No filler.** Every line the player can read does one of two jobs: it moves the story forward, or it is a clue to the puzzle in that room. A line that does neither is cut. Atmosphere comes from how a room looks in each time, not from extra sentences.
 
-Text comes from a small number of sources: a crew note or a log in each room, which reads differently in each time, and the one-line responses of the objects themselves.
+The story is told in two ways:
 
-The game opens on a text card on a black screen, dismissed with a key press. The first page gives the controls. The second gives the premise and the three times:
+- **Story moments** are shown automatically, once each, and cannot be skipped by a shift. They carry the main story, so that nobody can miss it.
+- **Notes and logs** are optional. They read differently in each time, and hold puzzle clues and extra story.
 
-> 2089. Meridian Station goes silent. All 34 of its crew are gone.
-> 2119. You are the investigator sent to find out why.
-> You can shift between three times: the Past, the Present, and three days into the Future.
+Objects also have their own one-line responses.
 
-It does not mention the call (the rooms reveal it). Each ending is delivered on the same kind of card.
+Wherever text has more than one page, Q goes back a page, so nobody loses the story by pressing E too fast.
+
+The game opens on full-screen pages: the title and controls, Year 2089, Year 2119, Rin waking up lost, the broken message on the radio, and Rin's first thought. The call and the ending use the same kind of page.
+
+**Pictures.** Every full-screen page has an animated picture, drawn in code. The title shows the station changing between the Past, the Present and the Future, and the shift key changes it too, so players try the main control before they start. Text types itself out. E shows all of it first, and then moves on. Text is warm white, with gold titles.
+
+**The station.** It is built round its core, like a machine for bending time. Two rings rock round the core, and one has twelve marks, like a clock, that light up in turn. In the Present the core is dark and cracked, and part of the outer ring is gone. In the Future sparks jump from the core. The Core Chamber is right below the core. The lost ship is the crew's escape rocket, seen close up.
+
+**Voices.** A voice message is shown as a glowing sound wave. A message that is breaking up is heard as a slow heartbeat, as if someone is alive on the other end. It breaks up exactly where words are missing, and glitches more the worse the signal is. When Rin sends the call, each gap in the wave turns gold as its words appear.
+
+**Portraits.** Whoever is speaking has a portrait and a name. When Rin meets his mother, her name is shown as HALE, but he still calls her "Mom". The voice on the radio is UNKNOWN, a dark outline with a question mark, until Rin sends the call. Notes and signs have no portrait.
+
+**Quiet clues in the pictures.** As Rin leaves, one window is lit on the dark station: the Core Chamber's. The lost ship has exactly 33 windows. Nothing explains either of them.
 
 Use a combination of:
 
 - Crew notes and logs that differ in each time.
 - Changes in a room's appearance across times.
 - Puzzle feedback that reveals something.
-- One explicit choice, at the end.
+- One conversation, at the end.
 
 A note should fit on screen without scrolling, and is usually two lines.
 
-**Wording.** The people who ran the station are "the crew". The player is "the investigator". The three times are always "the Past", "the Present" and "the Future", with dates where a date helps (2089, 2119, three days from now).
+**Wording.** The people who ran the station are "the crew". The player is Rin, who is an investigator. Pages and story moments say "Rin" and "he"; messages from objects may say "you". The three times are always "the Past", "the Present" and "the Future", with dates where a date helps. A year is always written "Year 2089" or "Year 2119", never as a number alone.
 
 **Plain names.** Every object is named with a word a player already knows, and its name says what it does: switch, cable, battery, key box, fuse box, receiver, transmitter. Do not use technical or nautical terms (relay, conduit, bulkhead, beacon, array, breaker, cradle). A player should never have to work out what a thing is before working out the puzzle. The same rule applies to feedback: "Wrong order. All three switches have turned off." and not "Sequence fault."
 
 ## 3.4 Ending design
 
-The game has two endings, decided in the Core Chamber by the mechanic itself and not by a menu:
+There is one ending. All of it takes place in the Core Chamber.
 
-- **Send the call.** The player shifts one last time. The call goes out into the Past, the crew hears it and shuts the station down, and thirty years later an investigator is sent. The loop closes.
-- **Stay silent.** The player refuses to shift, and pulls the station's main switch instead. The call is never sent, the crew never hears it, and nobody is ever sent to investigate.
+1. Turning on the transmitter plays Hale's saved message. When she repeats the call, it has its own page, with the UNKNOWN portrait, so it is clear that she is not the one saying it. Rin understands that the voice was his and that she turned off the power and locked the doors to protect him.
+2. Rin uses the transmitter to send the call. The message from the opening is shown again, and its missing words appear one by one:
+   "**Mom,** can you hear me? **It's Rin.** Don't be afraid. The core **is failing. Take everyone and** go. I promise, we will see each other again."
+3. The call gives the player one last shift, straight to the Past. Mom is there, and they talk.
+4. Rin returns to the Present. The way out, which Hale unlocked in 2089, is now open, and her photo is on the floor.
+5. Rin picks up the photo and goes home. The photo shows him at six, with a toy rocket, holding his mother's hand. "33 people are coming home." On the back of the photo: "You kept our promise." The last page shows how many times the player shifted.
 
-Each ending card shows how many times the player shifted.
-
-Both endings must be supported by what the player has read. The player should understand the stakes before choosing.
+**The hidden part.** The opening says 34 people disappeared, and the ending says 33 are coming home. The missing person is Rin's mother. "I can't leave the core yet" is the other hint. Nothing else may reveal it.
 
 ---
 
@@ -251,6 +266,8 @@ These are examples of possible puzzle elements, not mandatory implementations fo
 11. A short cooldown separates consecutive player shifts.
 12. Every shift is visible: the world tint changes (amber Past, neutral Present, violet Future) and the view nudges sideways.
 13. Anything the player is carrying shifts with them. Everything else stays in its own time.
+14. **Time runs one way.** What is done in the Past holds in the Present and the Future. What is done in the Present holds in the Future and never reaches the Past. What is done in the Future changes nothing earlier. The only thing that travels backward is what the player carries. This covers what objects say as well as what they do: a spot emptied in the Past is empty later, and a puzzle solved in the Present leaves the Past as it was.
+15. **Doors are the one exception.** A door opens in whichever time it was unlocked in, and once open it stays open in all three times, so the way through the station never closes behind a shift.
 
 ### Persistence and causality
 
@@ -293,7 +310,8 @@ There is one puzzle per room. Each room adds one rule about what a shift can do 
 | 2. Operations Hub | Shift to **read**: the answer is split across times | The order in which to turn on three switches, pieced together from notes in three times |
 | 3. Power and Maintenance | Shift to **cause**: what is set in the Past stays set | A power route chosen in the Past decides whether the generator starts in the Present |
 | 4. Research Laboratory | Shift to **carry**: what you hold shifts with you | An object that exists in one time is needed in another |
-| 5. Core Chamber | Shift under a **limit**: only a few shifts, so order matters | All four earlier rules, planned within a shift budget |
+| 5. Storage Bay | Shift to **place**: where a thing stands in the Past is where it stands later, and where you stand carries across a shift | Crates pushed on a grid; each crate moves in only one time; a crate left in the Past is a blockage in the Present and a bridge in the Future |
+| 6. Core Chamber | Shift under a **limit**: only a few shifts, so order matters | All the earlier rules, planned within a shift budget |
 
 **Carry (Room 4).** The player can hold one object. A held object travels across shifts; everything else stays in its own time.
 
@@ -357,23 +375,29 @@ Avoid large empty spaces and unnecessary corridors.
 
 ### Room 2 — Operations Hub
 
-- The crew heard a distress call from the future and locked the doors. The Future shows who sends it.
+- The radio plays part of the message again. In 2089, the crew heard the same voice from thirty years ahead. Nobody knew him.
 - Rule taught: shift to read.
 
 ### Room 3 — Power and Maintenance
 
-- The generator was shut down "so the call can never be sent". The Future records the investigator restarting it.
+- The generator was shut down by order of Captain Hale: "Without power, no one can use the transmitter. It must never be used again." Rin asks why, and her saved message in the Core Chamber answers it. In the Future, the core is overheating.
 - Rule taught: shift to cause.
 
 ### Room 4 — Research Laboratory
 
-- The crew took the receiver apart so it could never hear the future again. Rebuilt, it replays the call: the voice is the player's.
+- On Hale's orders, the crew took the receiver apart. Rebuilt, it plays the call more clearly: "Mom... can you hear me?"
 - Rule taught: shift to carry.
 
-### Room 5 — Core Chamber
+### Room 5 — Storage Bay
+
+- The crew strapped down a crate and locked a gate so that the Core Chamber door could never be opened: "He must never reach the core."
+- Rule taught: shift to place. A push in one time carries into every later time and never into an earlier one. The player's own position carries across a shift, and a shift is refused where something solid stands in the time being entered.
+- A reset lever puts every crate back, so a crate pushed into a corner is never a dead end.
+
+### Room 6 — Core Chamber
 
 - The transmitter that sends the call. Everything the player has learned, under a shift limit.
-- The final choice: take the shift, or end it.
+- The truth, the call, the meeting with Mom, and the way home (see 3.4).
 
 Build and validate one room at a time.
 
@@ -419,6 +443,8 @@ Use Krita for 2D asset creation. AI-generated images may be used for concept exp
 Do not block gameplay development on final artwork.
 
 ## 7.3 Audio
+
+Music is kept for the end. It starts when Rin sends the call, and plays through the meeting with his mother and the ending. Before that there is only the hum of the station and the sounds of what the player does. Sounds heard often must be soft.
 
 Use audio to reinforce:
 
@@ -592,7 +618,7 @@ Do not build a custom content editor or complex scripting language for this smal
 
 Use the following as the target structure, adapting existing files rather than moving everything unnecessarily.
 
-    EchoesOfTomorrow/
+    ACallFromTomorrow/
     ├── project.godot
     ├── scenes/
     │   ├── main/
@@ -820,12 +846,12 @@ Acceptance criteria:
 Goals:
 - Make shifting the game's verb: Shift key, cooldown, world tint, and text that says "shift".
 - Build Room 3 (shift to cause), Room 4 (shift to carry) and Room 5 (shift under a limit).
-- Implement the final choice and both endings.
+- Implement the final scene and the ending.
 
 Acceptance criteria:
 - The complete game can be played from beginning to end.
 - Each room teaches exactly one new rule.
-- Both endings can be reached, and are chosen by shifting or not shifting.
+- The ending can be reached, and its last step is a shift.
 - There are no progression blockers.
 
 ## Phase 7 — Title, opening and ending screens
@@ -833,7 +859,7 @@ Acceptance criteria:
 Goals:
 - A title screen that shows the controls.
 - The opening text card (see 3.3), shown before Room 1.
-- An ending card for each ending, with a way to play again.
+- Ending pages, with a way to play again.
 
 Acceptance criteria:
 - A new player can start, finish and restart without the editor.
@@ -862,7 +888,7 @@ Goals:
 
 Acceptance criteria:
 - A fresh player can complete the game.
-- Both endings work.
+- The ending works.
 - The exported build runs on a machine without the editor.
 
 ---
@@ -953,7 +979,7 @@ The game is complete when:
 - The five-room story is playable from beginning to end in one sitting.
 - Each room has one puzzle, and each puzzle teaches one new use of the shift.
 - The three times are meaningful to gameplay.
-- The story resolves through two distinct endings, chosen with the shift itself.
+- The story resolves in one ending, reached with one last shift.
 - Interactions, puzzle progression, and room transitions work reliably.
 - A shift is always obvious on screen.
 - The C++ GDExtension builds reproducibly.

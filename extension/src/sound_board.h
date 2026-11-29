@@ -1,6 +1,7 @@
 #pragma once
 #include <godot_cpp/classes/audio_stream_player.hpp>
 #include <godot_cpp/classes/node.hpp>
+#include <godot_cpp/classes/tween.hpp>
 #include <godot_cpp/variant/dictionary.hpp>
 #include <godot_cpp/variant/string_name.hpp>
 
@@ -10,8 +11,10 @@ namespace godot {
 // already emits (a shift, a log opening, a flag being set, a room change)
 // and plays the matching sound, so no gameplay class knows audio exists.
 //
-// Sounds are .wav files in `sound_dir`, loaded by name at start-up. A file
-// that is missing is skipped with no error, so the game runs without audio.
+// Sounds are files in `sound_dir`, loaded by name at start-up. Each can be an
+// .ogg, .mp3 or .wav; if there are several, the first of those is used, so a
+// sound is replaced by adding, say, music.ogg. A file that is missing is
+// skipped with no error, so the game runs without audio.
 class SoundBoard : public Node {
     GDCLASS(SoundBoard, Node)
 
@@ -19,11 +22,20 @@ private:
     String sound_dir = "res://assets/audio";
     float effects_db = -8.0f;
     float ambience_db = -24.0f;
+    float music_db = -10.0f;
+    float signal_db = -6.0f;  // the sound of a voice message
 
     Dictionary players;    // sound name -> AudioStreamPlayer
+    StringName music_flag = "call_sent";  // music plays only while this is set
+    bool music_on = false;
+    Ref<Tween> music_fade;
+
     bool started = false;  // false during start-up, so setup signals stay silent
 
     AudioStreamPlayer *_add_player(const String &sound_name, float volume_db);
+    AudioStreamPlayer *_add_loop(const String &sound_name, float volume_db);
+    void _play_at(const String &sound_name, float pitch);
+    void _update_music();
 
 protected:
     static void _bind_methods();
@@ -36,6 +48,10 @@ public:
     void _start();
     void _on_timeline_changed(int timeline);
     void _on_shift_refused();
+    void _on_story_page_shown(const String &title, float wave);
+    void _on_title_shifted();
+    void _on_page_turned(bool back);
+    void _on_crate_pushed();
     void _on_log_opened();
     void _on_flag_set(const StringName &flag);
     void _on_value_changed(const StringName &key);
@@ -47,6 +63,12 @@ public:
     float get_effects_db() const;
     void set_ambience_db(float p_db);
     float get_ambience_db() const;
+    void set_music_db(float p_db);
+    float get_music_db() const;
+    void set_music_flag(const StringName &p_flag);
+    StringName get_music_flag() const;
+    void set_signal_db(float p_db);
+    float get_signal_db() const;
 };
 
 } // namespace godot

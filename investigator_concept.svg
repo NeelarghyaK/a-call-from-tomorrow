@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#111a29"/><stop offset="1" stop-color="#202b3b"/></linearGradient>
+ <linearGradient id="coat" x2="0" y2="1"><stop stop-color="#d8e1e2"/><stop offset="1" stop-color="#8fa6ae"/></linearGradient>
+ <linearGradient id="visor" x2="0" y2="1"><stop stop-color="#304b5d"/><stop offset="1" stop-color="#172b3a"/></linearGradient>
+ <style>.label{font:600 13px 'Segoe UI',sans-serif;letter-spacing:2px;fill:#9fb1c2}.title{font:700 32px 'Segoe UI',sans-serif;letter-spacing:3px;fill:#edf3f4}.sub{font:14px 'Segoe UI',sans-serif;fill:#9aabba}.fine{font:13px 'Segoe UI',sans-serif;fill:#bdc9d1}.tiny{font:10px 'Segoe UI',sans-serif;fill:#dbe5e7;letter-spacing:1px}</style>
+</defs>
+<rect width="1200" height="760" fill="url(#bg)"/>
+<!-- time echoes in the backplate -->
+<path d="M0 192H1200M0 456H1200" stroke="#66778b" stroke-opacity=".18"/>
+<text x="55" y="59" class="label">ECHOES OF TOMORROW  /  CHARACTER STUDY 01</text>
+<text x="55" y="104" class="title">THE INVESTIGATOR</text>
+<text x="55" y="131" class="sub">A visitor to a station who may have already been here.</text>
+<text x="55" y="177" class="label">SILHOUETTE VIEWS</text>
+<text x="835" y="177" class="label">TIME PALETTE READ</text>
+<!-- three figure staging cards -->
+<g fill="#273648" stroke="#526276" stroke-opacity=".6"><rect x="55" y="202" width="220" height="242" rx="8"/><rect x="295" y="202" width="220" height="242" rx="8"/><rect x="535" y="202" width="220" height="242" rx="8"/></g>
+<g opacity=".33" stroke="#d8e1e4" stroke-dasharray="3 5"><path d="M165 214V424M405 214V424M645 214V424"/></g>
+<g class="tiny"><text x="75" y="230">01 / FRONT</text><text x="315" y="230">02 / BACK</text><text x="555" y="230">03 / SIDE</text></g>
+<!-- FRONT: head -->
+<g stroke="#182534" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <!-- legs -->
+ <path fill="#28394a" d="M132 361h28l-2 50-4 10h-22l3-11zM168 361h27l4 49 8 11h-24l-9-10z"/>
+ <path fill="#c88454" d="M131 410h25l-2 12h-37q1-7 14-12M189 410h24q14 5 15 12h-39z"/>
+ <!-- coat torso -->
+ <path fill="url(#coat)" d="M132 274q8-10 19-12h24q13 2 20 12l14 68-12 22h-69l-12-22z"/>
+ <!-- collar and chest -->
+ <path fill="#526c78" d="m149 264 14 17 14-17 12 9-13 25h-26l-13-25z"/>
+ <path fill="#e4bc69" d="M159 291h9v31h-9z" stroke="none"/>
+ <rect x="181" y="311" width="18" height="24" rx="3" fill="#273e4d"/><circle cx="190" cy="319" r="3" fill="#72dfdf" stroke="none"/>
+ <!-- arms -->
+ <path fill="#b8c8cb" d="M133 279q-8-4-12 7l-11 49 9 7 17-43zM195 279q9-4 12 7l9 45-9 9-17-41z"/>
+ <path fill="#c88454" d="M110 333q7-3 12 4l-5 13q-12 3-13-5zM206 334q9-4 14 2l-4 13q-11 5-14-3z"/>
+ <!-- round helmet -->
+ <path fill="#cbd7d8" d="M137 250q0-29 27-31 28 2 28 31l-3 17h-49z"/>
+ <path fill="url(#visor)" d="M139 246q25-12 51 0v16h-51z"/>
+ <path fill="#73dbd6" stroke="none" d="M143 249q20-8 42 0v3q-20-6-42 1z" opacity=".8"/>
+ <path fill="#e4bc69" d="M160 220h8v5h-8z" stroke="none"/>
+ <!-- small hand lens held forward -->
+ <path fill="none" stroke="#e4bc69" stroke-width="4" d="M219 341l12 12"/>
+ <circle cx="236" cy="358" r="10" fill="#203748" stroke="#e4bc69" stroke-width="3"/><circle cx="236" cy="358" r="5" fill="#83dde1" stroke="none"/>
+</g>
+<!-- BACK -->
+<g stroke="#182534" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#28394a" d="M372 361h28l-2 50-4 10h-22l3-11zM408 361h27l4 49 8 11h-24l-9-10z"/>
+ <path fill="#c88454" d="M371 410h25l-2 12h-37q1-7 14-12M429 410h24q14 5 15 12h-39z"/>
+ <path fill="url(#coat)" d="M372 274q8-10 19-12h24q13 2 20 12l14 68-12 22h-69l-12-22z"/>
+ <path fill="#526c78" d="M384 263h38l8 16-27 35-27-35z"/>
+ <path fill="#263d4c" d="M381 303q22-11 45 0l8 38h-62z"/>
+ <path fill="#e4bc69" d="M400 311h9v20h-9z" stroke="none"/>
+ <path fill="#b8c8cb" d="M372 279q-8-4-12 7l-11 49 9 7 17-43zM434 279q9-4 12 7l9 45-9 9-17-41z"/>
+ <path fill="#c88454" d="M349 333q7-3 12 4l-5 13q-12 3-13-5zM445 334q9-4 14 2l-4 13q-11 5-14-3z"/>
+ <path fill="#cbd7d8" d="M377 250q0-29 27-31 28 2 28 31l-3 17h-49z"/>
+ <path fill="#354756" d="M379 244q25-12 51 0v16h-51z"/>
+ <path fill="#e4bc69" d="M400 220h8v5h-8z" stroke="none"/>
+ <!-- beacon pack with time fracture -->
+ <path fill="#354858" d="M390 291h31v53h-31z"/><path d="m405 295-7 15 10 8-8 14 8 8" fill="none" stroke="#a88ce1" stroke-width="3"/>
+ <circle cx="405" cy="318" r="3" fill="#d1a6f0" stroke="none"/>
+</g>
+<!-- SIDE profile, facing right -->
+<g stroke="#182534" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#28394a" d="M616 360h27l5 48-1 13h-22l2-12zM640 361h27l13 48 9 12h-24l-15-10z"/>
+ <path fill="#c88454" d="M624 410h23l-3 11h-34q2-7 14-11M676 410h23q13 5 15 12h-37z"/>
+ <path fill="url(#coat)" d="M616 274q11-12 30-12 23 0 30 16l-1 60 14 23h-73l-12-22z"/>
+ <path fill="#526c78" d="m625 264 14 17 15-16 9 8-11 25h-27l-11-25z"/>
+ <path fill="#e4bc69" d="M638 294h8v28h-8z" stroke="none"/>
+ <path fill="#b8c8cb" d="M618 280q-8-3-12 7l-11 43 10 8 16-38z"/>
+ <path fill="#c88454" d="M601 330q7-3 13 3l-5 13q-12 4-14-4z"/>
+ <path fill="#cbd7d8" d="M622 250q0-29 25-31 27 2 27 29l-6 19h-43z"/>
+ <path fill="url(#visor)" d="M626 245q24-12 45 0l-3 16h-42z"/>
+ <path fill="#73dbd6" stroke="none" d="M630 248q18-7 37 0l-1 3q-20-5-36 1z"/>
+ <path fill="#354858" d="M660 293h17v49h-17z"/><path d="m669 301-5 11 7 7-6 13" fill="none" stroke="#a88ce1" stroke-width="3"/>
+ <!-- held lens visible in profile -->
+ <path fill="none" stroke="#e4bc69" stroke-width="4" d="M593 339l-9 13"/><circle cx="579" cy="358" r="9" fill="#203748" stroke="#e4bc69"/><circle cx="579" cy="358" r="4" fill="#83dde1" stroke="none"/>
+</g>
+<!-- palette swatches -->
+<g>
+ <rect x="835" y="204" width="310" height="65" rx="6" fill="#463324" stroke="#a67845"/><circle cx="861" cy="236" r="12" fill="#e0a85d"/><text x="886" y="232" class="fine">PAST / 2089</text><text x="886" y="251" class="sub">amber light; coat stays pale</text>
+ <rect x="835" y="279" width="310" height="65" rx="6" fill="#1d3446" stroke="#527fa0"/><circle cx="861" cy="311" r="12" fill="#67c9d6"/><text x="886" y="307" class="fine">PRESENT / 2119</text><text x="886" y="326" class="sub">cold blue; warm lens is the cue</text>
+ <rect x="835" y="354" width="310" height="65" rx="6" fill="#352c49" stroke="#8065aa"/><circle cx="861" cy="386" r="12" fill="#b78ce1"/><text x="886" y="382" class="fine">FUTURE / +3 DAYS</text><text x="886" y="401" class="sub">violet decay echoed by pack fracture</text>
+</g>
+<path d="M55 475H1145" stroke="#66778b" stroke-opacity=".35"/>
+<text x="55" y="512" class="label">DESIGN NOTE</text>
+<text x="55" y="545" class="fine">A soft, almost archival survey suit makes the investigator feel one generation out of place.</text>
+<text x="55" y="569" class="fine">The sealed dark visor hides a face but points their attention outward: they are here to look, listen, and remember.</text>
+<text x="55" y="593" class="fine">The amber hand lens is both a readable carried item and a human-sized contrast against every station era.</text>
+<text x="55" y="617" class="fine">A fractured violet beacon on the back foreshadows the future; its silhouette remains a simple helmet, coat, pack, and boots.</text>
+<g transform="translate(55 660)">
+ <text x="0" y="0" class="label">AT GAME SCALE</text>
+ <g transform="translate(145 -48) scale(.42)">
+  <ellipse cx="165" cy="190" rx="83" ry="23" fill="#0b111a" opacity=".5"/>
+  <path d="M124 129h28l-2 43h-24zM160 129h27l7 43h-25z" fill="#304152" stroke="#172230" stroke-width="4"/>
+  <path d="M119 170h34l-4 10h-40zM186 170h24l12 10h-39z" fill="#cf8b57" stroke="#172230" stroke-width="4"/>
+  <path d="M122 71q13-12 28-12h23q16 4 21 14l12 55-11 18h-67l-13-18z" fill="#c3d0d2" stroke="#172230" stroke-width="4"/>
+  <path d="M140 62l15 15 14-15 10 8-12 19h-25l-12-19z" fill="#526c78" stroke="#172230" stroke-width="4"/>
+  <path d="M124 80q-9-3-13 8l-9 35 9 6 16-31zM191 80q8-3 12 8l8 31-9 7-16-31z" fill="#b6c5c8" stroke="#172230" stroke-width="4"/>
+  <path d="M128 50q0-28 27-30 27 2 27 29l-4 16h-47z" fill="#d5dede" stroke="#172230" stroke-width="4"/><path d="M130 48q24-10 48 0v13h-48z" fill="#213848"/>
+  <circle cx="222" cy="135" r="10" fill="#203748" stroke="#e4bc69" stroke-width="5"/>
+ </g>
+ <text x="285" y="-7" class="sub">50–60 px target: large helmet, high-contrast visor,</text><text x="285" y="15" class="sub">bright hand lens and compact pack accent.</text>
+</g>
+<text x="1145" y="720" text-anchor="end" class="label">CONCEPT ART  /  ECHOES OF TOMORROW</text>
+</svg>

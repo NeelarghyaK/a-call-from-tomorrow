@@ -18,7 +18,7 @@ Color ShiftTint::tint_for(Timeline timeline) {
     switch (timeline) {
         case TIMELINE_PAST:   return Color(1.0f, 0.84f, 0.64f, 1.0f);  // red-shifted
         case TIMELINE_FUTURE: return Color(0.78f, 0.74f, 1.0f, 1.0f);  // blue-shifted
-        default:              return Color(1.0f, 1.0f, 1.0f, 1.0f);
+        default:              return Color(0.86f, 0.95f, 1.0f, 1.0f);  // cold
     }
 }
 

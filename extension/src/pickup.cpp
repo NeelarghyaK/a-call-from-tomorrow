@@ -90,6 +90,13 @@ bool Pickup::_is_here() const {
     return available_in[current_timeline];
 }
 
+int Pickup::_home_time() const {
+    for (int t = 0; t < (int)TIMELINE_COUNT; t++) {
+        if (available_in[t]) return t;
+    }
+    return (int)TIMELINE_COUNT;
+}
+
 bool Pickup::_is_locked() const {
     if (required_flag.is_empty()) return false;
     GameState *gs = GameState::get_singleton();
@@ -100,8 +107,15 @@ void Pickup::interact() {
     const String title = spot_name.to_upper();
     const String state = carry::item_state(item_id);
 
-    if (state == carry::STATE_USED) {
+    // Taking the item changes this spot from its own time onward only.
+    const bool later = (int)current_timeline > _home_time();
+    if (state == carry::STATE_USED && (later || _is_here())) {
         LogDisplay::present(title, taken_message);
+        return;
+    }
+    if (state == carry::STATE_HELD && later) {
+        LogDisplay::present(title, String("Empty. You took the ") + display_name
+            + String(" from here, and you are carrying it."));
         return;
     }
     if (!_is_here()) {
@@ -147,7 +161,8 @@ void Pickup::_on_state_changed(const StringName &key) {
 
 void Pickup::_update_visual() {
     if (spot_visual) {
-        spot_visual->set_on(!_is_locked());
+        // A lock opened in one time is not open in the others.
+        spot_visual->set_on(required_flag.is_empty() || (_is_here() && !_is_locked()));
     }
     if (item_visual) {
         item_visual->set_visible(_is_here() && carry::item_state(item_id) == carry::STATE_HOME);

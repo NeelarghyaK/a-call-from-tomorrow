@@ -2,6 +2,7 @@
 #include "game_state.h"
 #include "room_manager.h"
 #include <godot_cpp/core/class_db.hpp>
+#include <godot_cpp/variant/packed_string_array.hpp>
 
 using namespace godot;
 
@@ -41,5 +42,17 @@ void GoalLabel::_refresh() {
     const String goal_done = rm->get_room_meta("goal_done");
 
     bool done = !goal_flag.is_empty() && gs->has_flag(StringName(goal_flag));
-    set_text(done ? goal_done : goal);
+    String text = done ? goal_done : goal;
+
+    // A room with more than one step lists them in order as "flag=text"
+    // lines. The last one whose flag is set is the current goal.
+    const PackedStringArray steps = rm->get_room_meta("goal_steps").replace("\r\n", "\n").split("\n", false);
+    for (int64_t i = 0; i < steps.size(); i++) {
+        const String step = steps[i];
+        const int64_t at = step.find("=");
+        if (at > 0 && gs->has_flag(StringName(step.substr(0, at)))) {
+            text = step.substr(at + 1);
+        }
+    }
+    set_text(text);
 }

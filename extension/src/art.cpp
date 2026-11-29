@@ -1,4 +1,5 @@
 #include "art.h"
+#include "pen.h"
 #include <godot_cpp/core/class_db.hpp>
 #include <godot_cpp/core/math.hpp>
 #include <godot_cpp/variant/packed_vector2_array.hpp>
@@ -6,74 +7,9 @@
 
 using namespace godot;
 
+using namespace godot::pen;
+
 namespace {
-
-const float PI = 3.14159265f;
-const float TAU = 6.28318531f;
-
-const Color OUTLINE(0.04f, 0.05f, 0.08f, 1.0f);
-const Color METAL(0.36f, 0.4f, 0.46f, 1.0f);
-const Color METAL_DARK(0.22f, 0.25f, 0.3f, 1.0f);
-const Color METAL_LIGHT(0.62f, 0.67f, 0.74f, 1.0f);
-const Color HOLE(0.06f, 0.07f, 0.1f, 1.0f);
-const Color PAPER(0.92f, 0.9f, 0.82f, 1.0f);
-const Color INK(0.3f, 0.32f, 0.38f, 1.0f);
-const Color WOOD(0.52f, 0.37f, 0.23f, 1.0f);
-const Color WOOD_DARK(0.34f, 0.23f, 0.14f, 1.0f);
-const Color GOLD(0.98f, 0.8f, 0.25f, 1.0f);
-const Color GREEN(0.2f, 0.9f, 0.45f, 1.0f);
-const Color SKIN(0.94f, 0.76f, 0.6f, 1.0f);
-const Color HAIR(0.25f, 0.16f, 0.1f, 1.0f);
-const Color SUIT(0.1f, 0.62f, 0.7f, 1.0f);
-const Color SUIT_DARK(0.06f, 0.42f, 0.5f, 1.0f);
-const Color BOOT(0.12f, 0.13f, 0.17f, 1.0f);
-
-// Small drawing helpers. A "box" is a filled rectangle with a dark outline.
-struct Pen {
-    CanvasItem *c;
-
-    void rect(float x, float y, float w, float h, const Color &col) const {
-        c->draw_rect(Rect2(x, y, w, h), col);
-    }
-    void box(float x, float y, float w, float h, const Color &col) const {
-        rect(x - 1.5f, y - 1.5f, w + 3.0f, h + 3.0f, OUTLINE);
-        rect(x, y, w, h, col);
-    }
-    void dot(float x, float y, float r, const Color &col) const {
-        c->draw_circle(Vector2(x, y), r, col);
-    }
-    void ball(float x, float y, float r, const Color &col) const {
-        dot(x, y, r + 1.5f, OUTLINE);
-        dot(x, y, r, col);
-    }
-    void line(float x1, float y1, float x2, float y2, const Color &col, float w = 2.0f) const {
-        c->draw_line(Vector2(x1, y1), Vector2(x2, y2), col, w);
-    }
-    void oval(float x, float y, float rx, float ry, const Color &col) const {
-        PackedVector2Array pts;
-        for (int i = 0; i < 20; i++) {
-            float a = (float)i / 20.0f * TAU;
-            pts.push_back(Vector2(x + Math::cos(a) * rx, y + Math::sin(a) * ry));
-        }
-        c->draw_colored_polygon(pts, col);
-    }
-    void poly(const PackedVector2Array &pts, const Color &col, bool outlined = true) const {
-        c->draw_colored_polygon(pts, col);
-        if (outlined) {
-            PackedVector2Array closed = pts;
-            closed.push_back(pts[0]);
-            c->draw_polyline(closed, OUTLINE, 1.5f);
-        }
-    }
-};
-
-PackedVector2Array points(std::initializer_list<float> xy) {
-    PackedVector2Array pts;
-    for (auto it = xy.begin(); it != xy.end(); it += 2) {
-        pts.push_back(Vector2(*it, *(it + 1)));
-    }
-    return pts;
-}
 
 // ---- Things that are read ----
 
@@ -229,26 +165,35 @@ void tower(const Pen &p, const Color &accent, bool on) {
 // ---- Places where an item is found ----
 
 void desk(const Pen &p) {
-    p.box(-19, 3, 4, 13, WOOD_DARK);
-    p.box(15, 3, 4, 13, WOOD_DARK);
-    p.box(-23, -8, 46, 12, WOOD);
-    p.rect(-23, -8, 46, 3, WOOD.lightened(0.2f));
+    p.shadow(0, 17, 26, 4.5f);
+    p.box(-17, 2, 3, 9, WOOD_DARK.darkened(0.3f));   // the far legs
+    p.box(14, 2, 3, 9, WOOD_DARK.darkened(0.3f));
+    p.box(-21, 4, 4, 13, WOOD_DARK);
+    p.box(17, 4, 4, 13, WOOD_DARK);
+    p.block(-24, -11, 48, 15, WOOD, 10);
+    p.line(-19, -7, 6, -7, WOOD.darkened(0.12f), 1.0f);   // grain
+    p.line(-6, -4, 19, -4, WOOD.darkened(0.12f), 1.0f);
+    p.box(-7, 6, 14, 4, WOOD_DARK);                        // a drawer
+    p.dot(0, 8, 1.0f, METAL_LIGHT);
 }
 
 void glass_case(const Pen &p) {
-    p.box(-16, 5, 32, 10, METAL_DARK);
-    p.box(-14, -14, 28, 19, Color(0.45f, 0.6f, 0.7f, 1.0f));
-    p.rect(-12, -12, 24, 15, Color(0.2f, 0.28f, 0.36f, 1.0f));
-    p.line(-9, -3, -3, -10, Color(1, 1, 1, 0.5f), 1.5f);
+    p.shadow(0, 17, 20, 4);
+    p.block(-17, 3, 34, 13, METAL_DARK, 5);
+    p.box(-14, -15, 28, 19, Color(0.45f, 0.6f, 0.7f, 1.0f));
+    p.shade(-12, -13, 24, 15, 2, Color(0.26f, 0.36f, 0.46f, 1.0f), Color(0.14f, 0.2f, 0.28f, 1.0f));
+    p.line(-9, -3, -3, -10, Color(1, 1, 1, 0.45f), 1.5f);   // light on the glass
+    p.line(-5, -2, -1, -7, Color(1, 1, 1, 0.25f), 1.0f);
 }
 
 void locker(const Pen &p, const Color &accent, bool on) {
-    p.box(-14, -19, 28, 38, METAL);
-    p.rect(-14, -19, 28, 3, METAL_LIGHT);
+    p.shadow(0, 20, 18, 4);
+    p.block(-14, -21, 28, 40, METAL, 5);
+    p.shade(-11, -13, 22, 30, 2, METAL.darkened(0.05f), METAL.darkened(0.22f));  // the door, set in
     for (int i = 0; i < 3; i++) {
-        p.rect(-9, -12 + i * 4.0f, 18, 2, HOLE);
+        p.rect(-8, -10 + i * 4.0f, 16, 2, HOLE);
     }
-    p.rect(7, 4, 3, 9, METAL_LIGHT);
+    p.box(6, 4, 3, 8, METAL_LIGHT);
     p.dot(-7, 8, 2.5f, on ? GREEN : Color(0.8f, 0.2f, 0.2f, 1.0f));
 }
 
@@ -265,10 +210,14 @@ void wall_hook(const Pen &p) {
 }
 
 void small_box(const Pen &p) {
-    p.box(-15, -6, 30, 18, WOOD);
-    p.box(-16, -12, 32, 7, WOOD_DARK);
-    p.box(-3, -5, 6, 7, GOLD);
-    p.dot(0, -2, 1.3f, HOLE);
+    p.shadow(0, 14, 19, 3.5f);
+    p.block(-16, -13, 32, 26, WOOD, 10);
+    p.rect(-11, -13, 3, 26, METAL_DARK);     // iron straps over the lid and down the front
+    p.rect(8, -13, 3, 26, METAL_DARK);
+    p.rect(-11, -13, 3, 10, METAL);
+    p.rect(8, -13, 3, 10, METAL);
+    p.box(-3, 0, 6, 7, GOLD);
+    p.dot(0, 3, 1.3f, HOLE);
 }
 
 // ---- Places where an item goes ----
@@ -358,6 +307,19 @@ void key(const Pen &p) {
     p.box(1.5f, 10, 3, 2.5f, GOLD);
 }
 
+// An old printed photo: a mother and a small child.
+void photo(const Pen &p) {
+    p.shadow(0, 12, 13, 4);
+    p.box(-11, -12, 22, 25, PAPER);
+    p.shade(-9, -10, 18, 16, 0, Color(0.95f, 0.75f, 0.45f, 1.0f), Color(0.8f, 0.5f, 0.32f, 1.0f));
+    p.rect(-6.5f, -1, 7, 7, Color(0.16f, 0.36f, 0.42f, 1.0f));
+    p.dot(-3, -3.5f, 3.6f, METAL_LIGHT);
+    p.dot(-3, -3, 2.6f, SKIN);
+    p.rect(1.5f, 2.5f, 5, 3.5f, Color(0.9f, 0.22f, 0.26f, 1.0f));
+    p.dot(4, 0.5f, 2.8f, METAL_LIGHT);
+    p.dot(4, 1, 2.0f, SKIN);
+}
+
 } // namespace
 
 void art::draw(CanvasItem *canvas, const String &kind, const Color &accent, bool on, float level) {
@@ -383,6 +345,7 @@ void art::draw(CanvasItem *canvas, const String &kind, const Color &accent, bool
     else if (kind == "socket") socket(p, on);
     else if (kind == "fusebox") fuse_box(p, on);
     else if (kind == "keyslot") key_slot(p, on);
+    else if (kind == "photo") photo(p);
     // Items are named by their item id, so two ids have a plainer alias.
     else if (kind == "keycard") keycard(p);
     else if (kind == "crystal" || kind == "lens") crystal(p);
@@ -393,70 +356,6 @@ void art::draw(CanvasItem *canvas, const String &kind, const Color &accent, bool
     else if (!kind.is_empty()) {
         // Unknown name: draw a plain marker so the mistake is visible.
         p.box(-10, -10, 20, 20, accent);
-    }
-}
-
-void art::draw_person(CanvasItem *canvas, int facing, float phase) {
-    if (!canvas) return;
-    const Pen p{ canvas };
-
-    const float swing = Math::sin(phase);
-    const float bob = -Math::abs(swing) * 1.5f;
-    const bool sideways = facing == 2 || facing == 3;
-    const float side = facing == 2 ? -1.0f : 1.0f;
-
-    p.oval(0, 15, 11, 4, Color(0, 0, 0, 0.35f));
-
-    // Legs: walking up or down they take turns stepping forward; walking
-    // sideways they scissor.
-    float left_x = -6.0f, right_x = 1.0f, left_len = 10.0f, right_len = 10.0f;
-    if (sideways) {
-        left_x = -2.5f + swing * 4.0f;
-        right_x = -2.5f - swing * 4.0f;
-    } else {
-        left_len += swing * 2.5f;
-        right_len -= swing * 2.5f;
-    }
-    p.box(left_x, 4 + bob, 5, left_len, SUIT_DARK);
-    p.rect(left_x, 4 + bob + left_len - 3, 5, 3, BOOT);
-    p.box(right_x, 4 + bob, 5, right_len, SUIT_DARK);
-    p.rect(right_x, 4 + bob + right_len - 3, 5, 3, BOOT);
-
-    // Arms swing against the legs.
-    const float arm_l = sideways ? 0.0f : -swing * 2.0f;
-    const float arm_r = sideways ? 0.0f : swing * 2.0f;
-    if (!sideways) {
-        p.box(-11.5f, -9 + bob + arm_l, 3.5f, 11, SUIT_DARK);
-        p.dot(-9.7f, 3.5f + bob + arm_l, 2.2f, SKIN);
-        p.box(8, -9 + bob + arm_r, 3.5f, 11, SUIT_DARK);
-        p.dot(9.7f, 3.5f + bob + arm_r, 2.2f, SKIN);
-    }
-
-    // Body, with a belt and a shoulder patch.
-    const float body_w = sideways ? 11.0f : 16.0f;
-    p.box(-body_w * 0.5f, -10 + bob, body_w, 15, SUIT);
-    p.rect(-body_w * 0.5f, 1 + bob, body_w, 2, BOOT);
-    if (facing == 0) {
-        p.rect(2, -7 + bob, 4, 3, GOLD);
-    } else if (facing == 1) {
-        p.rect(-5, -8 + bob, 10, 9, SUIT_DARK);  // backpack
-    }
-    if (sideways) {
-        p.box(-1.75f + swing * 3.0f, -8 + bob, 3.5f, 11, SUIT_DARK);
-        p.dot(swing * 3.0f, 4.5f + bob, 2.2f, SKIN);
-    }
-
-    // Head: hair all round, then the face on the side being looked at.
-    p.ball(0, -18 + bob, 8, HAIR);
-    if (facing != 1) {
-        const float fx = sideways ? side * 3.0f : 0.0f;
-        p.oval(fx, -16.5f + bob, sideways ? 5.5f : 6.5f, 5.5f, SKIN);
-        if (sideways) {
-            p.dot(side * 5.0f, -17 + bob, 1.2f, OUTLINE);
-        } else {
-            p.dot(-2.6f, -17 + bob, 1.2f, OUTLINE);
-            p.dot(2.6f, -17 + bob, 1.2f, OUTLINE);
-        }
     }
 }
 

@@ -68,6 +68,62 @@ position = Vector2(-400, 0)
 color = Color(0.5, 0.54, 0.68, 1)
 polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
 
+[node name="Backdrop" type="Backdrop" parent="."]
+seed = 41
+
+[node name="Decor" type="Node2D" parent="."]
+modulate = Color(0.8, 0.82, 0.88, 1)
+
+[node name="Machines1" type="Decor" parent="Decor"]
+position = Vector2(-320, -200)
+scale = Vector2(1.3, 1.3)
+kind = "machines"
+
+[node name="Machines2" type="Decor" parent="Decor"]
+position = Vector2(-246, -200)
+scale = Vector2(1.3, 1.3)
+kind = "machines"
+
+[node name="Shelf3" type="Decor" parent="Decor"]
+position = Vector2(-40, -200)
+scale = Vector2(1.3, 1.3)
+kind = "shelf"
+
+[node name="Plant4" type="Decor" parent="Decor"]
+position = Vector2(40, -196)
+scale = Vector2(1.3, 1.3)
+kind = "plant"
+
+[node name="Lamp5" type="Decor" parent="Decor"]
+position = Vector2(345, -200)
+scale = Vector2(1.3, 1.3)
+kind = "lamp"
+
+[node name="Plant6" type="Decor" parent="Decor"]
+position = Vector2(-335, 198)
+scale = Vector2(1.3, 1.3)
+kind = "plant"
+
+[node name="Chair7" type="Decor" parent="Decor"]
+position = Vector2(-270, 170)
+scale = Vector2(1.3, 1.3)
+kind = "chair"
+
+[node name="Lamp8" type="Decor" parent="Decor"]
+position = Vector2(-100, 205)
+scale = Vector2(1.3, 1.3)
+kind = "lamp"
+
+[node name="Desk9" type="Decor" parent="Decor"]
+position = Vector2(30, -60)
+scale = Vector2(1.3, 1.3)
+kind = "desk"
+
+[node name="Chair10" type="Decor" parent="Decor"]
+position = Vector2(30, -18)
+scale = Vector2(1.3, 1.3)
+kind = "chair"
+
 [node name="DoorToMaintenance" parent="." instance=ExtResource("1_door")]
 position = Vector2(-380, 0)
 target_room = "res://scenes/rooms/room_03.tscn"
@@ -85,12 +141,12 @@ art = "note"
 display_name = "Crew Note"
 position = Vector2(-150, -160)
 past_prompt = "Read Crew Note"
-past_log_title = "CREW NOTE — 2089"
+past_log_title = "CREW NOTE — Year 2089"
 past_log_body = "The receiver is running. The spare crystal is in its case.
 My keycard is on the desk. It opens the battery locker.  — Ito"
 present_prompt = "Read Crew Note"
-present_log_title = "CREW NOTE — 2119"
-present_log_body = "Before they left, the crew took the receiver apart so it could never hear the future again.
+present_log_title = "CREW NOTE — Year 2119"
+present_log_body = "On Captain Hale's orders, the crew took the receiver apart so it could never hear the future again.
 Its crystal is gone, the spare is broken in its case, and every battery is flat."
 future_prompt = "Read Crew Note"
 future_log_title = "CREW NOTE — THREE DAYS FROM NOW"
@@ -180,11 +236,9 @@ puzzle_id = &"room04_array"
 required_flags = PackedStringArray("room04_lens", "room04_cell")
 missing_messages = PackedStringArray("No crystal in the crystal slot.", "No charged battery in the battery slot.")
 success_title = "RECEIVER — LAST CALL HEARD"
-success_body = "Last thing received: the distress call.
-It was sent from the Core Chamber of this station, three days from now.
-The voice is yours.
-The Core Chamber door slides open."
-done_body = "Replay complete. The Core Chamber is open."
+success_body = "The last call it heard starts to play again, clearer this time.
+The Storage Bay door slides open."
+done_body = "The call has been heard. The Storage Bay is open."
 past_inactive_message = "Running, and listening to the future. Only the crew can work it."
 present_active = true
 future_inactive_message = "Dark. Whatever it was built to hear, it has finished hearing."
@@ -192,7 +246,18 @@ future_inactive_message = "Dark. Whatever it was built to hear, it has finished 
 [node name="DoorToCore" parent="." instance=ExtResource("1_door")]
 position = Vector2(380, 0)
 required_flag = &"room04_array"
-target_room = "res://scenes/rooms/room_05.tscn"
+target_room = "res://scenes/rooms/room_storage.tscn"
 spawn_point = &"SpawnFromLab"
-destination_name = "Core Chamber"
+destination_name = "Storage Bay"
 locked_message = "Locked. It will only open once the receiver is working."
+
+[node name="StoryReceiver" type="StoryMoment" parent="."]
+moment_id = &"story_room04_receiver"
+required_flag = &"room04_array"
+text = "# UNKNOWN VOICE
+@wave 0.25
+\"Mom... can you hear me?\"
+---
+# RIN
+\"It's the voice from my radio. He's calling for his mom.
+Who is he?\""

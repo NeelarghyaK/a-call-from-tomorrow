@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1040" viewBox="0 0 1500 1040">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#101827"/><stop offset="1" stop-color="#202b3b"/></linearGradient>
+ <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#e3e6d8"/><stop offset="1" stop-color="#95a8a8"/></linearGradient>
+ <linearGradient id="hood" x2="0" y2="1"><stop stop-color="#d5cdbd"/><stop offset="1" stop-color="#9e9584"/></linearGradient>
+ <linearGradient id="future" x2="0" y2="1"><stop stop-color="#d9d7e7"/><stop offset="1" stop-color="#9497b5"/></linearGradient>
+ <style>.eyebrow{font:600 13px 'Segoe UI',sans-serif;letter-spacing:2px;fill:#9fb0c1}.headline{font:700 34px 'Segoe UI',sans-serif;letter-spacing:2px;fill:#f0f4f6}.lead{font:15px 'Segoe UI',sans-serif;fill:#b2c0cc}.concept{font:700 19px 'Segoe UI',sans-serif;letter-spacing:1px;fill:#f2f4f3}.tag{font:600 11px 'Segoe UI',sans-serif;letter-spacing:1.5px;fill:#e5bd73}.note{font:14px 'Segoe UI',sans-serif;fill:#bec9d1}.view{font:10px 'Segoe UI',sans-serif;letter-spacing:1.3px;fill:#96a8b8}</style>
+</defs>
+<rect width="1500" height="1040" fill="url(#bg)"/>
+<text x="55" y="48" class="eyebrow">ECHOES OF TOMORROW  /  CHARACTER DESIGN EXPLORATION</text>
+<text x="55" y="93" class="headline">THREE STYLES, ONE INVESTIGATOR</text>
+<text x="55" y="122" class="lead">Balanced head, torso and legs; clear carried item; silhouettes designed to read at 50–60 pixels tall.</text>
+
+<!-- cards -->
+<g><rect x="45" y="153" width="455" height="823" rx="12" fill="#202c3d" stroke="#59697c"/><rect x="522" y="153" width="455" height="823" rx="12" fill="#202c3d" stroke="#59697c"/><rect x="999" y="153" width="455" height="823" rx="12" fill="#202c3d" stroke="#59697c"/>
+<path d="M57 154h431" stroke="#e4ae63" stroke-width="5"/><path d="M534 154h431" stroke="#77cbd1" stroke-width="5"/><path d="M1011 154h431" stroke="#b195e3" stroke-width="5"/></g>
+<text x="70" y="193" class="eyebrow">01  /  PIXEL ADVENTURE</text><text x="70" y="223" class="concept">THE QUIET SURVEYOR</text>
+<text x="547" y="193" class="eyebrow">02  /  INKED STORYBOOK</text><text x="547" y="223" class="concept">THE SIGNAL KEEPER</text>
+<text x="1024" y="193" class="eyebrow">03  /  GRAPHIC SCI-FI</text><text x="1024" y="223" class="concept">THE TIME DRIFTER</text>
+<g class="view"><text x="142" y="256">FRONT</text><text x="276" y="256">BACK</text><text x="407" y="256">SIDE</text><text x="619" y="256">FRONT</text><text x="753" y="256">BACK</text><text x="884" y="256">SIDE</text><text x="1096" y="256">FRONT</text><text x="1230" y="256">BACK</text><text x="1361" y="256">SIDE</text></g>
+<g fill="#28374a" stroke="#617288" stroke-opacity=".38"><rect x="67" y="267" width="119" height="420" rx="8"/><rect x="201" y="267" width="119" height="420" rx="8"/><rect x="335" y="267" width="119" height="420" rx="8"/><rect x="544" y="267" width="119" height="420" rx="8"/><rect x="678" y="267" width="119" height="420" rx="8"/><rect x="812" y="267" width="119" height="420" rx="8"/><rect x="1021" y="267" width="119" height="420" rx="8"/><rect x="1155" y="267" width="119" height="420" rx="8"/><rect x="1289" y="267" width="119" height="420" rx="8"/></g>
+<g stroke="#cdd9df" stroke-opacity=".12" stroke-dasharray="4 7"><path d="M126 278v390M260 278v390M394 278v390M603 278v390M737 278v390M871 278v390M1080 278v390M1214 278v390M1348 278v390"/></g>
+
+<!-- PIXEL: front; 65x145 proportions, square pixel shapes -->
+<g transform="translate(92 292)" stroke="#172331" stroke-width="3" stroke-linejoin="round">
+ <!-- boots / separated legs --> <path fill="#354557" d="M15 103h16v29H15zM37 103h16v29H37z"/><path fill="#c88858" d="M12 131h20v8H8v-4zM37 131h20v8H37z"/>
+ <!-- clear head --> <path fill="#dce3d8" d="M16 4h36v8h4v24H52v8H16v-8h-4V12h4z"/><path fill="#22394a" d="M18 20h32v12H18z"/><path fill="#79d5d9" d="M21 21h27v3H21z" stroke="none"/><path fill="#e9b55f" d="M30 0h8v4h-8z" stroke="none"/>
+ <!-- neck, torso and jacket --> <path fill="#8da3aa" d="M25 44h17v8H25z"/><path fill="#cad6d3" d="M17 51h32v8h5v39H48v8H18v-8h-5V59h4z"/><path fill="#5a7078" d="M25 50h17v8l-8 8-9-8z"/><path fill="#e8b45f" d="M31 67h7v20h-7z" stroke="none"/><path fill="#273d4b" d="M39 79h11v14H39z"/><circle cx="45" cy="84" r="2" fill="#75d8dd" stroke="none"/>
+ <!-- arms, clear hands --> <path fill="#bac9c8" d="M12 57h6v8h-4v17h-8V64h6zM49 57h7v7h4v17h-8V65h-3z"/><path fill="#c88858" d="M6 80h8v9H6zM52 80h8v9h-8z"/>
+ <!-- hand lens --> <path fill="none" stroke="#e5b65f" stroke-width="4" d="M59 84l5 6"/><rect x="61" y="89" width="12" height="12" rx="5" fill="#1c3344" stroke="#e5b65f"/><path d="M64 94h6" stroke="#80dbe0"/>
+</g>
+<!-- PIXEL back -->
+<g transform="translate(226 292)" stroke="#172331" stroke-width="3" stroke-linejoin="round">
+ <path fill="#354557" d="M15 103h16v29H15zM37 103h16v29H37z"/><path fill="#c88858" d="M12 131h20v8H8v-4zM37 131h20v8H37z"/>
+ <path fill="#dce3d8" d="M16 4h36v8h4v24H52v8H16v-8h-4V12h4z"/><path fill="#334b58" d="M18 20h32v12H18z"/><path fill="#e9b55f" d="M30 0h8v4h-8z" stroke="none"/>
+ <path fill="#8da3aa" d="M25 44h17v8H25z"/><path fill="#cad6d3" d="M17 51h32v8h5v39H48v8H18v-8h-5V59h4z"/><path fill="#354b5b" d="M22 60h27v39H22z"/><path fill="#e8b45f" d="M31 69h7v18h-7z" stroke="none"/><path fill="#283f50" d="M22 58h27v7H22z"/>
+ <path fill="#bac9c8" d="M12 57h6v8h-4v17h-8V64h6zM49 57h7v7h4v17h-8V65h-3z"/><path fill="#c88858" d="M6 80h8v9H6zM52 80h8v9h-8z"/>
+</g>
+<!-- PIXEL side: facing right -->
+<g transform="translate(360 292)" stroke="#172331" stroke-width="3" stroke-linejoin="round">
+ <path fill="#354557" d="M20 103h15v29H20zM37 103h15v29H37z"/><path fill="#c88858" d="M18 131h19v8H13v-4zM38 131h19v8H38z"/>
+ <path fill="#dce3d8" d="M22 4h31v8h4v20h-4v8H22v-8h-4V12h4z"/><path fill="#22394a" d="M24 20h29v12H24z"/><path fill="#79d5d9" d="M27 21h25v3H27z" stroke="none"/><path fill="#e9b55f" d="M34 0h8v4h-8z" stroke="none"/>
+ <path fill="#8da3aa" d="M28 42h15v9H28z"/><path fill="#cad6d3" d="M21 51h30v8l6 34 7 15H20l-5-8 4-37h2z"/><path fill="#5a7078" d="M27 50h15v8l-8 8-7-8z"/><path fill="#e8b45f" d="M33 67h7v20h-7z" stroke="none"/><path fill="#bac9c8" d="M18 58h7v7h-3v16h-8V64h4z"/><path fill="#c88858" d="M14 80h8v9h-8z"/><rect x="10" y="91" width="12" height="12" rx="5" fill="#1c3344" stroke="#e5b65f"/><path d="M14 96h5" stroke="#80dbe0"/>
+</g>
+
+<!-- STORYBOOK: front; smooth, open face, recognizable hood silhouette -->
+<g transform="translate(569 292)" stroke="#28313a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#394554" d="M15 104q8 2 16 0l-1 29H14zM39 104q8 2 16 0l3 29H39z"/><path fill="#b77a52" d="M13 130h19v9H7q1-6 6-9M40 130h19q7 3 8 9H41z"/>
+ <path fill="url(#hood)" d="M18 51q10-9 25-6 12 2 16 14l-2 45q-16 10-42 0l-3-39q1-8 6-14z"/><path fill="#54616a" d="M24 49q10 8 24 0l6 9-13 14-15-14z"/><path fill="#d2824f" d="M34 70h8v23h-8z" stroke="none"/><path fill="#344653" d="M46 85h15v17H46z"/><circle cx="53" cy="91" r="3" fill="#77dadd" stroke="none"/>
+ <path fill="#acaa9c" d="M18 58q-8-4-11 6L0 82q-1 7 5 10 6 1 10-8l9-16zM54 58q8-4 11 6l7 18q2 8-5 10-6 1-10-8l-8-16z"/><path fill="#b77a52" d="M0 83q5-4 10 1l-3 11q-8 2-9-4zM63 82q5-3 10 1l-2 11q-8 2-10-4z"/>
+ <!-- hood framing a clear face --> <path fill="#4c5961" d="M16 45q1-30 23-33 26 2 27 33l-8 19H23z"/><path fill="#d59a76" d="M25 39q2-18 14-19 14 1 15 19v17H25z"/><path fill="#263744" d="M25 41q15-7 29 0v10H25z"/><path fill="#ead9bd" d="M29 55h21l6 7-16 10-16-10z"/><path fill="#e2b263" d="M35 11q4-5 8 0v6h-8z" stroke="none"/>
+ <!-- handheld radio --> <path fill="#263b49" d="M66 86h13v25H66z"/><path d="M72 86V79" fill="none" stroke="#e2b263"/><circle cx="72" cy="94" r="2.5" fill="#75dadd" stroke="none"/>
+</g>
+<!-- STORYBOOK back -->
+<g transform="translate(703 292)" stroke="#28313a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#394554" d="M15 104q8 2 16 0l-1 29H14zM39 104q8 2 16 0l3 29H39z"/><path fill="#b77a52" d="M13 130h19v9H7q1-6 6-9M40 130h19q7 3 8 9H41z"/>
+ <path fill="url(#hood)" d="M18 51q10-9 25-6 12 2 16 14l-2 45q-16 10-42 0l-3-39q1-8 6-14z"/><path fill="#4c5961" d="M16 45q1-30 23-33 26 2 27 33l-8 19H23z"/><path fill="#45535e" d="M24 60h32v39H24z"/><path fill="#253b48" d="M22 69h36v35H22z"/><path fill="#d2824f" d="M35 75h8v25h-8z" stroke="none"/><path fill="#e2b263" d="M35 11q4-5 8 0v6h-8z" stroke="none"/>
+ <path fill="#acaa9c" d="M18 58q-8-4-11 6L0 82q-1 7 5 10 6 1 10-8l9-16zM54 58q8-4 11 6l7 18q2 8-5 10-6 1-10-8l-8-16z"/><path fill="#b77a52" d="M0 83q5-4 10 1l-3 11q-8 2-9-4zM63 82q5-3 10 1l-2 11q-8 2-10-4z"/>
+</g>
+<!-- STORYBOOK side -->
+<g transform="translate(837 292)" stroke="#28313a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#394554" d="M23 104q8 2 16 0v29H22zM42 104q8 2 15 0l8 29H42z"/><path fill="#b77a52" d="M22 130h19v9H16q1-6 6-9M51 130h19q7 3 8 9H53z"/>
+ <path fill="url(#hood)" d="M22 51q11-10 27-5 13 4 13 17l-5 41q-17 8-39 0l-5-39q1-8 9-14z"/><path fill="#54616a" d="M28 49q10 8 23 0l7 10-14 14-15-14z"/><path fill="#d2824f" d="M39 70h8v23h-8z" stroke="none"/><path fill="#acaa9c" d="M21 58q-8-4-11 6L3 82q-1 7 5 10 6 1 10-8l9-16z"/><path fill="#b77a52" d="M3 83q5-4 10 1l-3 11q-8 2-9-4z"/>
+ <path fill="#4c5961" d="M24 45q2-30 23-33 25 2 25 30l-11 25H29z"/><path fill="#d59a76" d="M32 39q2-18 13-19 14 1 15 19l-7 17H32z"/><path fill="#263744" d="M32 41q15-7 28 0l-5 10H32z"/><path fill="#ead9bd" d="M33 55h21l5 7-16 10-15-10z"/><path fill="#263b49" d="M64 87h13v25H64z"/>
+</g>
+
+<!-- GRAPHIC: front, rounded but balanced, pronounced separate head -->
+<g transform="translate(1046 292)" stroke="#20263b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#454a62" d="M15 105h19v29H14zM39 105h19l3 29H39z"/><path fill="#bf8058" d="M13 132h21v8H7q1-5 6-8M39 132h22q7 3 8 8H40z"/>
+ <path fill="url(#future)" d="M16 55q9-10 27-10t27 10l4 48q-29 17-62 0z"/><path fill="#5c5b72" d="M26 48h31l9 12-18 16H33L18 60z"/><path fill="#e0af68" d="M35 72h8v24h-8z" stroke="none"/><rect x="48" y="85" width="15" height="17" rx="3" fill="#29394b"/><circle cx="55" cy="91" r="3" fill="#78d9dd" stroke="none"/>
+ <path fill="#c5c7d4" d="M16 59q-9-4-13 7L-3 84q-2 7 5 10 7 1 11-8l9-17zM70 59q9-4 12 7l7 18q2 8-5 10-6 1-10-8l-8-17z"/><path fill="#bf8058" d="M-3 84q5-4 11 1l-3 11q-8 2-9-4zM79 83q5-3 10 1l-2 11q-8 2-10-4z"/>
+ <!-- distinct helmet dome and visor --> <path fill="#e2e0ea" d="M16 43q0-32 28-34 29 2 29 34l-5 17H21z"/><path fill="#28394c" d="M20 37q24-13 49 0v18H20z"/><path fill="#83d9dc" d="M24 40q21-9 41 0v4q-20-6-41 1z" stroke="none"/><path fill="#bd9be9" d="m33 9 7-5 7 5v5H33z" stroke="none"/>
+ <path fill="none" stroke="#af8de1" stroke-width="4" d="m62 53 8 8-8 8 7 8-7 9"/><path fill="none" stroke="#dfb36d" stroke-width="4" d="M84 92l7 6"/><circle cx="94" cy="105" r="9" fill="#29394b" stroke="#dfb36d"/><circle cx="94" cy="105" r="3" fill="#bd9be9" stroke="none"/>
+</g>
+<!-- GRAPHIC back -->
+<g transform="translate(1180 292)" stroke="#20263b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#454a62" d="M15 105h19v29H14zM39 105h19l3 29H39z"/><path fill="#bf8058" d="M13 132h21v8H7q1-5 6-8M39 132h22q7 3 8 8H40z"/>
+ <path fill="url(#future)" d="M16 55q9-10 27-10t27 10l4 48q-29 17-62 0z"/><path fill="#5c5b72" d="M26 48h31l9 12-18 16H33L18 60z"/><path fill="#2c3a4c" d="M25 63h38v39H25z"/><path fill="#bd9be9" d="M42 67h6v31h-6z" stroke="none"/><path fill="none" stroke="#e1b06a" stroke-width="3" d="m31 76 9 7-8 8 9 7"/>
+ <path fill="#c5c7d4" d="M16 59q-9-4-13 7L-3 84q-2 7 5 10 7 1 11-8l9-17zM70 59q9-4 12 7l7 18q2 8-5 10-6 1-10-8l-8-17z"/><path fill="#bf8058" d="M-3 84q5-4 11 1l-3 11q-8 2-9-4zM79 83q5-3 10 1l-2 11q-8 2-10-4z"/>
+ <path fill="#e2e0ea" d="M16 43q0-32 28-34 29 2 29 34l-5 17H21z"/><path fill="#28394c" d="M20 37q24-13 49 0v18H20z"/><path fill="#bd9be9" d="M33 9 40 4l7 5v5H33z" stroke="none"/>
+</g>
+<!-- GRAPHIC side -->
+<g transform="translate(1314 292)" stroke="#20263b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#454a62" d="M24 105h19v29H23zM45 105h19l10 29H49z"/><path fill="#bf8058" d="M22 132h21v8H16q1-5 6-8M56 132h22q7 3 8 8H57z"/>
+ <path fill="url(#future)" d="M23 55q10-11 27-10 18 1 22 13l-4 46q-28 13-54 0l-2-40q1-6 11-9z"/><path fill="#5c5b72" d="M30 48h30l11 12-18 16H37L23 60z"/><path fill="#e0af68" d="M42 72h8v24h-8z" stroke="none"/><path fill="none" stroke="#af8de1" stroke-width="4" d="m63 53 8 8-8 8 7 8-7 9"/>
+ <path fill="#c5c7d4" d="M24 59q-9-4-13 7L5 84q-2 7 5 10 7 1 11-8l9-17z"/><path fill="#bf8058" d="M5 84q5-4 11 1l-3 11q-8 2-9-4z"/><path fill="#e2e0ea" d="M24 43q0-32 27-34 28 2 28 32l-9 19H30z"/><path fill="#28394c" d="M28 37q23-13 48 0l-4 18H28z"/><path fill="#83d9dc" d="M32 40q20-9 40 0l-1 4q-20-6-39 1z" stroke="none"/><circle cx="17" cy="106" r="8" fill="#29394b" stroke="#dfb36d"/><circle cx="17" cy="106" r="3" fill="#bd9be9" stroke="none"/>
+</g>
+
+<!-- concept summaries -->
+<g><path d="M70 721h405M547 721h405M1024 721h405" stroke="#66798d" stroke-opacity=".5"/></g>
+<text x="70" y="755" class="note">Compact pixel shapes keep the visor, gloves and lens</text><text x="70" y="778" class="note">legible when the sprite is tiny.</text><text x="70" y="822" class="tag">CARRIES  /  HAND LENS</text>
+<text x="547" y="755" class="note">A clear human face and soft hood make the silence</text><text x="547" y="778" class="note">feel personal; the handheld radio gives a story cue.</text><text x="547" y="822" class="tag">CARRIES  /  SIGNAL RADIO</text>
+<text x="1024" y="755" class="note">A round helmet and grounded workwear, with a violet</text><text x="1024" y="778" class="note">time fracture that grows clearer in later eras.</text><text x="1024" y="822" class="tag">CARRIES  /  PHASE COMPASS</text>
+<g transform="translate(70 901)"><circle cx="0" cy="0" r="7" fill="#e0a85d"/><text x="15" y="5" class="view">PAST  /  AMBER</text><circle cx="155" cy="0" r="7" fill="#68cad7"/><text x="170" y="5" class="view">PRESENT  /  BLUE</text><circle cx="350" cy="0" r="7" fill="#ad8ce0"/><text x="365" y="5" class="view">FUTURE  /  VIOLET</text></g>
+<g transform="translate(547 901)"><circle cx="0" cy="0" r="7" fill="#e0a85d"/><text x="15" y="5" class="view">PAST  /  AMBER</text><circle cx="155" cy="0" r="7" fill="#68cad7"/><text x="170" y="5" class="view">PRESENT  /  BLUE</text><circle cx="350" cy="0" r="7" fill="#ad8ce0"/><text x="365" y="5" class="view">FUTURE  /  VIOLET</text></g>
+<g transform="translate(1024 901)"><circle cx="0" cy="0" r="7" fill="#e0a85d"/><text x="15" y="5" class="view">PAST  /  AMBER</text><circle cx="155" cy="0" r="7" fill="#68cad7"/><text x="170" y="5" class="view">PRESENT  /  BLUE</text><circle cx="350" cy="0" r="7" fill="#ad8ce0"/><text x="365" y="5" class="view">FUTURE  /  VIOLET</text></g>
+<text x="1430" y="951" text-anchor="end" class="eyebrow">ORIGINAL STYLE DIRECTIONS  /  NOT DIRECT COPIES</text>
+</svg>

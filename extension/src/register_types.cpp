@@ -19,10 +19,18 @@
 #include "item_socket.h"
 #include "activator.h"
 #include "art.h"
+#include "crate_room.h"
+#include "backdrop.h"
 #include "work_bar.h"
 #include "carry_slot.h"
 #include "player_figure.h"
 #include "story_card.h"
+#include "story_moment.h"
+#include "story_scene.h"
+#include "portrait.h"
+#include "voice_wave.h"
+#include "reunion.h"
+#include "test_menu.h"
 #include "shift_limit.h"
 #include "ending_trigger.h"
 #include "room_label.h"
@@ -79,10 +87,21 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<ItemSocket>();
     ClassDB::register_class<Activator>();
     ClassDB::register_class<Art>();
+    ClassDB::register_class<Crate>();
+    ClassDB::register_class<CrateRoom>();
+    ClassDB::register_class<CrateReset>();
+    ClassDB::register_class<Backdrop>();
+    ClassDB::register_class<Decor>();
     ClassDB::register_class<WorkBar>();
     ClassDB::register_class<CarrySlot>();
     ClassDB::register_class<PlayerFigure>();
+    ClassDB::register_class<Portrait>();
+    ClassDB::register_class<VoiceWave>();
+    ClassDB::register_class<StoryScene>();
     ClassDB::register_class<StoryCard>();
+    ClassDB::register_class<StoryMoment>();
+    ClassDB::register_class<Reunion>();
+    ClassDB::register_class<TestMenu>();
     ClassDB::register_class<ShiftLimit>();
     ClassDB::register_class<EndingTrigger>();
     ClassDB::register_class<RoomLabel>();
@@ -100,6 +119,8 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
         ensure_input_action(imap, "move_down",  {KEY_S, KEY_DOWN});
         ensure_input_action(imap, "interact",   {KEY_E});
         ensure_input_action(imap, "shift",      {KEY_SHIFT, KEY_SPACE});
+        ensure_input_action(imap, "reset_room", {KEY_R});
+        ensure_input_action(imap, "back",       {KEY_Q});
     }
 }
 

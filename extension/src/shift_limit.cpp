@@ -3,7 +3,6 @@
 #include "game_state.h"
 #include "log_display.h"
 #include "room_manager.h"
-#include "story_card.h"
 #include "timeline.h"
 #include "timeline_controller.h"
 #include <godot_cpp/classes/engine.hpp>
@@ -41,10 +40,6 @@ void ShiftLimit::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_reset_title"), &ShiftLimit::get_reset_title);
     ClassDB::bind_method(D_METHOD("set_reset_message", "text"), &ShiftLimit::set_reset_message);
     ClassDB::bind_method(D_METHOD("get_reset_message"), &ShiftLimit::get_reset_message);
-    ClassDB::bind_method(D_METHOD("set_ending_title", "text"), &ShiftLimit::set_ending_title);
-    ClassDB::bind_method(D_METHOD("get_ending_title"), &ShiftLimit::get_ending_title);
-    ClassDB::bind_method(D_METHOD("set_ending_body", "text"), &ShiftLimit::set_ending_body);
-    ClassDB::bind_method(D_METHOD("get_ending_body"), &ShiftLimit::get_ending_body);
 
     ADD_PROPERTY(PropertyInfo(Variant::INT, "budget"), "set_budget", "get_budget");
     ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "final_flag"), "set_final_flag", "get_final_flag");
@@ -56,9 +51,6 @@ void ShiftLimit::_bind_methods() {
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "reset_title"), "set_reset_title", "get_reset_title");
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "reset_message", PROPERTY_HINT_MULTILINE_TEXT),
         "set_reset_message", "get_reset_message");
-    ADD_PROPERTY(PropertyInfo(Variant::STRING, "ending_title"), "set_ending_title", "get_ending_title");
-    ADD_PROPERTY(PropertyInfo(Variant::STRING, "ending_body", PROPERTY_HINT_MULTILINE_TEXT),
-        "set_ending_body", "get_ending_body");
 }
 
 void ShiftLimit::_ready() {
@@ -86,6 +78,8 @@ void ShiftLimit::_begin() {
     if (!tc || !gs) return;
 
     if (!final_flag.is_empty() && gs->has_flag(final_flag)) {
+        // There are no shifts left here, so never start in another time.
+        tc->set_timeline(TIMELINE_PRESENT);
         _arm();
         return;
     }
@@ -121,12 +115,7 @@ void ShiftLimit::_on_flag_set(const StringName &flag) {
 }
 
 void ShiftLimit::_on_shift_refused() {
-    if (armed) {
-        if (StoryCard *card = StoryCard::get_singleton()) {
-            card->show_ending(ending_title, ending_body);
-        }
-        return;
-    }
+    if (armed) return;
 
     // Out of shifts: snap the room back to how it was on entry.
     _clear_state();
@@ -157,7 +146,3 @@ void ShiftLimit::set_reset_title(const String &p_text) { reset_title = p_text; }
 String ShiftLimit::get_reset_title() const { return reset_title; }
 void ShiftLimit::set_reset_message(const String &p_text) { reset_message = p_text; }
 String ShiftLimit::get_reset_message() const { return reset_message; }
-void ShiftLimit::set_ending_title(const String &p_text) { ending_title = p_text; }
-String ShiftLimit::get_ending_title() const { return ending_title; }
-void ShiftLimit::set_ending_body(const String &p_text) { ending_body = p_text; }
-String ShiftLimit::get_ending_body() const { return ending_body; }

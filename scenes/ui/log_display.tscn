@@ -35,24 +35,42 @@ theme_override_constants/margin_top = 14
 theme_override_constants/margin_right = 20
 theme_override_constants/margin_bottom = 12
 
-[node name="VBox" type="VBoxContainer" parent="Panel/Margin"]
+[node name="Row" type="HBoxContainer" parent="Panel/Margin"]
 layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Portrait" type="Portrait" parent="Panel/Margin/Row"]
+visible = false
+custom_minimum_size = Vector2(128, 154)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel/Margin/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
 theme_override_constants/separation = 8
 
-[node name="TitleLabel" type="Label" parent="Panel/Margin/VBox"]
+[node name="TitleLabel" type="Label" parent="Panel/Margin/Row/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0.9, 0.9, 1)
 theme_override_font_sizes/font_size = 20
 text = "TITLE"
 
-[node name="BodyLabel" type="Label" parent="Panel/Margin/VBox"]
+[node name="BodyLabel" type="Label" parent="Panel/Margin/Row/VBox"]
 layout_mode = 2
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 18
 text = "Body text."
 autowrap_mode = 3
 
-[node name="HintLabel" type="Label" parent="Panel/Margin/VBox"]
+[node name="Wave" type="VoiceWave" parent="Panel/Margin/Row/VBox"]
+visible = false
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HintLabel" type="Label" parent="Panel/Margin/Row/VBox"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.6, 0.68, 0.72, 1)
 theme_override_font_sizes/font_size = 14

@@ -14,3 +14,9 @@ extension/extension_api.json
 
 # Exported game builds
 build/
+
+# Password for the test menu (F2)
+test_password.txt
+
+# Crash reports from Git Bash
+*.stackdump

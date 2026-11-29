@@ -1,6 +1,7 @@
 #include "player_figure.h"
 #include "art.h"
 #include "carry.h"
+#include "work_bar.h"
 #include "game_state.h"
 #include <godot_cpp/classes/character_body2d.hpp>
 #include <godot_cpp/core/class_db.hpp>
@@ -26,12 +27,12 @@ void PlayerFigure::_process(double delta) {
     CharacterBody2D *body = Object::cast_to<CharacterBody2D>(get_parent());
     if (!body) return;
 
+    time += (float)delta;
+    queue_redraw();  // the figure breathes and blinks even when standing still
+
     const Vector2 v = body->get_velocity();
     if (v.length_squared() < 1.0f) {
-        if (phase != 0.0f) {
-            phase = 0.0f;
-            queue_redraw();
-        }
+        phase = 0.0f;
         return;
     }
 
@@ -41,15 +42,14 @@ void PlayerFigure::_process(double delta) {
         facing = v.y < 0.0f ? 1 : 0;
     }
     phase += (float)delta * WALK_RATE;
-    queue_redraw();
 }
 
 void PlayerFigure::_draw() {
-    art::draw_person(this, facing, phase);
+    art::draw_person(this, facing, phase, time, WorkBar::busy());
 
     // The carried item is held out to one side, small, so it is always clear
     // that it travels with the player.
-    if (carry::is_holding()) {
+    if (carry::is_holding() && !WorkBar::busy()) {
         const float x = facing == 2 ? -15.0f : 15.0f;
         draw_set_transform(Vector2(x, -2.0f), 0.0f, Vector2(0.6f, 0.6f));
         art::draw(this, carry::held_item(), Color(1, 1, 1, 1), false);

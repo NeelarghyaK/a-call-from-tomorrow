@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_testpanel"]
+bg_color = Color(0.04, 0.07, 0.1, 0.98)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.98, 0.8, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="TestMenu" type="TestMenu"]
+layer = 30
+
+[node name="Root" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(460, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_testpanel")
+
+[node name="Margin" type="MarginContainer" parent="Root/Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.8, 0.25, 1)
+theme_override_font_sizes/font_size = 20
+text = "TEST MENU"
+
+[node name="Locked" type="VBoxContainer" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Ask" type="Label" parent="Root/Center/Panel/Margin/VBox/Locked"]
+layout_mode = 2
+text = "Type the password and press Enter"
+
+[node name="Password" type="LineEdit" parent="Root/Center/Panel/Margin/VBox/Locked"]
+layout_mode = 2
+secret = true
+
+[node name="Menu" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/line_spacing = 6
+text = "[P]  Pass this level
+
+[1]  Entry Chamber
+[2]  Operations Hub
+[3]  Power and Maintenance
+[4]  Research Laboratory
+[5]  Storage Bay
+[6]  Core Chamber
+
+1 to 6 start that level fresh, with the earlier ones solved."
+
+[node name="Message" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.5, 0.45, 1)
+
+[node name="HintLabel" type="Label" parent="Root/Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.68, 0.72, 1)
+theme_override_font_sizes/font_size = 14
+text = "[F2] or [Esc]  Close"
+horizontal_alignment = 2

@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1000" viewBox="0 0 1800 1000">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#111a2b"/>
+      <stop offset="1" stop-color="#202b3b"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#23334a"/>
+      <stop offset="1" stop-color="#182534"/>
+    </linearGradient>
+    <linearGradient id="coat" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2b3f5f"/>
+      <stop offset="1" stop-color="#17223a"/>
+    </linearGradient>
+    <linearGradient id="poncho" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#445466"/>
+      <stop offset="1" stop-color="#283342"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c7d4d8"/>
+      <stop offset="1" stop-color="#778e9d"/>
+    </linearGradient>
+    <linearGradient id="visor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#376278"/>
+      <stop offset="1" stop-color="#12293b"/>
+    </linearGradient>
+    <filter id="glow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <filter id="smallglow" x="-120%" y="-120%" width="340%" height="340%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .eyebrow{font-family:Segoe UI,Arial,sans-serif;font-size:14px;font-weight:700;letter-spacing:2.8px;fill:#99acc1}
+      .title{font-family:Segoe UI,Arial,sans-serif;font-size:36px;font-weight:800;letter-spacing:2px;fill:#f5f5ed}
+      .sub{font-family:Segoe UI,Arial,sans-serif;font-size:16px;fill:#b9c7d2}
+      .name{font-family:Segoe UI,Arial,sans-serif;font-size:24px;font-weight:800;letter-spacing:1px;fill:#f4f5ed}
+      .tag{font-family:Segoe UI,Arial,sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;fill:#e7be78}
+      .caption{font-family:Segoe UI,Arial,sans-serif;font-size:15px;fill:#c7d0d8}
+      .view{font-family:Segoe UI,Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:1.8px;fill:#91a4ba}
+      .line{stroke:#0e1725;stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+      .thin{stroke:#0e1725;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+    </style>
+  </defs>
+
+  <rect width="1800" height="1000" fill="url(#bg)"/>
+  <path d="M0 136H1800M0 884H1800" stroke="#7192a5" stroke-opacity=".18"/>
+  <text x="58" y="52" class="eyebrow">ECHOES OF TOMORROW  /  ORIGINAL CHARACTER DIRECTIONS</text>
+  <text x="58" y="100" class="title">THE INVESTIGATOR — REBUILT FOR A SMALL TOP-DOWN ADVENTURE</text>
+  <text x="58" y="129" class="sub">Each design keeps a distinct head, compact torso, natural leg length, one hand-held puzzle item, and readable back view.</text>
+
+  <!-- cards -->
+  <g>
+    <rect x="46" y="165" width="528" height="674" rx="18" fill="url(#card)" stroke="#60738b" stroke-opacity=".7"/>
+    <rect x="636" y="165" width="528" height="674" rx="18" fill="url(#card)" stroke="#60738b" stroke-opacity=".7"/>
+    <rect x="1226" y="165" width="528" height="674" rx="18" fill="url(#card)" stroke="#60738b" stroke-opacity=".7"/>
+    <path d="M64 166H556" stroke="#e16858" stroke-width="7"/>
+    <path d="M654 166H1146" stroke="#7ecdd2" stroke-width="7"/>
+    <path d="M1244 166H1736" stroke="#ad91df" stroke-width="7"/>
+  </g>
+
+  <!-- option 1 header -->
+  <text x="76" y="207" class="tag">01 / POLISHED ADVENTURE SPRITE</text>
+  <text x="76" y="240" class="name">THE SIGNAL RUNNER</text>
+  <text x="76" y="267" class="caption">A familiar explorer: silver hair, amber goggles, red scarf.</text>
+  <g transform="translate(300 315)">
+    <!-- shadow -->
+    <ellipse cx="0" cy="278" rx="110" ry="21" fill="#080e19" opacity=".48"/>
+    <!-- scarf tail behind -->
+    <path d="M-19 82 C-80 99 -116 136 -108 183 C-85 167 -63 184 -44 157 C-30 137 -19 117 -3 103Z" fill="#8d2732" class="line"/>
+    <path d="M-27 88 C-75 110 -93 139 -91 162" fill="none" stroke="#ec5f5c" stroke-width="8" stroke-linecap="round" opacity=".9"/>
+    <!-- boots and legs: intentionally moderate proportions -->
+    <path d="M-54 187 L-10 183 L-13 253 L-62 253Z" fill="#293a54" class="line"/>
+    <path d="M9 183 L54 187 L66 253 L16 253Z" fill="#293a54" class="line"/>
+    <path d="M-68 246 L-10 246 L-10 267 L-83 267 Q-80 252 -68 246Z" fill="#bf7656" class="line"/>
+    <path d="M19 246 L70 246 Q82 252 86 267 L9 267 L9 253Z" fill="#bf7656" class="line"/>
+    <path d="M-60 198 L-15 197" stroke="#49e1e8" stroke-width="6" opacity=".85"/>
+    <path d="M18 198 L57 199" stroke="#49e1e8" stroke-width="6" opacity=".85"/>
+    <!-- arms behind coat -->
+    <path d="M-71 100 Q-91 106 -96 141 L-100 181 Q-95 194 -82 187 L-68 140 L-46 120Z" fill="#243753" class="line"/>
+    <path d="M73 103 Q91 112 95 144 L98 168 Q93 183 80 176 L65 139 L47 120Z" fill="#243753" class="line"/>
+    <!-- coat body -->
+    <path d="M-55 86 Q-36 71 0 70 Q37 70 57 90 L66 190 Q44 207 0 211 Q-45 207 -67 190Z" fill="url(#coat)" class="line"/>
+    <path d="M-54 147 Q0 163 60 147 L64 188 Q38 202 0 204 Q-39 202 -64 188Z" fill="#15203a" opacity=".64"/>
+    <path d="M-18 81 L0 102 L20 80 L38 97 L19 125 L-19 125 L-38 97Z" fill="#51657b" class="thin"/>
+    <path d="M-5 118 L6 118 L8 174 L-7 174Z" fill="#e95c58" class="thin"/>
+    <path d="M29 131 h26 v32 h-26z" rx="6" fill="#17283d" class="thin"/>
+    <circle cx="42" cy="143" r="5" fill="#55e4eb" filter="url(#smallglow)"/>
+    <!-- glove / held scanner -->
+    <path d="M81 163 Q97 158 105 170 L101 189 Q88 196 79 184Z" fill="#d69470" class="line"/>
+    <path d="M101 173 L125 192" stroke="#e8ad5e" stroke-width="10" stroke-linecap="round"/>
+    <circle cx="135" cy="204" r="25" fill="#172e43" class="line"/>
+    <circle cx="135" cy="204" r="15" fill="#ffb24f" filter="url(#glow)"/>
+    <path d="M128 201 Q135 193 143 201" fill="none" stroke="#fff2bd" stroke-width="4" stroke-linecap="round"/>
+    <!-- head: larger, clean separation from torso -->
+    <ellipse cx="0" cy="42" rx="48" ry="47" fill="#d49a7d" class="line"/>
+    <!-- swept silver hair -->
+    <path d="M-48 39 Q-46 -13 -5 -22 Q41 -20 52 23 L45 43 Q37 26 26 28 Q20 10 2 18 Q-9 5 -22 25 Q-35 17 -47 46Z" fill="#e6ebf5" class="line"/>
+    <path d="M-9 -13 Q7 4 1 37 Q13 16 24 7 Q23 -11 5 -20Z" fill="#4ee4ed" class="thin"/>
+    <path d="M-49 26 Q-68 35 -66 55 Q-51 55 -43 46Z" fill="#cad3e1" class="line"/>
+    <!-- goggles set visibly on forehead -->
+    <path d="M-43 16 Q0 2 43 16" fill="none" stroke="#49313b" stroke-width="10" stroke-linecap="round"/>
+    <ellipse cx="-21" cy="15" rx="15" ry="10" fill="#f2aa4e" class="thin"/>
+    <ellipse cx="21" cy="15" rx="15" ry="10" fill="#f2aa4e" class="thin"/>
+    <path d="M-29 13 L-15 17M13 17 L28 13" stroke="#fff2bd" stroke-width="3"/>
+    <!-- face -->
+    <path d="M-17 46 q6 5 12 0 M7 46 q6 5 12 0" fill="none" stroke="#172033" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-6 65 Q0 69 7 64" fill="none" stroke="#9a4c5b" stroke-width="3" stroke-linecap="round"/>
+    <!-- scarf collar foreground -->
+    <path d="M-37 75 Q0 95 39 75 L37 101 Q0 116 -38 101Z" fill="#e85158" class="line"/>
+    <path d="M-25 86 Q0 97 24 86" fill="none" stroke="#ff9890" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- option 1 mini turnaround -->
+  <g transform="translate(83 625)">
+    <text x="0" y="0" class="view">FRONT</text><text x="145" y="0" class="view">BACK</text><text x="291" y="0" class="view">SIDE</text>
+    <!-- front --> <g transform="translate(33 24)" class="thin"><path d="M0 55h16v35H0zM21 55h16v35H21z" fill="#2c3d54"/><path d="M-5 84h22v9H-9zM21 84h23v9H21z" fill="#bd7355"/><path d="M-6 24q24-12 48 0l5 35q-27 12-58 0z" fill="#1d304c"/><path d="M-5 7q0-17 22-18 23 1 23 18l-3 20H-2z" fill="#d89b7f"/><path d="M-5 10q3-26 25-25 22 3 22 25l-8-6-7-13-9 7-10-8z" fill="#e7edf6"/><path d="M-3 15q20-10 40 0" fill="none" stroke="#51343b" stroke-width="7"/><path d="M-9 31q25 12 50 0" fill="none" stroke="#e85158" stroke-width="10"/><circle cx="49" cy="50" r="8" fill="#ffb24f"/></g>
+    <!-- back --> <g transform="translate(180 24)" class="thin"><path d="M0 55h16v35H0zM21 55h16v35H21z" fill="#2c3d54"/><path d="M-5 84h22v9H-9zM21 84h23v9H21z" fill="#bd7355"/><path d="M-6 24q24-12 48 0l5 35q-27 12-58 0z" fill="#1a2a43"/><path d="M-5 7q0-17 22-18 23 1 23 18l-3 20H-2z" fill="#e7edf6"/><path d="M-5 9q2-26 24-25 23 2 23 25v14H-4z" fill="#cbd5e5"/><path d="M-8 31h52v27H-8z" fill="#263955"/><path d="M15 34v18" stroke="#e85158" stroke-width="7"/></g>
+    <!-- side --> <g transform="translate(326 24)" class="thin"><path d="M5 55h16v35H5zM24 55h16v35H24z" fill="#2c3d54"/><path d="M0 84h23v9H-4zM28 84h23v9H28z" fill="#bd7355"/><path d="M0 24q23-12 45 1l8 35q-26 12-57 0z" fill="#1d304c"/><path d="M0 7q0-17 22-18 22 1 23 18l-6 20H0z" fill="#d89b7f"/><path d="M0 11q3-26 25-25 21 3 22 25l-10-8-8-12-9 7-12-8z" fill="#e7edf6"/><path d="M0 15q19-10 39 0" fill="none" stroke="#51343b" stroke-width="7"/><path d="M-4 31q22 12 46 0" fill="none" stroke="#e85158" stroke-width="10"/><circle cx="-7" cy="50" r="8" fill="#ffb24f"/></g>
+  </g>
+
+  <!-- option 2 header -->
+  <text x="666" y="207" class="tag">02 / PAINTERLY STORY ADVENTURE</text>
+  <text x="666" y="240" class="name">THE STATION CARTOGRAPHER</text>
+  <text x="666" y="267" class="caption">A human face and hood, with a practical radio in hand.</text>
+  <g transform="translate(890 315)">
+    <ellipse cx="0" cy="278" rx="112" ry="21" fill="#080e19" opacity=".48"/>
+    <!-- scarf, laid to the side -->
+    <path d="M-28 98 C-80 99 -112 135 -103 181 C-78 164 -67 179 -47 156 L-9 114Z" fill="#b84c45" class="line"/>
+    <path d="M-38 108 C-70 118 -89 141 -88 160" fill="none" stroke="#f48772" stroke-width="7" stroke-linecap="round"/>
+    <!-- legs and boots -->
+    <path d="M-51 185 L-9 182 L-11 252 L-57 252Z" fill="#3a4654" class="line"/>
+    <path d="M8 182 L48 187 L62 252 L15 252Z" fill="#3a4654" class="line"/>
+    <path d="M-67 245 H-10 V267 H-84 Q-80 251 -67 245Z" fill="#c2835a" class="line"/>
+    <path d="M18 245 H67 Q80 252 84 267 H8V252Z" fill="#c2835a" class="line"/>
+    <!-- torso poncho -->
+    <path d="M-60 99 Q-35 82 0 80 Q35 82 59 100 L75 183 Q38 208 0 211 Q-43 207 -76 183Z" fill="url(#poncho)" class="line"/>
+    <path d="M-55 139 Q0 163 63 139 L71 181 Q35 200 0 202 Q-34 199 -69 181Z" fill="#1d2837" opacity=".45"/>
+    <path d="M-38 96 L0 128 L37 96 L48 111 L23 143 H-24 L-49 111Z" fill="#71808a" class="thin"/>
+    <path d="M-9 126 H5 V180 H-9Z" fill="#d95c50" class="thin"/>
+    <!-- arms -->
+    <path d="M-57 109 Q-79 116 -88 149 L-88 172 Q-82 183 -70 175 L-57 143 L-35 129Z" fill="#657783" class="line"/>
+    <path d="M57 109 Q79 116 89 150 L94 173 Q88 185 75 176 L59 143 L36 129Z" fill="#657783" class="line"/>
+    <path d="M74 169 Q86 164 95 174 L93 194 Q80 200 73 187Z" fill="#d39472" class="line"/>
+    <!-- radio carried clearly -->
+    <path d="M92 177 H122 V219 H92Z" fill="#1a2f41" class="line"/>
+    <path d="M107 178 V160" stroke="#e8b766" stroke-width="5" stroke-linecap="round"/>
+    <path d="M98 187 H116" stroke="#56e0e6" stroke-width="5" filter="url(#smallglow)"/>
+    <circle cx="107" cy="201" r="5" fill="#e4ad57"/>
+    <!-- distinctive hood/head -->
+    <path d="M-52 53 Q-48 -23 0 -29 Q48 -23 53 53 L42 91 Q0 109 -42 91Z" fill="#d6d1c1" class="line"/>
+    <path d="M-40 54 Q-35 4 0 2 Q36 4 40 54 L34 76 Q0 91 -34 76Z" fill="#d49a7d" class="line"/>
+    <!-- large defined face, silver hair and cyan streak still identify them -->
+    <path d="M-38 36 Q-26 1 3 7 Q28 7 39 37 Q27 23 14 29 Q7 13 -4 30 Q-20 16 -38 42Z" fill="#e7eaf1" class="line"/>
+    <path d="M-3 8 Q12 15 7 35 Q17 22 23 17 Q17 2 5 2Z" fill="#55e2ea" class="thin"/>
+    <!-- goggles / hood brow -->
+    <path d="M-35 34 Q0 19 35 34" fill="none" stroke="#52363b" stroke-width="8" stroke-linecap="round"/>
+    <ellipse cx="-17" cy="32" rx="12" ry="8" fill="#eaae57" class="thin"/>
+    <ellipse cx="17" cy="32" rx="12" ry="8" fill="#eaae57" class="thin"/>
+    <path d="M-14 56 q5 5 10 0 M8 56 q5 5 10 0" fill="none" stroke="#172033" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-5 72 Q1 76 8 71" fill="none" stroke="#a34d59" stroke-width="3" stroke-linecap="round"/>
+    <!-- red scarf, separate shape helps head/body break -->
+    <path d="M-43 83 Q0 104 43 83 L42 108 Q0 124 -43 108Z" fill="#d75950" class="line"/>
+    <path d="M-28 95 Q0 105 26 95" fill="none" stroke="#ff9c87" stroke-width="4"/>
+  </g>
+
+  <!-- option 2 mini turnaround -->
+  <g transform="translate(673 625)">
+    <text x="0" y="0" class="view">FRONT</text><text x="145" y="0" class="view">BACK</text><text x="291" y="0" class="view">SIDE</text>
+    <g transform="translate(33 24)" class="thin"><path d="M0 55h16v35H0zM21 55h16v35H21z" fill="#3c4754"/><path d="M-5 84h22v9H-9zM21 84h23v9H21z" fill="#c18158"/><path d="M-11 25q27-11 54 0l9 34q-31 15-63 0z" fill="#3a4a58"/><path d="M-7 4q0-21 24-21 25 0 25 21l-4 23H-3z" fill="#d4d1c2"/><path d="M0 12q3-17 18-17 17 0 19 17v16H0z" fill="#d49a7d"/><path d="M0 10q3-22 22-22 17 3 19 21l-9-7-7-10-9 7-10-7z" fill="#e6eaf0"/><path d="M-5 20q22-10 45 0" fill="none" stroke="#51343b" stroke-width="7"/><path d="M-9 32q25 13 52 0" fill="none" stroke="#d75950" stroke-width="10"/><rect x="48" y="48" width="12" height="21" rx="2" fill="#193143"/><path d="M54 48v-6" stroke="#e8b766" stroke-width="3"/></g>
+    <g transform="translate(180 24)" class="thin"><path d="M0 55h16v35H0zM21 55h16v35H21z" fill="#3c4754"/><path d="M-5 84h22v9H-9zM21 84h23v9H21z" fill="#c18158"/><path d="M-11 25q27-11 54 0l9 34q-31 15-63 0z" fill="#344351"/><path d="M-7 4q0-21 24-21 25 0 25 21l-4 23H-3z" fill="#d4d1c2"/><path d="M-4 11q3-25 22-25 22 0 23 25v18H-4z" fill="#4e5e68"/><path d="M-10 33h55v29h-55z" fill="#2c3a4a"/><path d="M15 35v22" stroke="#d75950" stroke-width="7"/></g>
+    <g transform="translate(326 24)" class="thin"><path d="M5 55h16v35H5zM24 55h16v35H24z" fill="#3c4754"/><path d="M0 84h23v9H-4zM28 84h23v9H28z" fill="#c18158"/><path d="M-4 25q26-11 52 0l10 34q-30 14-62 0z" fill="#3a4a58"/><path d="M0 4q0-21 23-21 24 0 25 20l-8 24H0z" fill="#d4d1c2"/><path d="M6 12q3-17 17-17 16 0 18 17l-6 16H6z" fill="#d49a7d"/><path d="M5 10q3-22 22-22 17 3 19 21l-9-7-7-10-9 7-10-7z" fill="#e6eaf0"/><path d="M3 20q21-10 40 0" fill="none" stroke="#51343b" stroke-width="7"/><path d="M-8 32q25 13 52 0" fill="none" stroke="#d75950" stroke-width="10"/><rect x="53" y="48" width="12" height="21" rx="2" fill="#193143"/></g>
+  </g>
+
+  <!-- option 3 header -->
+  <text x="1256" y="207" class="tag">03 / GRAPHIC SCI-FI ADVENTURE</text>
+  <text x="1256" y="240" class="name">THE PHASE DIVER</text>
+  <text x="1256" y="267" class="caption">A glass helmet and suit seams that hint at the future.</text>
+  <g transform="translate(1480 315)">
+    <ellipse cx="0" cy="278" rx="112" ry="21" fill="#080e19" opacity=".48"/>
+    <!-- violet temporal afterimage -->
+    <path d="M58 55 Q93 103 70 156 Q101 193 59 242" fill="none" stroke="#a88be2" stroke-width="10" opacity=".25" filter="url(#glow)"/>
+    <!-- scarf still present as a red brand cue beneath suit -->
+    <path d="M-30 97 C-92 104 -114 138 -103 182 C-83 164 -68 177 -47 155 L-8 112Z" fill="#842a39" class="line"/>
+    <path d="M-38 108 C-72 119 -89 141 -88 160" fill="none" stroke="#e85b59" stroke-width="7" stroke-linecap="round"/>
+    <!-- legs, fitted but not overlong -->
+    <path d="M-52 187 L-10 183 L-13 253 L-62 253Z" fill="#253b56" class="line"/>
+    <path d="M9 183 L54 187 L66 253 L16 253Z" fill="#253b56" class="line"/>
+    <path d="M-68 246 L-10 246 L-10 267 L-83 267 Q-80 252 -68 246Z" fill="#c17d59" class="line"/>
+    <path d="M19 246 L70 246 Q82 252 86 267 L9 267 L9 253Z" fill="#c17d59" class="line"/>
+    <path d="M-60 205 L-18 205" stroke="#b290e7" stroke-width="6"/>
+    <path d="M18 205 L58 205" stroke="#b290e7" stroke-width="6"/>
+    <!-- body and harness -->
+    <path d="M-60 90 Q-36 72 0 72 Q36 72 60 91 L66 189 Q43 210 0 212 Q-44 208 -67 189Z" fill="url(#suit)" class="line"/>
+    <path d="M-65 107 L-47 99 L-31 170 L-18 198 L-38 204 L-57 176Z" fill="#627b8b" class="thin"/>
+    <path d="M66 107 L48 99 L31 170 L18 198 L39 204 L58 176Z" fill="#627b8b" class="thin"/>
+    <path d="M-26 89 L0 121 L28 89 L43 106 L22 144 H-22 L-43 106Z" fill="#354f62" class="thin"/>
+    <path d="M-6 119 H8 V180 H-6Z" fill="#aa8de2" class="thin"/>
+    <path d="M38 135h24v31H38z" rx="5" fill="#233a4c" class="thin"/>
+    <circle cx="50" cy="147" r="5" fill="#6be5ea" filter="url(#smallglow)"/>
+    <!-- arm carrying compass -->
+    <path d="M-60 108 Q-85 115 -91 150 L-94 179 Q-87 190 -75 183 L-62 143 L-40 126Z" fill="#9eafb6" class="line"/>
+    <path d="M-94 179 Q-85 173 -76 181 L-77 198 Q-90 205 -99 192Z" fill="#d69773" class="line"/>
+    <path d="M-94 185 L-117 204" stroke="#e3b869" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="-129" cy="216" r="25" fill="#1c3148" class="line"/>
+    <circle cx="-129" cy="216" r="14" fill="#b994ef" filter="url(#glow)"/>
+    <path d="M-129 201 L-123 216 L-129 230 L-135 216Z" fill="#fff0c0"/>
+    <!-- large, unmistakable glass helmet -->
+    <path d="M-58 45 Q-55 -35 0 -40 Q55 -35 58 45 L50 88 Q0 107 -50 88Z" fill="#dbe5e9" class="line"/>
+    <path d="M-47 44 Q-44 -24 0 -28 Q44 -24 47 44 L40 71 Q0 87 -40 71Z" fill="url(#visor)" class="thin"/>
+    <!-- hair and face visible through visor -->
+    <path d="M-32 25 Q-20 -11 2 -10 Q24 -8 34 25 Q20 13 11 18 Q4 0 -7 18 Q-19 8 -32 29Z" fill="#dfe8f2" opacity=".95"/>
+    <path d="M-5 -9 Q12 2 7 26 Q18 13 23 7 Q18 -7 6 -12Z" fill="#51e0e9"/>
+    <path d="M-28 34 Q0 44 29 34" fill="none" stroke="#eab15b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M-14 45 q5 4 10 0 M7 45 q5 4 10 0" fill="none" stroke="#f2f0d8" stroke-width="3" stroke-linecap="round" opacity=".85"/>
+    <!-- helm rim / violet side seam -->
+    <path d="M-58 47 Q-55 -35 0 -40 Q55 -35 58 45" fill="none" stroke="#7a99a8" stroke-width="8"/>
+    <path d="M45 -7 Q56 22 47 44 L53 72" fill="none" stroke="#ae90e5" stroke-width="6" filter="url(#smallglow)"/>
+    <path d="M-40 82 Q0 101 40 82 L38 107 Q0 121 -38 107Z" fill="#d95755" class="line"/>
+  </g>
+
+  <!-- option 3 mini turnaround -->
+  <g transform="translate(1263 625)">
+    <text x="0" y="0" class="view">FRONT</text><text x="145" y="0" class="view">BACK</text><text x="291" y="0" class="view">SIDE</text>
+    <g transform="translate(33 24)" class="thin"><path d="M0 55h16v35H0zM21 55h16v35H21z" fill="#294057"/><path d="M-5 84h22v9H-9zM21 84h23v9H21z" fill="#c17b58"/><path d="M-7 25q25-12 50 0l5 35q-28 12-59 0z" fill="#aebfc5"/><path d="M-6 5q1-23 23-25 24 2 25 25l-4 24H-4z" fill="#dce7e9"/><path d="M0 8q1-19 18-20 19 1 20 20v17H0z" fill="#244257"/><path d="M5 8q4-17 18-16 15 1 17 16-13-7-26 0z" fill="#dfe8f2"/><path d="M-5 21q22 10 44 0" fill="none" stroke="#eab15b" stroke-width="7"/><path d="M-8 34q25 13 50 0" fill="none" stroke="#d95755" stroke-width="10"/><circle cx="-10" cy="53" r="8" fill="#b994ef"/></g>
+    <g transform="translate(180 24)" class="thin"><path d="M0 55h16v35H0zM21 55h16v35H21z" fill="#294057"/><path d="M-5 84h22v9H-9zM21 84h23v9H21z" fill="#c17b58"/><path d="M-7 25q25-12 50 0l5 35q-28 12-59 0z" fill="#aebfc5"/><path d="M-6 5q1-23 23-25 24 2 25 25l-4 24H-4z" fill="#dce7e9"/><path d="M-2 10q1-27 20-28 23 1 24 28v15H-2z" fill="#324e60"/><path d="M-8 35h52v28H-8z" fill="#2a4052"/><path d="M17 37v22" stroke="#b994ef" stroke-width="6"/></g>
+    <g transform="translate(326 24)" class="thin"><path d="M5 55h16v35H5zM24 55h16v35H24z" fill="#294057"/><path d="M0 84h23v9H-4zM28 84h23v9H28z" fill="#c17b58"/><path d="M0 25q24-12 48 1l7 34q-27 12-58 0z" fill="#aebfc5"/><path d="M0 5q1-23 22-25 23 2 24 24l-7 25H0z" fill="#dce7e9"/><path d="M5 8q1-19 18-20 18 1 19 19l-5 18H5z" fill="#244257"/><path d="M10 8q4-17 18-16 14 1 16 16-13-7-27 0z" fill="#dfe8f2"/><path d="M1 21q21 10 41 0" fill="none" stroke="#eab15b" stroke-width="7"/><path d="M-4 34q24 13 50 0" fill="none" stroke="#d95755" stroke-width="10"/><circle cx="-9" cy="53" r="8" fill="#b994ef"/></g>
+  </g>
+
+  <!-- footer notes -->
+  <path d="M75 762 H1725" stroke="#6f869d" stroke-opacity=".38"/>
+  <g transform="translate(76 796)">
+    <text class="tag" x="0" y="0">WHY THESE READ WELL AT 50–60 PX</text>
+    <text class="caption" x="0" y="30">Large head-to-torso break • scarf/hair/helmet anchors • bright carried item outside the torso silhouette • bold boots and clear pack shapes</text>
+    <circle cx="10" cy="78" r="8" fill="#ffd6a3"/><text x="26" y="83" class="view">PAST: AMBER ROOM TINT</text>
+    <circle cx="250" cy="78" r="8" fill="#78cfd6"/><text x="266" y="83" class="view">PRESENT: COLD BLUE</text>
+    <circle cx="470" cy="78" r="8" fill="#ad8ce0"/><text x="486" y="83" class="view">FUTURE: PALE VIOLET</text>
+  </g>
+  <text x="1725" y="880" text-anchor="end" class="eyebrow">ORIGINAL DESIGNS / INSPIRED BY BROAD INDIE 2D ART PRINCIPLES</text>
+</svg>

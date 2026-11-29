@@ -49,7 +49,7 @@ void AccessPanel::interact() {
             break;
         case TIMELINE_PRESENT:
             LogDisplay::present("ACCESS PANEL",
-                "No power. This panel last worked in 2089.");
+                "No power. This panel last worked in Year 2089.");
             break;
         case TIMELINE_FUTURE:
             LogDisplay::present("ACCESS PANEL", "Smashed. It will never work again.");
@@ -68,7 +68,7 @@ void AccessPanel::_finish_work() {
     _update_visual();
     emit_signal("puzzle_solved");
     LogDisplay::present("ACCESS PANEL",
-        "Code accepted. Lockdown lifted.\nThe door to the Operations Hub slides open.");
+        "Code accepted. The lockdown is lifted, and it stays lifted.\nThe door to the Operations Hub slides open.");
 }
 
 String AccessPanel::get_prompt_text() const {

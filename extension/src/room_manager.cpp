@@ -12,6 +12,7 @@ void RoomManager::_bind_methods() {
     ClassDB::bind_method(D_METHOD("change_room", "scene_path", "spawn_name"), &RoomManager::change_room);
     ClassDB::bind_method(D_METHOD("reload_room", "spawn_name"), &RoomManager::reload_room);
     ClassDB::bind_method(D_METHOD("get_room_name"), &RoomManager::get_room_name);
+    ClassDB::bind_method(D_METHOD("get_room_path"), &RoomManager::get_room_path);
     ClassDB::bind_method(D_METHOD("get_room_meta", "key"), &RoomManager::get_room_meta);
     ADD_SIGNAL(MethodInfo("room_changed", PropertyInfo(Variant::STRING, "room_name")));
     ClassDB::bind_method(D_METHOD("_perform_room_change", "scene_path", "spawn_name"),
@@ -54,6 +55,10 @@ void RoomManager::change_room(const String &scene_path, const StringName &spawn_
 String RoomManager::get_room_name() const {
     if (!current_room) return String();
     return current_room->get_meta("display_name", String());
+}
+
+String RoomManager::get_room_path() const {
+    return current_room ? current_room->get_scene_file_path() : String();
 }
 
 String RoomManager::get_room_meta(const StringName &key) const {

@@ -2,6 +2,9 @@
 #include <godot_cpp/classes/canvas_layer.hpp>
 #include <godot_cpp/classes/control.hpp>
 #include <godot_cpp/classes/label.hpp>
+#include "portrait.h"
+#include "story_text.h"
+#include "voice_wave.h"
 
 namespace godot {
 
@@ -9,6 +12,10 @@ namespace godot {
 // Lives in main.tscn (outside any room) and registers as an Engine singleton,
 // so room objects can show text without knowing anything about the UI nodes.
 // It only presents text: what the text says is decided by the caller.
+//
+// Story text is different from a log: it has pages (see story_text.h), it
+// waits for any text already up, and shifting is held until it has been read.
+// It can also show who is speaking, and a sound wave for a voice message.
 class LogDisplay : public CanvasLayer {
     GDCLASS(LogDisplay, CanvasLayer)
 
@@ -16,7 +23,23 @@ private:
     Control *panel = nullptr;
     Label *title_label = nullptr;
     Label *body_label = nullptr;
+    Label *hint_label = nullptr;
+    Portrait *portrait = nullptr;
+    VoiceWave *wave = nullptr;
     bool open = false;
+
+    // Everything shown since the text opened, and what is still to come.
+    // A log is a single page. Pages from `first_story_page` on are story.
+    std::vector<story_text::Page> pages;
+    int page = 0;
+    int furthest_page = -1;
+    int first_story_page = -1;
+
+    bool _showing_story() const;
+    void _add_log(const String &title, const String &body);
+    void _show_page();
+    void _next_page();
+    void _present_hint();
 
 protected:
     static void _bind_methods();
@@ -27,7 +50,14 @@ public:
     void _ready() override;
 
     void show_log(const String &title, const String &body);
+    void show_story(const String &text);
+    // What the player's key press does: the next page, or close.
+    void advance();
+    // Back to the page before this one, if there is one.
+    void go_back();
     void close_log();
+    // True while story text is up or waiting, so a shift cannot skip it.
+    bool holds_shift() const;
     bool is_open() const;
 
     void _on_timeline_changed(int timeline);

@@ -25,6 +25,13 @@ private:
     String success_body;
     String done_body;
 
+    // Optional: once it is on, the machine can be used one more time. That
+    // sets `followup_flag` and shows `followup_card` on the story card.
+    StringName followup_flag;
+    String followup_prompt;
+    String followup_caption;
+    String followup_card;
+
     bool active_in[TIMELINE_COUNT] = { false, false, false };
     String inactive_message[TIMELINE_COUNT];
 
@@ -33,6 +40,7 @@ private:
     Label *name_label = nullptr;
 
     bool _is_done() const;
+    bool _has_followup() const;
     void _update_visual();
     void _finish_work() override;
 
@@ -60,6 +68,15 @@ public:
     String get_success_body() const;
     void set_done_body(const String &p_text);
     String get_done_body() const;
+
+    void set_followup_flag(const StringName &p_value);
+    StringName get_followup_flag() const;
+    void set_followup_prompt(const String &p_value);
+    String get_followup_prompt() const;
+    void set_followup_caption(const String &p_value);
+    String get_followup_caption() const;
+    void set_followup_card(const String &p_value);
+    String get_followup_card() const;
 
     void set_active_in(int timeline, bool p_active);
     bool get_active_in(int timeline) const;

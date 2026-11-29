@@ -1,4 +1,5 @@
 #include "timeline_controller.h"
+#include "log_display.h"
 #include "work_bar.h"
 #include "story_card.h"
 #include <godot_cpp/classes/engine.hpp>
@@ -81,8 +82,19 @@ void TimelineController::_process(double delta) {
     if (card && card->is_open()) return;
     // Something is mid-action: let it finish in the time it started in.
     if (WorkBar::busy()) return;
+    // Story text is up: it has to be read first.
+    LogDisplay *log = LogDisplay::get_singleton();
+    if (log && log->holds_shift()) return;
 
     cooldown_remaining = shift_cooldown;
+    if (shift_guard.is_valid()) {
+        const String refusal = shift_guard.call(_next_timeline());
+        if (!refusal.is_empty()) {
+            emit_signal("shift_refused");
+            LogDisplay::present("CANNOT SHIFT", refusal);
+            return;
+        }
+    }
     if (shift_budget == 0) {
         emit_signal("shift_refused");
         return;
@@ -121,8 +133,23 @@ void TimelineController::set_timeline(int p_timeline) {
     UtilityFunctions::print("[TimelineController] Shift -> ", String(TIMELINE_NAMES[(int)current_timeline]));
 }
 
+void TimelineController::set_shift_guard(const Callable &p_guard) {
+    shift_guard = p_guard;
+}
+
 void TimelineController::shift() {
-    set_timeline(((int)current_timeline + 1) % (int)TIMELINE_COUNT);
+    const int target = _next_timeline();
+    next_shift = -1;
+    set_timeline(target);
+}
+
+int TimelineController::_next_timeline() const {
+    if (next_shift >= 0) return next_shift;
+    return ((int)current_timeline + 1) % (int)TIMELINE_COUNT;
+}
+
+void TimelineController::set_next_shift(int p_timeline) {
+    next_shift = p_timeline < (int)TIMELINE_COUNT ? p_timeline : -1;
 }
 
 void TimelineController::_update_label() {

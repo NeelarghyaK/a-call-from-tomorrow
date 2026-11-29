@@ -18,9 +18,19 @@ namespace art {
 // open, how many keys of a keypad have been pressed, how far a dial has turned.
 void draw(CanvasItem *canvas, const String &kind, const Color &accent, bool on, float level = 0.0f);
 
-// Draws the person. `facing` is 0 down, 1 up, 2 left, 3 right; `phase` is the
-// walk cycle in radians (0 while standing still).
-void draw_person(CanvasItem *canvas, int facing, float phase);
+// Draws the player. `facing` is 0 down, 1 up, 2 left, 3 right; `phase` is the
+// walk cycle in radians (0 while standing still); `time` is seconds since the
+// start, for the idle motion (breathing, blinking, the scarf); `working` raises
+// an arm, for when the player is operating something.
+void draw_person(CanvasItem *canvas, int facing, float phase, float time, bool working);
+
+// Draws Rin's mother, facing the camera. `time` is as above.
+void draw_mother(CanvasItem *canvas, float time);
+
+// Draws Rin at six years old, as he is in the photo. He stands still, on the
+// same ground line as the others. Drawn 22 units to the right of his mother
+// and at the same size, he is holding her hand.
+void draw_young_rin(CanvasItem *canvas);
 
 } // namespace art
 

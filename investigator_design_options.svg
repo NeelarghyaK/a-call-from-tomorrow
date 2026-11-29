@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#111927"/><stop offset="1" stop-color="#202c3b"/></linearGradient>
+ <linearGradient id="jacket" x2="0" y2="1"><stop stop-color="#d5e0e0"/><stop offset="1" stop-color="#8ea4ad"/></linearGradient>
+ <linearGradient id="visor" x2="0" y2="1"><stop stop-color="#37576a"/><stop offset="1" stop-color="#142633"/></linearGradient>
+ <style>.title{font:700 34px 'Segoe UI',sans-serif;letter-spacing:3px;fill:#edf4f6}.smallcap{font:600 13px 'Segoe UI',sans-serif;letter-spacing:2px;fill:#aab9c8}.name{font:700 20px 'Segoe UI',sans-serif;letter-spacing:1px;fill:#f1f4f4}.copy{font:14px 'Segoe UI',sans-serif;fill:#b7c4ce}.view{font:10px 'Segoe UI',sans-serif;letter-spacing:1.5px;fill:#90a2b1}.item{font:11px 'Segoe UI',sans-serif;fill:#e2bd74}</style>
+</defs>
+<rect width="1440" height="900" fill="url(#bg)"/>
+<text x="55" y="55" class="smallcap">ECHOES OF TOMORROW  /  PLAYER CHARACTER OPTIONS</text>
+<text x="55" y="101" class="title">CHOOSE A DIRECTION</text>
+<text x="55" y="130" class="copy">Three readable silhouettes for an investigator moving through three versions of the same station.</text>
+<!-- three option cards -->
+<g>
+ <rect x="45" y="165" width="435" height="665" rx="12" fill="#202d3e" stroke="#65768a" stroke-opacity=".55"/>
+ <rect x="502" y="165" width="435" height="665" rx="12" fill="#202d3e" stroke="#65768a" stroke-opacity=".55"/>
+ <rect x="959" y="165" width="435" height="665" rx="12" fill="#202d3e" stroke="#65768a" stroke-opacity=".55"/>
+ <rect x="45" y="165" width="435" height="5" rx="2" fill="#e2ac61"/><rect x="502" y="165" width="435" height="5" rx="2" fill="#70cdd4"/><rect x="959" y="165" width="435" height="5" rx="2" fill="#ac8de1"/>
+</g>
+<!-- option headings -->
+<text x="70" y="208" class="smallcap">A  /  THE SURVEYOR</text><text x="70" y="239" class="name">ARCHIVAL EXPLORER</text>
+<text x="527" y="208" class="smallcap">B  /  THE SIGNAL SCOUT</text><text x="527" y="239" class="name">HUMAN, UNDER PRESSURE</text>
+<text x="984" y="208" class="smallcap">C  /  THE ECHO-BEARER</text><text x="984" y="239" class="name">OUT OF STEP WITH TIME</text>
+<g class="view"><text x="118" y="274">FRONT</text><text x="249" y="274">BACK</text><text x="377" y="274">SIDE</text><text x="575" y="274">FRONT</text><text x="706" y="274">BACK</text><text x="834" y="274">SIDE</text><text x="1032" y="274">FRONT</text><text x="1163" y="274">BACK</text><text x="1291" y="274">SIDE</text></g>
+<!-- body view panel backgrounds -->
+<g fill="#2a394b" stroke="#607186" stroke-opacity=".35"><rect x="68" y="284" width="112" height="335" rx="7"/><rect x="199" y="284" width="112" height="335" rx="7"/><rect x="330" y="284" width="112" height="335" rx="7"/><rect x="525" y="284" width="112" height="335" rx="7"/><rect x="656" y="284" width="112" height="335" rx="7"/><rect x="787" y="284" width="112" height="335" rx="7"/><rect x="982" y="284" width="112" height="335" rx="7"/><rect x="1113" y="284" width="112" height="335" rx="7"/><rect x="1244" y="284" width="112" height="335" rx="7"/></g>
+<g stroke="#dae4e8" opacity=".13" stroke-dasharray="3 6"><path d="M124 296v300M255 296v300M386 296v300M581 296v300M712 296v300M843 296v300M1038 296v300M1169 296v300M1300 296v300"/></g>
+<!-- A SURVEYOR, front -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#304154" d="M101 495h21l-2 72h-23zM128 495h21l6 72h-23z"/><path fill="#cf8857" d="M96 565h25l-3 10H86q1-7 10-10M134 565h23q10 3 12 10h-33z"/>
+ <path fill="url(#jacket)" d="M99 365q11-14 26-14t27 14l10 113-11 25H98l-11-25z"/><path fill="#526c78" d="m111 352 14 19 14-19 10 8-11 25h-26l-11-25z"/>
+ <path fill="#e3b96a" d="M121 390h8v51h-8z" stroke="none"/><rect x="137" y="432" width="16" height="20" rx="3" fill="#243b4b"/><circle cx="145" cy="438" r="3" fill="#79dddd" stroke="none"/>
+ <path fill="#bfced1" d="M99 376q-9-4-13 9l-14 53 10 8 19-43zM150 376q9-4 13 9l12 46-10 9-19-42z"/><path fill="#bf8055" d="M71 435q8-4 13 3l-6 13q-12 2-12-6zM163 429q8-4 14 2l-4 14q-11 5-15-3z"/>
+ <path fill="#d2dddd" d="M101 342q0-37 24-39 26 2 26 39l-3 19h-45z"/><path fill="url(#visor)" d="M103 339q22-12 45 0v17h-45z"/><path fill="#78d9dc" d="M106 342q20-8 39 0v3q-18-6-39 1z" stroke="none"/><path fill="#e3b96a" d="M120 309h9v6h-9z" stroke="none"/>
+ <path fill="none" stroke="#e2b665" stroke-width="5" d="M168 448l9 10"/><circle cx="181" cy="464" r="10" fill="#193647" stroke="#e2b665" stroke-width="3"/><circle cx="181" cy="464" r="4" fill="#81d8dc" stroke="none"/>
+</g>
+<!-- A SURVEYOR, back -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#304154" d="M232 495h21l-2 72h-23zM259 495h21l6 72h-23z"/><path fill="#cf8857" d="M227 565h25l-3 10h-32q1-7 10-10M265 565h23q10 3 12 10h-33z"/>
+ <path fill="url(#jacket)" d="M230 365q11-14 26-14t27 14l10 113-11 25h-53l-11-25z"/><path fill="#526c78" d="M242 353h29l10 17-25 34-25-34z"/><path fill="#354a59" d="M237 388h39l9 80h-57z"/><path fill="#e3b96a" d="M251 410h8v29h-8z" stroke="none"/>
+ <path fill="#bfced1" d="M230 376q-9-4-13 9l-14 53 10 8 19-43zM281 376q9-4 13 9l12 46-10 9-19-42z"/><path fill="#bf8055" d="M202 435q8-4 13 3l-6 13q-12 2-12-6zM294 429q8-4 14 2l-4 14q-11 5-15-3z"/>
+ <path fill="#d2dddd" d="M232 342q0-37 24-39 26 2 26 39l-3 19h-45z"/><path fill="#354958" d="M234 339q22-12 45 0v17h-45z"/><path fill="#e3b96a" d="M251 309h9v6h-9z" stroke="none"/><path fill="#293d4b" d="M242 394h29v27h-29z"/><path d="m255 397-7 9 9 7-7 11" fill="none" stroke="#a98ce0" stroke-width="3"/>
+</g>
+<!-- A SURVEYOR, side facing right -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#304154" d="M362 495h21l3 72h-23zM386 495h20l15 71h-23z"/><path fill="#cf8857" d="M364 565h23l-3 10h-32q1-7 12-10M414 565h22q10 3 13 10h-34z"/>
+ <path fill="url(#jacket)" d="M362 365q14-16 31-14 19 1 24 18l-3 105 13 29h-68l-10-25z"/><path fill="#526c78" d="m372 352 14 19 14-19 9 8-10 25h-27l-10-25z"/><path fill="#e3b96a" d="M383 393h8v48h-8z" stroke="none"/>
+ <path fill="#bfced1" d="M363 378q-9-4-13 8l-12 48 10 9 18-39z"/><path fill="#bf8055" d="M339 429q8-4 14 2l-6 13q-12 3-13-5z"/>
+ <path fill="#d2dddd" d="M367 342q0-37 24-39 25 2 25 37l-7 22h-43z"/><path fill="url(#visor)" d="M369 339q20-11 44 0l-4 18h-40z"/><path fill="#78d9dc" d="M373 342q17-7 36 0l-1 3q-17-5-35 1z" stroke="none"/><path fill="#e3b96a" d="M385 309h9v6h-9z" stroke="none"/><circle cx="348" cy="463" r="9" fill="#193647" stroke="#e2b665" stroke-width="3"/>
+</g>
+<!-- B SIGNAL SCOUT, front -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#344456" d="M558 495h21l-2 72h-23zM585 495h21l6 72h-23z"/><path fill="#c88352" d="M553 565h25l-3 10h-32q1-7 10-10M591 565h23q10 3 12 10h-33z"/>
+ <path fill="#a2b0b0" d="M556 374q13-14 27-14t28 14l11 104-11 25h-56l-11-25z"/><path fill="#475461" d="M565 370q15 7 36 0l7 15-15 21h-24l-14-21z"/><path fill="#d97d4b" d="M574 392h9v48h-9z" stroke="none"/><path fill="#25394a" d="M592 429h18v27h-18z"/><circle cx="601" cy="438" r="4" fill="#70d5dc" stroke="none"/>
+ <path fill="#899697" d="M557 381q-10-6-15 5l-14 52 10 9 21-44zM611 381q10-4 15 7l11 42-10 9-19-39z"/><path fill="#c88352" d="M528 434q8-4 14 2l-6 13q-12 3-13-5zM622 426q8-4 14 2l-4 14q-11 5-15-3z"/>
+ <!-- hood + face -->
+ <path fill="#39495a" d="M552 353q1-44 32-46 34 2 35 46l-8 37h-52z"/><path fill="#c8875d" d="M563 345q2-25 20-26 20 1 22 27v18h-42z"/><path fill="#243542" d="M563 351q19-8 42 0v13h-42z"/><path fill="#d7d2bd" d="M568 368h32l9 13-21 15-21-15z"/><path fill="#e1b665" d="M578 310h9v6h-9z" stroke="none"/>
+ <!-- handheld radio -->
+ <path fill="#263b4a" d="M621 443h17v31h-17z"/><path fill="none" stroke="#e1b665" d="M629 443v-10"/><circle cx="629" cy="452" r="3" fill="#77d8dd" stroke="none"/>
+</g>
+<!-- B back -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#344456" d="M689 495h21l-2 72h-23zM716 495h21l6 72h-23z"/><path fill="#c88352" d="M684 565h25l-3 10h-32q1-7 10-10M722 565h23q10 3 12 10h-33z"/>
+ <path fill="#a2b0b0" d="M687 374q13-14 27-14t28 14l11 104-11 25h-56l-11-25z"/><path fill="#475461" d="M696 370h38l9 22-28 34-28-34z"/><path fill="#293a48" d="M696 411h38v59h-38z"/><path fill="#d97d4b" d="M710 413h9v36h-9z" stroke="none"/>
+ <path fill="#899697" d="M688 381q-10-6-15 5l-14 52 10 9 21-44zM742 381q10-4 15 7l11 42-10 9-19-39z"/><path fill="#c88352" d="M659 434q8-4 14 2l-6 13q-12 3-13-5zM753 426q8-4 14 2l-4 14q-11 5-15-3z"/>
+ <path fill="#39495a" d="M683 353q1-44 32-46 34 2 35 46l-8 37h-52z"/><path fill="#344858" d="M692 350q19-8 42 0v14h-42z"/><path fill="#d7d2bd" d="M698 370h32l9 13-21 15-21-15z"/><path fill="#e1b665" d="M709 310h9v6h-9z" stroke="none"/><path d="m714 422-8 12 11 8-8 16" fill="none" stroke="#aa8be0" stroke-width="3"/>
+</g>
+<!-- B side -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#344456" d="M820 495h21l3 72h-23zM844 495h20l15 71h-23z"/><path fill="#c88352" d="M822 565h23l-3 10h-32q1-7 12-10M872 565h22q10 3 13 10h-34z"/>
+ <path fill="#a2b0b0" d="M820 374q14-17 32-14 20 1 24 18l-3 101 13 24h-68l-10-25z"/><path fill="#475461" d="M828 370q15 7 36 0l7 15-15 21h-24l-14-21z"/><path fill="#d97d4b" d="M839 392h9v48h-9z" stroke="none"/><path fill="#899697" d="M821 382q-10-6-15 5l-13 48 10 9 20-40z"/><path fill="#c88352" d="M793 433q8-4 14 2l-6 13q-12 3-13-5z"/>
+ <path fill="#39495a" d="M824 353q1-44 31-46 34 2 35 44l-12 39h-50z"/><path fill="#c8875d" d="M835 345q2-25 20-26 20 1 21 27l-5 18h-37z"/><path fill="#243542" d="M835 351q19-8 41 0l-4 13h-37z"/><path fill="#e1b665" d="M846 310h9v6h-9z" stroke="none"/><path fill="#263b4a" d="M873 440h15v31h-15z"/>
+</g>
+<!-- C ECHO-BEARER, front -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#31384d" d="M1015 495h21l-2 72h-23zM1042 495h21l6 72h-23z"/><path fill="#c98255" d="M1010 565h25l-3 10h-32q1-7 10-10M1048 565h23q10 3 12 10h-33z"/>
+ <path fill="#c9d5d5" d="M1013 367q12-14 27-14t27 14l11 111-12 26h-56l-11-26z"/><path fill="#55576c" d="M1023 356h34l10 17-18 24h-26l-16-24z"/><path fill="#966bc1" d="M1036 391h9v47h-9z" stroke="none"/><path fill="#2d3d4b" d="M1051 427h18v28h-18z"/><circle cx="1060" cy="437" r="4" fill="#bd9bec" stroke="none"/>
+ <path fill="#b8c7cc" d="M1014 378q-9-4-13 9l-14 49 10 9 19-39zM1066 378q9-4 13 9l12 44-10 9-19-40z"/><path fill="#c98255" d="M987 433q8-4 13 3l-6 13q-12 2-12-6zM1079 426q8-4 14 2l-4 14q-11 5-15-3z"/>
+ <path fill="#d7e0e0" d="M1015 342q0-37 24-39 26 2 26 39l-3 19h-45z"/><path fill="#313f50" d="M1017 339q22-12 45 0v17h-45z"/><path fill="#75d8dd" d="M1020 342q20-8 39 0v3q-18-6-39 1z" stroke="none"/><path fill="#e2b768" d="M1034 309h9v6h-9z" stroke="none"/>
+ <path fill="none" stroke="#b18fe2" stroke-width="4" d="m1058 364 9 11-9 10 9 10-8 12"/><path fill="none" stroke="#e2b768" stroke-width="5" d="M1084 444l9 11"/><circle cx="1097" cy="461" r="10" fill="#25364a" stroke="#e2b768" stroke-width="3"/><circle cx="1097" cy="461" r="4" fill="#b18fe2" stroke="none"/>
+</g>
+<!-- C back -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#31384d" d="M1146 495h21l-2 72h-23zM1173 495h21l6 72h-23z"/><path fill="#c98255" d="M1141 565h25l-3 10h-32q1-7 10-10M1179 565h23q10 3 12 10h-33z"/>
+ <path fill="#c9d5d5" d="M1144 367q12-14 27-14t27 14l11 111-12 26h-56l-11-26z"/><path fill="#55576c" d="M1154 356h34l10 17-18 24h-26l-16-24z"/><path fill="#303d50" d="M1154 399h37v72h-37z"/><path fill="none" stroke="#b18fe2" stroke-width="4" d="m1172 403-9 15 12 11-9 15 10 10-6 15"/><path fill="#e2b768" d="M1168 415h9v27h-9z" stroke="none"/>
+ <path fill="#b8c7cc" d="M1145 378q-9-4-13 9l-14 49 10 9 19-39zM1197 378q9-4 13 9l12 44-10 9-19-40z"/><path fill="#c98255" d="M1118 433q8-4 13 3l-6 13q-12 2-12-6zM1210 426q8-4 14 2l-4 14q-11 5-15-3z"/>
+ <path fill="#d7e0e0" d="M1146 342q0-37 24-39 26 2 26 39l-3 19h-45z"/><path fill="#313f50" d="M1148 339q22-12 45 0v17h-45z"/><path fill="#e2b768" d="M1165 309h9v6h-9z" stroke="none"/><path fill="#374258" d="M1161 400h24v31h-24z"/>
+</g>
+<!-- C side -->
+<g stroke="#172431" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#31384d" d="M1277 495h21l3 72h-23zM1301 495h20l15 71h-23z"/><path fill="#c98255" d="M1279 565h23l-3 10h-32q1-7 12-10M1329 565h22q10 3 13 10h-34z"/>
+ <path fill="#c9d5d5" d="M1277 367q14-17 32-14 20 1 24 18l-3 101 13 24h-68l-10-25z"/><path fill="#55576c" d="M1285 356q15 7 36 0l7 15-15 21h-24l-14-21z"/><path fill="#966bc1" d="M1297 392h9v48h-9z" stroke="none"/><path fill="none" stroke="#b18fe2" stroke-width="4" d="m1312 373 8 10-8 10 8 10-6 10"/>
+ <path fill="#b8c7cc" d="M1278 378q-9-4-13 9l-13 49 10 9 19-39z"/><path fill="#c98255" d="M1252 433q8-4 13 3l-6 13q-12 2-12-6z"/><path fill="#d7e0e0" d="M1281 342q0-37 24-39 25 2 25 37l-7 22h-43z"/><path fill="#313f50" d="M1283 339q20-11 44 0l-4 18h-40z"/><path fill="#77d9dd" d="M1287 342q17-7 36 0l-1 3q-17-5-35 1z" stroke="none"/><path fill="#e2b768" d="M1299 309h9v6h-9z" stroke="none"/><circle cx="1260" cy="462" r="9" fill="#25364a" stroke="#e2b768" stroke-width="3"/>
+</g>
+<!-- readable summaries -->
+<path d="M70 644h385M527 644h385M984 644h385" stroke="#718195" stroke-opacity=".45"/>
+<text x="70" y="679" class="copy">Quiet, sealed, and methodical.</text><text x="70" y="705" class="copy">A familiar survey suit with a dark</text><text x="70" y="729" class="copy">visor, beacon pack, and amber hand lens.</text><text x="70" y="774" class="item">CARRIES  /  HAND LENS</text>
+<text x="527" y="679" class="copy">More vulnerable and resourceful.</text><text x="527" y="705" class="copy">A weathered hood, open face, radio,</text><text x="527" y="729" class="copy">and bright rescue-orange field scarf.</text><text x="527" y="774" class="item">CARRIES  /  SIGNAL RADIO</text>
+<text x="984" y="679" class="copy">A person already touched by the loop.</text><text x="984" y="705" class="copy">Clean suit fractured by violet time-slip</text><text x="984" y="729" class="copy">seams; carries a small phase compass.</text><text x="984" y="774" class="item">CARRIES  /  PHASE COMPASS</text>
+<g transform="translate(70 808)"><circle cx="0" cy="0" r="6" fill="#d9a256"/><text x="14" y="5" class="view">PAST  /  AMBER</text><circle cx="145" cy="0" r="6" fill="#69c9d5"/><text x="159" y="5" class="view">PRESENT  /  BLUE</text><circle cx="324" cy="0" r="6" fill="#a98ade"/><text x="338" y="5" class="view">FUTURE  /  VIOLET</text></g>
+<text x="1370" y="808" text-anchor="end" class="view">ALL OPTIONS DESIGNED TO READ AT 50–60 PX</text>
+</svg>

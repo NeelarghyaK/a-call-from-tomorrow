@@ -1,4 +1,5 @@
 #include "player.h"
+#include <godot_cpp/variant/typed_array.hpp>
 #include "log_display.h"
 #include "work_bar.h"
 #include "work_bar.h"
@@ -76,8 +77,19 @@ void Player::_physics_process(double delta) {
 }
 
 void Player::_process(double delta) {
-    if (!Input::get_singleton()->is_action_just_pressed("interact")) return;
     if (WorkBar::busy()) return;
+
+    if (Input::get_singleton()->is_action_just_pressed("back")) {
+        StoryCard *card = StoryCard::get_singleton();
+        LogDisplay *log = LogDisplay::get_singleton();
+        if (card && card->is_open()) {
+            card->go_back();
+        } else if (log && log->is_open()) {
+            log->go_back();
+        }
+        return;
+    }
+    if (!Input::get_singleton()->is_action_just_pressed("interact")) return;
 
     // One press does one thing: while a card or log is open, "interact"
     // closes it instead of re-triggering the object behind it.
@@ -88,7 +100,7 @@ void Player::_process(double delta) {
     }
     LogDisplay *log = LogDisplay::get_singleton();
     if (log && log->is_open()) {
-        log->close_log();
+        log->advance();
         return;
     }
 
@@ -116,6 +128,26 @@ void Player::_on_area_exited(Area2D *area) {
     if (interactable && interactable == current_interactable) {
         current_interactable->set_highlighted(false);
         current_interactable = nullptr;
+
+        // Something else may still be in reach (a door beside a crate that
+        // has just been pushed away): fall back to the nearest of those.
+        Area2D *zone = Object::cast_to<Area2D>(get_node_or_null("InteractionZone"));
+        if (zone) {
+            const TypedArray<Area2D> near = zone->get_overlapping_areas();
+            float best = 0.0f;
+            for (int64_t i = 0; i < near.size(); i++) {
+                Interactable *other = Object::cast_to<Interactable>(near[i]);
+                if (!other || other == interactable || other->is_queued_for_deletion()) continue;
+                const float d = other->get_global_position().distance_squared_to(get_global_position());
+                if (!current_interactable || d < best) {
+                    current_interactable = other;
+                    best = d;
+                }
+            }
+        }
+        if (current_interactable) {
+            current_interactable->set_highlighted(true);
+        }
         _refresh_prompt();
     }
 }

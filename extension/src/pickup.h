@@ -12,6 +12,8 @@ namespace godot {
 // times the spot just describes what is there instead. Taking the item makes
 // the player carry it (see carry.h). It can be put back, but only here and
 // only in a time where it belongs.
+// Taking it empties the spot from that time onward, never earlier: a time
+// before the item's own keeps describing the spot as it always was.
 class Pickup : public Interactable {
     GDCLASS(Pickup, Interactable)
 
@@ -32,6 +34,7 @@ private:
     Label *name_label = nullptr;
 
     bool _is_here() const;    // item belongs to the current time
+    int _home_time() const;   // the time the item is found in
     bool _is_locked() const;
     void _update_visual();
 

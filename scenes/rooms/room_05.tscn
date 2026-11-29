@@ -13,11 +13,17 @@ size = Vector2(800, 24)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vwall"]
 size = Vector2(24, 500)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_reunion"]
+radius = 44.0
+
 [node name="Room" type="Node2D"]
 metadata/display_name = "Core Chamber"
 metadata/goal = "Goal: turn on the transmitter"
 metadata/goal_flag = "room05_core"
-metadata/goal_done = "The transmitter is on."
+metadata/goal_done = "Goal: send the call"
+metadata/goal_steps = "call_sent=Goal: shift to the Past and find who is there
+said_goodbye=Goal: pick up the photo
+photo_taken=Goal: go home. The way out is open."
 
 [node name="ShiftLimit" type="ShiftLimit" parent="."]
 budget = 6
@@ -26,16 +32,10 @@ reset_spawn = &"SpawnFromLab"
 reset_flags = PackedStringArray("room05_breaker", "room05_cradle_open", "room05_key")
 reset_items = PackedStringArray("fuse", "badge", "key")
 zero_hint = "No shifts left. Shift again to reset the room."
-final_hint = "Shift to send the call, or pull the main switch."
+final_hint = "Use the transmitter"
 reset_title = "CORE CHAMBER"
 reset_message = "The room resets to the moment you walked in.
 You have six shifts again."
-ending_title = "THE CALL IS SENT"
-ending_body = "You shift.
-The call goes out in your voice, thirty years into the Past.
-The crew hears it, and shuts the station down.
-Thirty years later, someone is sent to find out why.
-ENDING 1 OF 2"
 
 [node name="Floor" type="Polygon2D" parent="."]
 color = Color(0.12, 0.13, 0.17, 1)
@@ -87,11 +87,59 @@ position = Vector2(-400, 0)
 color = Color(0.36, 0.72, 0.74, 1)
 polygon = PackedVector2Array(-12, -250, 12, -250, 12, 250, -12, 250)
 
+[node name="Backdrop" type="Backdrop" parent="."]
+seed = 59
+
+[node name="Decor" type="Node2D" parent="."]
+modulate = Color(0.8, 0.82, 0.88, 1)
+
+[node name="Machines1" type="Decor" parent="Decor"]
+position = Vector2(-320, -200)
+scale = Vector2(1.3, 1.3)
+kind = "machines"
+
+[node name="Machines2" type="Decor" parent="Decor"]
+position = Vector2(-246, -200)
+scale = Vector2(1.3, 1.3)
+kind = "machines"
+
+[node name="Lamp3" type="Decor" parent="Decor"]
+position = Vector2(-70, -200)
+scale = Vector2(1.3, 1.3)
+kind = "lamp"
+
+[node name="Lamp4" type="Decor" parent="Decor"]
+position = Vector2(90, -200)
+scale = Vector2(1.3, 1.3)
+kind = "lamp"
+
+[node name="Crates5" type="Decor" parent="Decor"]
+position = Vector2(-335, 196)
+scale = Vector2(1.3, 1.3)
+kind = "crates"
+
+[node name="Lamp6" type="Decor" parent="Decor"]
+position = Vector2(-280, 205)
+scale = Vector2(1.3, 1.3)
+kind = "lamp"
+
+[node name="Barrel7" type="Decor" parent="Decor"]
+position = Vector2(50, 205)
+scale = Vector2(1.3, 1.3)
+kind = "barrel"
+
+[node name="Shelf8" type="Decor" parent="Decor"]
+position = Vector2(225, 30)
+scale = Vector2(1.3, 1.3)
+kind = "shelf"
+
 [node name="DoorToLab" parent="." instance=ExtResource("1_door")]
 position = Vector2(-380, 0)
-target_room = "res://scenes/rooms/room_04.tscn"
+target_room = "res://scenes/rooms/room_storage.tscn"
 spawn_point = &"SpawnFromCore"
-destination_name = "Research Laboratory"
+destination_name = "Storage Bay"
+block_flag = &"call_sent"
+block_message = "Not that way. There is something Rin has to do here."
 
 [node name="SpawnFromLab" type="Marker2D" parent="."]
 position = Vector2(-300, 0)
@@ -101,15 +149,15 @@ art = "note"
 display_name = "Crew Note"
 position = Vector2(-150, -160)
 past_prompt = "Read Crew Note"
-past_log_title = "CREW NOTE — LAST ENTRY, 2089"
-past_log_body = "We heard the call, and none of us sent it. So we are making sure no one ever can.
+past_log_title = "CREW NOTE — LAST ENTRY, Year 2089"
+past_log_body = "No one must ever use the transmitter again.  — Captain Hale
 The transmitter's fuse is pulled. Its key is locked in the key box, and the key box does not work without power."
 present_prompt = "Read Crew Note"
 present_log_title = "CREW NOTE — WARNING"
 present_log_body = "The core is unstable. After six shifts, this room resets to the moment you walked in.
 The transmitter needs its key, and the key cannot be taken in the Present."
 future_prompt = "Read Crew Note"
-future_log_title = "CREW NOTE — IN YOUR HANDWRITING"
+future_log_title = "NOTE — IN RIN'S HANDWRITING"
 future_log_body = "The fuse on the wall hook goes in the fuse box. The fuse box only opens in the Past.
 The key box wants your badge. You can only carry one thing, so do not fetch the badge too early."
 
@@ -188,7 +236,7 @@ fill_message = "The key turns."
 filled_message = "The key is turned."
 past_inactive_message = "Covered by a metal plate. The crew bolted it on."
 present_active = true
-future_inactive_message = "The key is already here, already turned. The transmitter is sending."
+future_inactive_message = "The key is already here, already turned. The transmitter has burnt out."
 
 [node name="Beacon" parent="." instance=ExtResource("5_activator")]
 art = "transmitter"
@@ -199,24 +247,162 @@ required_flags = PackedStringArray("room05_key")
 missing_messages = PackedStringArray("No key in the slot.")
 success_title = "TRANSMITTER — READY"
 success_body = "The transmitter is on.
-Shift, and the call is sent into the Past.
-Or pull the main switch, and it never is."
-done_body = "On.
-Shift, and the call is sent. Pull the main switch, and it never is."
+A message saved in Year 2089 starts to play."
+done_body = "It has sent its one call."
+followup_flag = &"call_sent"
+followup_prompt = "Send the Call"
+followup_caption = "SENDING..."
+followup_card = "@scene signal
+# RIN SENDS THE CALL
+@face rin
+@wave 0
+\"[[Mom,]] can you hear me? [[It's Rin.]] Don't be afraid.
+The core [[is failing. Take everyone and]] go.
+I promise, we will see each other again.\"
+---
+@scene escape
+# Year 2089
+Captain Hale hears every word.
+She gets her crew to the escape ship.
+---
+@scene wake
+# Year 2119, earlier today
+Rin wakes up inside the station, alone and lost.
+His radio crackles: \"...can you hear me? ...\"
+The voice he followed was his own.
+---
+@scene rift
+# ONE SHIFT LEFT
+The call has opened a way to one last moment in the Past,
+a moment Rin could never reach before.
+Shift, and see who is there."
 past_inactive_message = "Dark. The crew pulled its fuse."
 present_active = true
-future_inactive_message = "Sending. The voice is yours."
+future_inactive_message = "Burnt out. It has sent its last call."
 
-[node name="ShiftLog" parent="." instance=ExtResource("6_ending")]
-art = "switch"
-position = Vector2(0, 0)
-spot_name = "Main Switch"
-action_prompt = "Pull the Main Switch"
+[node name="StoryTruth" type="StoryMoment" parent="."]
+moment_id = &"story_core_truth"
 required_flag = &"room05_core"
-locked_message = "The station's main power switch.
-There is no reason to pull it yet."
-ending_title = "THE STATION STAYS SILENT"
-ending_body = "You pull the switch. The transmitter goes dark.
-No call is sent. The crew of 2089 never hears one.
-The station never goes silent, and no one is ever sent to find out why.
-ENDING 2 OF 2"
+text = "# MESSAGE FROM Year 2089
+@face hale
+@wave 0
+\"I have played the call again and again. Now I can hear it all.
+This is what it says.\"
+---
+# THE VOICE ON THE CALL
+@face unknown
+@wave 0.15
+\"Mom, it's Rin. The core is failing. Take everyone and go.\"
+---
+# MESSAGE FROM Year 2089
+@face hale
+@wave 0
+\"My son is six, but this is a grown man's voice. I know it's him.\"
+---
+\"To send this call, he would have to come here, and he might never get out.
+So I turned off the power and locked every door to keep him safe.  — Mom\"
+---
+# RIN
+\"The voice... it was me.
+And the doors... she was protecting me.\"
+---
+\"If I don't send the call, no one will warn her.
+I have to send it.\""
+
+[node name="Reunion" type="Reunion" parent="."]
+z_index = 1
+position = Vector2(0, 0)
+call_flag = &"call_sent"
+goodbye_flag = &"said_goodbye"
+photo_flag = &"photo_taken"
+meeting_hint = "Someone is here"
+conversation = "# RIN
+\"Mom?\"
+---
+# HALE
+\"That voice... Rin?\"
+---
+# RIN
+\"It's me.\"
+---
+# HALE
+\"Look at you. You were six when I left.\"
+---
+# RIN
+\"I'm thirty-six now.\"
+---
+# HALE
+\"So am I.\"
+---
+# RIN
+\"I've been looking for you my whole life.\"
+---
+# HALE
+\"I locked every door to keep you away.
+I wanted you to be safe.\"
+---
+# RIN
+\"Come home with me.\"
+---
+# HALE
+\"I can't leave the core yet. I have to hold it steady until the crew is safely away.
+But you can still go home. I'll open the way for you.\"
+---
+# RIN
+\"You promised we would see each other again.\"
+---
+# HALE
+\"And here we are.
+Now go and live your life, Rin. I'm so proud of you.\""
+parting_text = "# Year 2119
+The room is cold and empty again.
+But on the right, a door that was locked for thirty years is now open.
+---
+An old photo lies where she was standing. It was not there before."
+photo_text = "# OLD PHOTO
+Rin, six years old, with his mom.
+She left it here for him, thirty years ago."
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Reunion"]
+shape = SubResource("CircleShape2D_reunion")
+
+[node name="NameLabel" type="Label" parent="Reunion"]
+offset_left = -70.0
+offset_top = 26.0
+offset_right = 70.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 12
+text = "HALE"
+horizontal_alignment = 1
+
+[node name="Highlight" type="Line2D" parent="Reunion"]
+visible = false
+points = PackedVector2Array(-28, -56, 28, -56, 28, 26, -28, 26)
+closed = true
+width = 2.0
+default_color = Color(1, 1, 1, 0.95)
+
+[node name="WayOut" parent="." instance=ExtResource("6_ending")]
+position = Vector2(380, 0)
+spot_name = "Way Out"
+action_prompt = "Go Home"
+open_flag = &"said_goodbye"
+sealed_message = "Locked by Captain Hale, Year 2089. It leads outside, and it has not opened since."
+required_flag = &"photo_taken"
+locked_message = "The way home is open. But something is lying where Mom was standing."
+ending_text = "@scene home
+Rin walks out through the door
+his mother opened for him thirty years ago.
+He is going home.
+---
+@scene ship
+Far away, a lost ship wakes from its long sleep.
+33 people are coming home.
+---
+@scene photo
+Rin looks at the photo.
+On the back, in his mother's handwriting: \"You kept our promise.\"
+---
+@scene end
+# A CALL FROM TOMORROW
+Thank you for playing."
