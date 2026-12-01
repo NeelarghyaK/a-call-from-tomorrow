@@ -25,6 +25,7 @@ void Door::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_destination_name", "name"), &Door::set_destination_name);
     ClassDB::bind_method(D_METHOD("get_destination_name"), &Door::get_destination_name);
 
+    ADD_SIGNAL(MethodInfo("unlocked"));
     ADD_PROPERTY(PropertyInfo(Variant::STRING_NAME, "required_flag"), "set_required_flag", "get_required_flag");
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "target_room", PROPERTY_HINT_FILE, "*.tscn"),
         "set_target_room", "get_target_room");
@@ -46,6 +47,7 @@ void Door::_bind_methods() {
 }
 
 void Door::_ready() {
+    add_to_group("doors");
     door_visual = _find_art("DoorVisual");
 
     GameState *gs = GameState::get_singleton();
@@ -100,6 +102,7 @@ String Door::get_prompt_text() const {
 void Door::_on_flag_set(const StringName &flag) {
     if (flag == required_flag) {
         _update_visual(true);
+        emit_signal("unlocked");
     }
 }
 

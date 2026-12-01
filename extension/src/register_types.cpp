@@ -9,6 +9,8 @@
 #include "room_manager.h"
 #include "door.h"
 #include "log_display.h"
+#include "computer_screen.h"
+#include "note_paper.h"
 #include "sequence_puzzle.h"
 #include "relay_switch.h"
 #include "temporal_visual.h"
@@ -30,6 +32,7 @@
 #include "portrait.h"
 #include "voice_wave.h"
 #include "reunion.h"
+#include "sound_test.h"
 #include "test_menu.h"
 #include "shift_limit.h"
 #include "ending_trigger.h"
@@ -76,6 +79,8 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<GameState>();
     ClassDB::register_class<RoomManager>();
     ClassDB::register_class<Door>();
+    ClassDB::register_class<ComputerScreen>();
+    ClassDB::register_class<NotePaper>();
     ClassDB::register_class<LogDisplay>();
     ClassDB::register_class<SequencePuzzle>();
     ClassDB::register_class<RelaySwitch>();
@@ -101,6 +106,7 @@ void initialize_echoes_module(ModuleInitializationLevel p_level) {
     ClassDB::register_class<StoryCard>();
     ClassDB::register_class<StoryMoment>();
     ClassDB::register_class<Reunion>();
+    ClassDB::register_class<SoundTest>();
     ClassDB::register_class<TestMenu>();
     ClassDB::register_class<ShiftLimit>();
     ClassDB::register_class<EndingTrigger>();

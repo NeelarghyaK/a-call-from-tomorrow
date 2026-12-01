@@ -145,13 +145,16 @@ past_prompt = "Read Crew Note"
 past_log_title = "CREW NOTE — Year 2089"
 past_log_body = "The Core Chamber door opens only while both floor plates are held down.
 We have strapped the wooden crate to the floor and locked the gate. He must never reach the core.  — Captain Hale"
+past_writers = "hale"
 present_prompt = "Read Crew Note"
 present_log_title = "CREW NOTE — Year 2119"
 present_log_body = "A crate pushed in the Past is still there in the Present and the Future.
 A crate pushed in the Present changes nothing in the Past."
+present_writers = "ito"
 future_prompt = "Read Crew Note"
 future_log_title = "NOTE — IN RIN'S HANDWRITING"
 future_log_body = "The floor under the first plate falls in. A crate standing on it drops and wedges, and I walked across."
+future_writers = "rin"
 
 [node name="DoorToCore" parent="." instance=ExtResource("1_door")]
 position = Vector2(380, 0)

@@ -24,6 +24,7 @@ void Player::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_speed"), &Player::get_speed);
     ADD_PROPERTY(PropertyInfo(Variant::FLOAT, "speed"), "set_speed", "get_speed");
 
+    ADD_SIGNAL(MethodInfo("work_started", PropertyInfo(Variant::STRING, "kind")));
     ClassDB::bind_method(D_METHOD("_on_area_entered", "area"), &Player::_on_area_entered);
     ClassDB::bind_method(D_METHOD("_on_area_exited", "area"), &Player::_on_area_exited);
     ClassDB::bind_method(D_METHOD("_on_timeline_changed", "timeline"), &Player::_on_timeline_changed);
@@ -105,7 +106,10 @@ void Player::_process(double delta) {
     }
 
     if (current_interactable) {
+        // Read first: using a door can clear it.
+        const String kind = current_interactable->get_class();
         current_interactable->interact();
+        if (WorkBar::busy()) emit_signal("work_started", kind);
         // The interaction may have changed the object's state (e.g. solved).
         _refresh_prompt();
     }

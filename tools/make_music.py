@@ -1,8 +1,8 @@
 """Generates the music and the sounds for the time shift, voice messages,
-doors, turning pages and pushing crates.
+doors, turning pages, pushing crates and typing the code.
 
 Usage: python make_music.py <output_dir> [name ...]
-With no names it makes them all: shift radio door page push music. It replaces
+With no names it makes them all: shift radio door page push keypad music. It replaces
 any .wav there with the same name, so give names to keep the others.
 Needs numpy. Everything is synthesised, so there is nothing to license. The
 game's other, simpler sounds come from make_sounds.py.
@@ -155,6 +155,31 @@ def page_sound():
     tap = band(rng.normal(size=n), rate, 300, 1800)
     out += 0.25 * tap / np.max(np.abs(tap)) * np.exp(-t * 160)
     return fade(band(out, rate, 150, 2500), rate, 0.003, 0.04), rate
+
+
+def keypad_sound():
+    """Typing a code: six soft keys, no two quite the same, then a deeper Enter.
+    It ends just before the 1.4 seconds that entering the code takes."""
+    rate = 44100
+    n = int(rate * 1.36)
+    t = np.arange(n) / rate
+    out = np.zeros(n)
+
+    def knock(at, pitch, loud):
+        s = np.clip(t - at, 0, None)
+        on = np.clip((t - at) / 0.0015, 0, 1)
+        click = band(rng.normal(size=n), rate, 700, 3200)
+        click /= np.max(np.abs(click))
+        body = np.sin(TAU * pitch * s) * np.exp(-s * 85)
+        return loud * on * (body + 0.55 * click * np.exp(-s * 230))
+
+    for at in (0.03, 0.20, 0.34, 0.53, 0.67, 0.83):
+        pitch = 330 * rng.uniform(0.88, 1.14)
+        out += knock(at, pitch, rng.uniform(0.7, 0.9))
+        out += knock(at + rng.uniform(0.055, 0.07), pitch * 1.35, 0.22)  # the key coming back up
+    out += knock(1.08, 205, 1.0)
+    out += knock(1.17, 290, 0.28)
+    return fade(band(out, rate, 110, 3600), rate, 0.003, 0.08), rate
 
 
 def push_sound():
@@ -325,6 +350,7 @@ SOUNDS = {
     'door': (door_sound, 0.5),
     'page': (page_sound, 0.35),
     'push': (push_sound, 0.6),
+    'keypad': (keypad_sound, 0.5),
     'music': (music, 0.8),
 }
 

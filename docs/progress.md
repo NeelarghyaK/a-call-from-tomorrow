@@ -332,7 +332,33 @@ Audio:
   replace one, add a file with the same name, such as `music.ogg`.
 - `page_turned` (StoryCard and LogDisplay) plays a soft tap, lower for Back. `crate_pushed`
   (CrateRoom) plays a rubbing sound, only when a crate really moves.
-- `tools/make_music.py` (needs numpy) makes `music`, `shift`, `radio`, `door`, `page` and `push`.
+- **Recordings.** The originals are never changed. The recordings (`.m4a`) are in
+  `assets/audio/recorded_audio/`, and `tools/prepare_recordings.py` makes the versions the
+  game plays, in `ready/` inside it: trimmed, faded, and set to about the same loudness as
+  the original. Peaks limit this, so `deny`, `pickup` and `solve` are quieter. Several takes
+  (`step_1` to `step_4`) are played in a random order.
+- `assets/audio/sound_choices.cfg` says which version of each sound the game uses. A sound it
+  does not list uses the original. It is also exported with the game.
+- To choose, press F2 for the test menu, then S (`SoundTest : VBoxContainer`). It plays both
+  versions, at the game's volume, and saves each choice at once.
+- New sounds, with only a recording: `step` (PlayerFigure `stepped`, as each foot lands),
+  `switch` and `insert` (Player `work_started`), and `unlock` (Door `unlocked`). `keypad`
+  (also `work_started`) has both: the original is typing, made by `make_music.py`.
+  `crate_pushed` now says what the crate is made of, so steel and wood sound different.
+- Once the choices are final, delete the versions that are not used, so they are not exported.
+- **Notes and computer logs.** A `Terminal` is read on what it is drawn as (`story_text::Look`):
+  a note on a `NotePaper`, and a terminal (the Station Log and Maintenance Log) on a
+  `ComputerScreen`, both in the middle of the screen. Anything else, like the cables, uses
+  the text box. `note_moved` plays `page`, higher when a note is picked up than
+  when it is put down, and `open` is not played. All other text plays `tap`, the original tap.
+- **Handwriting.** `tools/make_handwriting.py` turns the photos in `assets/handwriting/` into
+  fonts (`assets/fonts/hale.ttf`, `ito.ttf` and `rin.ttf`). It levels the letters, leaves out
+  crossings-out, and adds one stroke to Ito's 8, which looked like a 3. The photos are not
+  imported or exported, because that folder has a `.gdignore`. A `Terminal` has `past_writers`,
+  `present_writers` and `future_writers`: the writer of each line, separated by commas, such
+  as `print,rin`. The last is used for the rest. A missing font falls back to print.
+- No other node may be called "Player": rooms find the player by that name.
+- `tools/make_music.py` (needs numpy) makes `music`, `shift`, `radio`, `door`, `page`, `push` and `keypad`.
   Give it names to make only those, so that it does not replace the others.
 - The other sounds are `.wav` files in `assets/audio/`, synthesised by `tools/make_sounds.py` (sine waves and
   noise; no third-party assets). They load as imported resources, or straight from the

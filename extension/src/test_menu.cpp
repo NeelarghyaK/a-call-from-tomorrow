@@ -76,9 +76,10 @@ void TestMenu::_ready() {
     locked_box = Object::cast_to<Control>(get_node_or_null("Root/Center/Panel/Margin/VBox/Locked"));
     menu_box = Object::cast_to<Control>(get_node_or_null("Root/Center/Panel/Margin/VBox/Menu"));
     password_edit = Object::cast_to<LineEdit>(get_node_or_null("Root/Center/Panel/Margin/VBox/Locked/Password"));
+    sounds_box = Object::cast_to<SoundTest>(get_node_or_null("Root/Center/Panel/Margin/VBox/Sounds"));
     message_label = Object::cast_to<Label>(get_node_or_null("Root/Center/Panel/Margin/VBox/Message"));
 
-    if (!root || !locked_box || !menu_box || !password_edit || !message_label) {
+    if (!root || !locked_box || !menu_box || !sounds_box || !password_edit || !message_label) {
         UtilityFunctions::push_error("[TestMenu] Missing child nodes.");
         root = nullptr;
         return;
@@ -97,6 +98,7 @@ void TestMenu::_open() {
     // Not halfway through an action: the room it belongs to may be about to go.
     if (WorkBar::busy() || _password().is_empty()) return;
 
+    sounds_box->hide();
     root->show();
     get_tree()->set_pause(true);
     message_label->set_text(String());
@@ -108,7 +110,16 @@ void TestMenu::_open() {
     }
 }
 
+void TestMenu::_show_sounds(bool p_show) {
+    sounds_box->stop();
+    message_label->set_text(String());
+    menu_box->set_visible(!p_show);
+    if (p_show) sounds_box->open();
+    else sounds_box->hide();
+}
+
 void TestMenu::_close() {
+    sounds_box->stop();
     password_edit->release_focus();
     root->hide();
     get_tree()->set_pause(false);
@@ -125,6 +136,10 @@ void TestMenu::_input(const Ref<InputEvent> &event) {
         else _open();
     } else if (is_open && code == KEY_ESCAPE) {
         _close();
+    } else if (is_open && unlocked && code == KEY_S) {
+        _show_sounds(!sounds_box->is_visible());
+    } else if (sounds_box->is_visible()) {
+        return;  // the arrows and Enter work its buttons
     } else if (is_open && unlocked && code == KEY_P) {
         _pass_level();
     } else if (is_open && unlocked && code >= KEY_1 && code <= KEY_6) {

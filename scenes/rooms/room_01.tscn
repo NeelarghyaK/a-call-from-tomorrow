@@ -145,14 +145,17 @@ past_prompt = "Read Crew Note"
 past_log_title = "CREW NOTE — Year 2089"
 past_log_body = "The access panel on the left controls the lockdown on the door.
 It is working today."
+past_writers = "ito"
 present_prompt = "Read Crew Note"
 present_log_title = "CREW NOTE — Year 2119"
 present_log_body = "The door is locked down, and the access panel that controls it is dead.
 The panel worked in Year 2089. Shift to the Past and use it there."
+present_writers = "ito"
 future_prompt = "Read Crew Note"
 future_log_title = "CREW NOTE — THREE DAYS FROM NOW"
 future_log_body = "A new line has been added at the bottom, in Rin's handwriting:
 \"Follow the voice.\""
+future_writers = "print,rin"
 
 [node name="AccessPanel" parent="." instance=ExtResource("2_panel")]
 position = Vector2(-200, 0)

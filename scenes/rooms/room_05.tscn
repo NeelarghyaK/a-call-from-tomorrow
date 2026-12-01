@@ -152,14 +152,17 @@ past_prompt = "Read Crew Note"
 past_log_title = "CREW NOTE — LAST ENTRY, Year 2089"
 past_log_body = "No one must ever use the transmitter again.  — Captain Hale
 The transmitter's fuse is pulled. Its key is locked in the key box, and the key box does not work without power."
+past_writers = "hale"
 present_prompt = "Read Crew Note"
 present_log_title = "CREW NOTE — WARNING"
 present_log_body = "The core is unstable. After six shifts, this room resets to the moment you walked in.
 The transmitter needs its key, and the key cannot be taken in the Present."
+present_writers = "ito"
 future_prompt = "Read Crew Note"
 future_log_title = "NOTE — IN RIN'S HANDWRITING"
 future_log_body = "The fuse on the wall hook goes in the fuse box. The fuse box only opens in the Past.
 The key box wants your badge. You can only carry one thing, so do not fetch the badge too early."
+future_writers = "rin"
 
 [node name="WallBracket" parent="." instance=ExtResource("3_pickup")]
 art = "hook"
@@ -340,6 +343,12 @@ conversation = "# RIN
 # HALE
 \"I locked every door to keep you away.
 I wanted you to be safe.\"
+---
+# RIN
+\"I was never gonna give you up.\"
+---
+# HALE
+\"I didn't want to let you down.\"
 ---
 # RIN
 \"Come home with me.\"

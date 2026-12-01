@@ -17,11 +17,22 @@
 namespace godot {
 namespace story_text {
 
+// What a page is read on.
+enum Look {
+    LOOK_BOX,     // the text box
+    LOOK_PAPER,   // a note
+    LOOK_SCREEN,  // a log on a computer
+};
+
 struct Page {
     String title;
     String scene;
     String face;
     float wave = -1.0f;  // below 0: not a voice message
+    Look look = LOOK_BOX;
+    // Whose handwriting each line of a note is in, separated by commas. The
+    // last is used for any lines left over. "print", or none, is not handwritten.
+    String writers;
     String body;
 };
 

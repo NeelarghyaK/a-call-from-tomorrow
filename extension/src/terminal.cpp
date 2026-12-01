@@ -22,6 +22,9 @@ void Terminal::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_log_body", "timeline", "text"), &Terminal::set_log_body);
     ClassDB::bind_method(D_METHOD("get_log_body", "timeline"), &Terminal::get_log_body);
 
+    ClassDB::bind_method(D_METHOD("set_writers", "timeline", "text"), &Terminal::set_writers);
+    ClassDB::bind_method(D_METHOD("get_writers", "timeline"), &Terminal::get_writers);
+
     ClassDB::bind_method(D_METHOD("set_display_name", "name"), &Terminal::set_display_name);
     ClassDB::bind_method(D_METHOD("get_display_name"), &Terminal::get_display_name);
     ADD_PROPERTY(PropertyInfo(Variant::STRING, "display_name"), "set_display_name", "get_display_name");
@@ -35,6 +38,7 @@ void Terminal::_bind_methods() {
         "set_log_title", "get_log_title", TIMELINE_PAST);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "past_log_body", PROPERTY_HINT_MULTILINE_TEXT),
         "set_log_body", "get_log_body", TIMELINE_PAST);
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "past_writers"), "set_writers", "get_writers", TIMELINE_PAST);
 
     ADD_GROUP("Present", "present_");
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_prompt"), "set_prompt", "get_prompt", TIMELINE_PRESENT);
@@ -42,6 +46,7 @@ void Terminal::_bind_methods() {
         "set_log_title", "get_log_title", TIMELINE_PRESENT);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_log_body", PROPERTY_HINT_MULTILINE_TEXT),
         "set_log_body", "get_log_body", TIMELINE_PRESENT);
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "present_writers"), "set_writers", "get_writers", TIMELINE_PRESENT);
 
     ADD_GROUP("Future", "future_");
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_prompt"), "set_prompt", "get_prompt", TIMELINE_FUTURE);
@@ -49,10 +54,15 @@ void Terminal::_bind_methods() {
         "set_log_title", "get_log_title", TIMELINE_FUTURE);
     ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_log_body", PROPERTY_HINT_MULTILINE_TEXT),
         "set_log_body", "get_log_body", TIMELINE_FUTURE);
+    ADD_PROPERTYI(PropertyInfo(Variant::STRING, "future_writers"), "set_writers", "get_writers", TIMELINE_FUTURE);
 }
 
 void Terminal::_ready() {
-    _find_art("TerminalVisual");
+    if (Art *visual = _find_art("TerminalVisual")) {
+        const String kind = visual->get_kind();
+        if (kind == String("note")) look = story_text::LOOK_PAPER;
+        else if (kind == String("terminal")) look = story_text::LOOK_SCREEN;
+    }
     Label *name_label = Object::cast_to<Label>(get_node_or_null("NameLabel"));
     if (name_label) {
         name_label->set_text(display_name.to_upper());
@@ -76,7 +86,7 @@ void Terminal::interact() {
     if (body.is_empty()) {
         body = "Nothing readable in this time.";
     }
-    LogDisplay::present(title, body);
+    LogDisplay::present(title, body, look, writers[current_timeline]);
 }
 
 String Terminal::get_prompt_text() const {
@@ -103,6 +113,14 @@ void Terminal::set_prompt(int timeline, const String &text) {
 
 String Terminal::get_prompt(int timeline) const {
     return is_valid_timeline(timeline) ? prompts[timeline] : String();
+}
+
+void Terminal::set_writers(int timeline, const String &text) {
+    if (is_valid_timeline(timeline)) writers[timeline] = text;
+}
+
+String Terminal::get_writers(int timeline) const {
+    return is_valid_timeline(timeline) ? writers[timeline] : String();
 }
 
 void Terminal::set_log_title(int timeline, const String &text) {

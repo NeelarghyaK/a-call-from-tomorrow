@@ -14,6 +14,7 @@ static const float WALK_RATE = 12.0f;
 
 void PlayerFigure::_bind_methods() {
     ClassDB::bind_method(D_METHOD("_on_value_changed", "key"), &PlayerFigure::_on_value_changed);
+    ADD_SIGNAL(MethodInfo("stepped"));
 }
 
 void PlayerFigure::_ready() {
@@ -41,7 +42,12 @@ void PlayerFigure::_process(double delta) {
     } else {
         facing = v.y < 0.0f ? 1 : 0;
     }
+    // A foot lands each time the legs are furthest apart.
+    const float pi = (float)Math::PI;
+    const float half = pi * 0.5f;
+    const int steps_before = (int)((phase + half) / pi);
     phase += (float)delta * WALK_RATE;
+    if ((int)((phase + half) / pi) > steps_before) emit_signal("stepped");
 }
 
 void PlayerFigure::_draw() {

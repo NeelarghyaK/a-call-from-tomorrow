@@ -161,7 +161,7 @@ String Crate::get_stuck_message(int t) const {
 // ======================= CrateRoom =======================
 
 void CrateRoom::_bind_methods() {
-    ADD_SIGNAL(MethodInfo("crate_pushed"));
+    ADD_SIGNAL(MethodInfo("crate_pushed", PropertyInfo(Variant::STRING, "look")));
 
     ClassDB::bind_method(D_METHOD("_on_timeline_changed", "timeline"), &CrateRoom::_on_timeline_changed);
     ClassDB::bind_method(D_METHOD("_shift_guard", "target"), &CrateRoom::_shift_guard);
@@ -433,7 +433,7 @@ void CrateRoom::push(Crate *crate) {
     }
     _save_positions();
     _refresh(true);
-    emit_signal("crate_pushed");
+    emit_signal("crate_pushed", crate->look);
 }
 
 void CrateRoom::reset() {

@@ -136,6 +136,10 @@ The game opens on full-screen pages: the title and controls, Year 2089, Year 211
 
 **Voices.** A voice message is shown as a glowing sound wave. A message that is breaking up is heard as a slow heartbeat, as if someone is alive on the other end. It breaks up exactly where words are missing, and glitches more the worse the signal is. When Rin sends the call, each gap in the wave turns gold as its words appear.
 
+**Notes.** A note pops up on a sheet of paper, with the sound of paper as it is picked up and put down. In the Past the paper is new; in the Present and the Future it is old and stained, and its ink has faded. Hale, Ito and Rin each have their own real handwriting, made from photos. Signed notes are in that person's, and other crew notes are in Ito's. Rin's ink is always fresh. The Door Instructions are printed, because they are official. Anything else, like a conversation or a short message, stays in the text box, with a soft tap for each key press.
+
+**Computer logs.** A log opens on a monitor that switches on and quickly types out its words. In the Past the monitor is clean; in the Present and the Future it is rusty and cracked. Nothing on it flashes quickly.
+
 **Portraits.** Whoever is speaking has a portrait and a name. When Rin meets his mother, her name is shown as HALE, but he still calls her "Mom". The voice on the radio is UNKNOWN, a dark outline with a question mark, until Rin sends the call. Notes and signs have no portrait.
 
 **Quiet clues in the pictures.** As Rin leaves, one window is lit on the dark station: the Core Chamber's. The lost ship has exactly 33 windows. Nothing explains either of them.
@@ -385,6 +389,7 @@ Avoid large empty spaces and unnecessary corridors.
 
 ### Room 4 — Research Laboratory
 
+- Levi is named only once, in the dusty crystal case in the Future, and is never explained.
 - On Hale's orders, the crew took the receiver apart. Rebuilt, it plays the call more clearly: "Mom... can you hear me?"
 - Rule taught: shift to carry.
 

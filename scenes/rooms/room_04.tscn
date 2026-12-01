@@ -144,14 +144,17 @@ past_prompt = "Read Crew Note"
 past_log_title = "CREW NOTE — Year 2089"
 past_log_body = "The receiver is running. The spare crystal is in its case.
 My keycard is on the desk. It opens the battery locker.  — Ito"
+past_writers = "ito"
 present_prompt = "Read Crew Note"
 present_log_title = "CREW NOTE — Year 2119"
 present_log_body = "On Captain Hale's orders, the crew took the receiver apart so it could never hear the future again.
 Its crystal is gone, the spare is broken in its case, and every battery is flat."
+present_writers = "ito"
 future_prompt = "Read Crew Note"
 future_log_title = "CREW NOTE — THREE DAYS FROM NOW"
 future_log_body = "The power is back. The battery locker's card reader works again, and one battery inside is charged.
 The reader still needs a crew keycard."
+future_writers = "ito"
 
 [node name="Desk" parent="." instance=ExtResource("3_pickup")]
 art = "desk"
@@ -173,7 +176,8 @@ spot_name = "Crystal Case"
 taken_message = "The case is empty. The crystal is in the receiver now."
 past_available = true
 present_absent_message = "The spare crystal lies in its case in pieces."
-future_absent_message = "An empty case, and dust."
+future_absent_message = "An empty case, and dust.
+Levi would hate this."
 
 [node name="CardReader" parent="." instance=ExtResource("4_socket")]
 art = "reader"

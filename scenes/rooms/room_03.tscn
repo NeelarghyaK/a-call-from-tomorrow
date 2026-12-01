@@ -137,7 +137,7 @@ position = Vector2(-150, -160)
 past_prompt = "Read Maintenance Log"
 past_log_title = "MAINTENANCE LOG — Year 2089"
 past_log_body = "The cable selector sends all the generator's power down one cable, and it can only be turned by hand.
-Only one of the three cables is correct. I have not had time to mark which.  — Okoro"
+Only one of the three cables is correct. I have not had time to mark which.  — Grace"
 present_prompt = "Read Maintenance Log"
 present_log_title = "MAINTENANCE LOG — LAST ENTRY"
 present_log_body = "Generator shut down by order of Captain Hale, Year 2089.
