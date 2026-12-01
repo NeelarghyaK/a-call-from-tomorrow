@@ -8,6 +8,13 @@ In 2089, Captain Hale and her crew, 34 people in all, disappear from Meridian St
 
 Thirty years later, Rin is an investigator, and he's finally allowed to go to the station and look for answers. Then an unknown voice calls.
 
+## Screenshots
+
+| | |
+|---|---|
+| ![Rin's red rocket flying toward Meridian Station in 2119](docs/screenshots/arrival.png) | ![A glitching sound wave above a message from an unknown voice](docs/screenshots/unknown_voice.png) |
+| ![Rin in the Entry Chamber in the Future, with glowing purple cracks](docs/screenshots/entry_chamber_future.png) | ![Rin in the Research Laboratory in the Past, with warm lights](docs/screenshots/laboratory_past.png) |
+
 ## Play the game
 
 ### In your browser
