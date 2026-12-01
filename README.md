@@ -8,6 +8,25 @@ In 2089, Captain Hale and her crew, 34 people in all, disappear from Meridian St
 
 Thirty years later, Rin is an investigator, and he's finally allowed to go to the station and look for answers. Then an unknown voice calls.
 
+## Play the game
+
+### In your browser
+
+You don't need to install anything, but you do need a computer with a keyboard.
+
+1. Open **[A Call from Tomorrow on itch.io](https://neelarghya.itch.io/a-call-from-tomorrow)**.
+2. Click **Run game** and wait for it to load.
+3. Click the game once so it can use your keyboard. Turn your sound on if you can.
+4. Press **E** to start.
+
+To play in fullscreen, use the button in the bottom-right corner of the game. If the keys stop working, click the game again. If the game doesn't load, refresh the page or try an up-to-date version of Chrome.
+
+### On Windows
+
+1. Download `ACallFromTomorrow-windows.zip` from the [itch.io page](https://neelarghya.itch.io/a-call-from-tomorrow).
+2. Right-click the ZIP and choose **Extract All**. Keep all the extracted files in the same folder.
+3. Open `ACallFromTomorrow.exe`, then press **E** to start.
+
 ## How to play
 
 Each room exists in the **Past**, the **Present** and the **Future**. Shift between them to find clues and solve puzzles.
